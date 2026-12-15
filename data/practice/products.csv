@@ -1,0 +1,9 @@
+product_id,name,category,unit_price
+1,Notebook,Stationery,45.00
+2,Ballpoint Pen,Stationery,12.50
+3,Desk Lamp,Home Office,320.00
+4,USB Cable,Electronics,89.00
+5,Wireless Mouse,Electronics,450.00
+6,Coffee Mug,Kitchen,150.00
+7,Water Bottle,Kitchen,280.00
+8,Backpack,Accessories,980.00

@@ -21,5 +21,7 @@ dev = [
 testpaths = ["tests"]
 # Let tests import "analyst_agent" from the src/ folder without installing it.
 pythonpath = ["src"]
-# Show a short reason for any skipped or failed test.
-addopts = "-ra"
+# -ra: show a short reason for any skipped or failed test.
+# --basetemp: keep pytest's temporary files inside the project (.pytest_cache
+# is already ignored by Git) instead of the system temp folder.
+addopts = "-ra --basetemp=.pytest_cache/tmp"
