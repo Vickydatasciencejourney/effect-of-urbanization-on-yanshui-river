@@ -24,4 +24,10 @@ pythonpath = ["src"]
 # -ra: show a short reason for any skipped or failed test.
 # --basetemp: keep pytest's temporary files inside the project (.pytest_cache
 # is already ignored by Git) instead of the system temp folder.
-addopts = "-ra --basetemp=.pytest_cache/tmp"
+# -m 'not live': skip tests marked "live" (they call the real Qwen model).
+#   Run them on purpose with:  pytest -m live
+addopts = "-ra --basetemp=.pytest_cache/tmp -m 'not live'"
+# Registering the marker lets pytest recognise it (and avoids warnings).
+markers = [
+    "live: calls the real local Qwen model through Ollama (slow); run with: pytest -m live",
+]
