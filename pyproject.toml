@@ -1,0 +1,25 @@
+[project]
+name = "ai-data-analyst-agent"
+version = "0.1.0"
+description = "A local AI data analyst agent using Ollama, Pandas, SQLite and MCP."
+requires-python = ">=3.14"
+# Libraries the project needs to run. (mcp will be added when we reach that stage.)
+dependencies = [
+    "ollama>=0.6.5",
+    "pandas>=3.1.2",
+    "numpy>=2.5.5",
+]
+
+[project.optional-dependencies]
+# Extra tools only needed while developing.
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# Where our tests live.
+testpaths = ["tests"]
+# Let tests import "analyst_agent" from the src/ folder without installing it.
+pythonpath = ["src"]
+# Show a short reason for any skipped or failed test.
+addopts = "-ra"
