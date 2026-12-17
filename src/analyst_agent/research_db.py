@@ -9,7 +9,7 @@ What it does, in order:
 Raw files are only ever read. The practice database (db.py) is separate.
 
 Run from the project folder:
-    PYTHONPATH=src .venv/bin/python -m analyst_agent.research_db
+    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.research_db
 """
 
 import csv

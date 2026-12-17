@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Use the saved theme before anything is drawn, so the page never flashes. */
+try { var t = localStorage.getItem("yanshui-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
 </head>
 <body>
 <div class="shell">
@@ -26,7 +30,10 @@
         <h1 id="pageTitle">Overview</h1>
         <p id="pageSub" class="top-sub"></p>
       </div>
-      <span id="modePill" class="mode-pill"></span>
+      <div class="top-tools">
+        <span id="modePill" class="mode-pill"></span>
+        <button id="themeBtn" class="theme-btn" type="button"></button>
+      </div>
     </header>
     <div id="view" class="view" aria-live="polite"><p class="loading">Loading data…</p></div>
   </main>

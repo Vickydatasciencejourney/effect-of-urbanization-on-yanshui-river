@@ -198,7 +198,7 @@
   function scoreCard(label, valueHTML, status, statusColor, pct, endText, sub, iconName) {
     return '<div class="card kpi" style="--c:var(' + statusColor + ')"><span class="k-label">' + esc(label) + "</span>" +
       '<span class="k-value">' + valueHTML + '</span><span class="k-badge">' + icon(iconName) + "</span>" +
-      '<span class="k-status" style="color:var(' + statusColor + ')">' + esc(status) + "</span>" + gaugeHTML(pct, statusColor, endText) + '<span class="k-sub">' + esc(sub) + "</span></div>";
+      '<span class="k-status" style="color:color-mix(in srgb, var(' + statusColor + ') 55%, var(--ink))">' + esc(status) + "</span>" + gaugeHTML(pct, statusColor, endText) + '<span class="k-sub">' + esc(sub) + "</span></div>";
   }
   function stationWorst(s) {
     var worst = { st: "none", text: "No quality readings yet", when: "", quality: false };
@@ -509,26 +509,81 @@
   function barOptions(unit) {
     return { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: unit }, grid: { color: cssVar("--line") } }, x: { grid: { display: false } } }, plugins: { legend: { display: false } } };
   }
+  /* What the township chart can show. Each value is worked out from one row of basin.townships. */
+  var TOWN = {
+    density: { label: "People per km²", unit: "people per km²", d: 0, of: function (q) { return q.people / q.area; } },
+    people: { label: "Population", unit: "people", d: 0, of: function (q) { return q.people; } },
+    built: { label: "Built-up area", unit: "km²", d: 2, of: function (q) { return q.built; } },
+    share: { label: "Built-up share", unit: "% of the township's area in the basin", d: 1, of: function (q) { return 100 * q.built / q.area; } }
+  };
   function pageLand(view) {
-    var b = basin.built_up, p = basin.people, surveys = [], classes = [];
+    var built = basin.built_up, people = basin.people, surveys = [], classes = [];
     basin.land_use.forEach(function (q) { if (surveys.indexOf(q[0]) < 0) surveys.push(q[0]); if (classes.indexOf(q[1]) < 0) classes.push(q[1]); });
-    if (!b.length || !p.length) { view.innerHTML = '<div class="card"><p class="small">Insufficient data available.</p></div>'; return; }
-    var b0 = b[0], b1 = b[b.length - 1], p1 = p[p.length - 1];
-    view.innerHTML = '<div class="grid g4">' +
-      kpi("Built-up area in " + b1[0], fmt(b1[1], 1) + " km²", fmt(b1[2], 1) + "% of the basin") +
-      kpi("Built-up area in " + b0[0], fmt(b0[1], 1) + " km²", fmt(b0[2], 1) + "% of the basin") +
-      kpi("Growth since " + b0[0], "× " + fmt(b1[1] / b0[1], 1), "Buildings only, from satellite maps") +
-      kpi("People in " + p1[0], fmt(p1[1] / 1000, 0) + " thousand", "Modelled, not counted") + "</div>" +
+    if (!built.length || !people.length) { view.innerHTML = '<div class="card"><p class="small">Insufficient data available.</p></div>'; return; }
+    var years = built.map(function (q) { return q[0]; }), lastYear = years[years.length - 1];
+    var towns = basin.townships.map(function (q) { return { zh: q[0], en: q[1], year: q[2], area: q[3], built: q[4], people: q[5] }; });
+    function options(chosen) { return years.map(function (y) { return "<option" + (y === chosen ? " selected" : "") + ">" + y + "</option>"; }).join(""); }
+    view.innerHTML = '<div class="card"><div class="bar"><div class="field"><label for="lFrom">From year</label><select id="lFrom">' + options(years[0]) + "</select></div>" +
+      '<div class="field"><label for="lTo">To year</label><select id="lTo">' + options(lastYear) + "</select></div>" +
+      '<div class="field"><label for="lTown">Compare townships by</label><select id="lTown">' + Object.keys(TOWN).map(function (k) { return '<option value="' + k + '">' + esc(TOWN[k].label) + "</option>"; }).join("") + "</select></div></div>" +
+      '<p class="small" style="margin-top:8px">The satellite maps exist for every fifth year. There is no figure for the years between.</p></div>' +
+      '<div class="grid g4" id="lKpi"></div>' +
       '<div class="grid g2"><div class="card"><div class="card-head"><h2>Built-up area</h2><p>Every 5 years</p></div><div class="chart-box"><canvas id="lBuilt" role="img" aria-label="Built-up area by year"></canvas></div></div>' +
       '<div class="card"><div class="card-head"><h2>Population</h2><p>Every 5 years</p></div><div class="chart-box"><canvas id="lPeople" role="img" aria-label="Population by year"></canvas></div></div></div>' +
-      '<div class="card"><div class="card-head"><h2>Land use by survey</h2><p>Share of the basin, estimated from district totals</p></div><div class="chart-box tall"><canvas id="lUse" role="img" aria-label="Land use share by survey"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h2>What the data says</h2></div><div class="grid g3">' + findingCard("built_up") + findingCard("urban_land") + findingCard("population") + "</div></div>";
-    chartBase();
-    makeChart($("#lBuilt"), { type: "bar", data: { labels: b.map(function (q) { return q[0]; }), datasets: [{ label: "Built-up area (km²)", data: b.map(function (q) { return q[1]; }), backgroundColor: cssVar("--accent"), borderRadius: 4 }] }, options: barOptions("km²") });
-    makeChart($("#lPeople"), { type: "bar", data: { labels: p.map(function (q) { return q[0]; }), datasets: [{ label: "Thousand people", data: p.map(function (q) { return q[1] / 1000; }), backgroundColor: cssVar("--caution"), borderRadius: 4 }] }, options: barOptions("thousand people") });
-    var pal = cfg.stationPalette.concat(["#8a8f98", "#b56576", "#c9ada7"]), opt = barOptions("% of the basin");
-    opt.scales.x.stacked = true; opt.scales.y.stacked = true; opt.scales.y.max = 100; opt.plugins.legend = { display: true, position: "bottom" };
-    makeChart($("#lUse"), { type: "bar", data: { labels: surveys, datasets: classes.map(function (c, i) { return { label: c, backgroundColor: pal[i % pal.length], data: surveys.map(function (s) { var q = basin.land_use.filter(function (x) { return x[0] === s && x[1] === c; })[0]; return q ? q[2] : 0; }) }; }) }, options: opt });
+      '<div class="card"><div class="card-head"><h2>Townships compared</h2><p id="lTownSub"></p></div><div class="chart-box towns"><canvas id="lTowns" role="img" aria-label="Townships compared between two years"></canvas></div>' +
+      '<p class="small" style="margin-top:8px">Only the part of each township inside the basin is counted, so these are not figures for whole townships. Today\'s borders are used for every year.</p></div>' +
+      '<div class="card"><div class="card-head"><h2>Township table</h2><p>Click a column to sort</p></div><div id="lTable"></div></div>' +
+      '<div class="card"><div class="card-head"><h2>Land use by survey</h2><p>Share of the basin, estimated from district totals. All surveys</p></div><div class="chart-box tall"><canvas id="lUse" role="img" aria-label="Land use share by survey"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h2>What the data says</h2><p>All years</p></div><div class="grid g3">' + ["built_up", "population", "population_density", "township_built_up_growth", "urban_land"].map(findingCard).join("") + "</div></div>";
+
+    function draw() {
+      killCharts(); chartBase();
+      var a = Math.min(+$("#lFrom").value, +$("#lTo").value), b = Math.max(+$("#lFrom").value, +$("#lTo").value);
+      function at(list, y) { return list.filter(function (q) { return q[0] === y; })[0]; }
+      function within(q) { return q[0] >= a && q[0] <= b; }
+      function density(y) {
+        var part = towns.filter(function (q) { return q.year === y; }), area = part.reduce(function (s, q) { return s + q.area; }, 0);
+        return area ? part.reduce(function (s, q) { return s + q.people; }, 0) / area : null;
+      }
+      var b0 = at(built, a), b1 = at(built, b), p0 = at(people, a), p1 = at(people, b), same = a === b;
+      function thousand(q) { return q ? fmt(q[1] / 1000, 0) + " thousand" : "n/a"; }
+      $("#lKpi").innerHTML = kpi("Built-up area in " + b, fmt(b1[1], 1) + " km²", fmt(b1[2], 1) + "% of the basin") +
+        (same ? kpi("Growth", "n/a", "Choose two different years") : kpi("Growth since " + a, "× " + fmt(b1[1] / b0[1], 2), "From " + fmt(b0[1], 1) + " km². Buildings only")) +
+        kpi("People in " + b, thousand(p1), (same ? "" : thousand(p0) + " in " + a + ". ") + "Modelled, not counted") +
+        kpi("People per km² in " + b, fmt(density(b), 0), same ? "Average of the whole basin" : fmt(density(a), 0) + " in " + a + ". Average of the whole basin");
+      var bs = built.filter(within), ps = people.filter(within);
+      makeChart($("#lBuilt"), { type: "bar", data: { labels: bs.map(function (q) { return q[0]; }), datasets: [{ label: "Built-up area (km²)", data: bs.map(function (q) { return q[1]; }), backgroundColor: cssVar("--accent"), borderRadius: 4 }] }, options: barOptions("km²") });
+      makeChart($("#lPeople"), { type: "bar", data: { labels: ps.map(function (q) { return q[0]; }), datasets: [{ label: "Thousand people", data: ps.map(function (q) { return q[1] / 1000; }), backgroundColor: cssVar("--caution"), borderRadius: 4 }] }, options: barOptions("thousand people") });
+
+      var M = TOWN[$("#lTown").value], rows = [];
+      towns.forEach(function (q) {
+        if (q.year !== b || q.en === "Outside Tainan") return;
+        var before = towns.filter(function (x) { return x.zh === q.zh && x.year === a; })[0];
+        rows.push({ name: q.en + " " + q.zh, area: q.area, b0: before.built, b1: q.built, grew: q.built - before.built, p0: before.people, p1: q.people, dens: q.people / q.area, v0: M.of(before), v1: M.of(q) });
+      });
+      rows.sort(function (x, y) { return y.v1 - x.v1; });
+      $("#lTownSub").textContent = M.label + (same ? ", " + b : ", " + a + " and " + b);
+      if (!rows.length) { chartMessage("lTowns", "Insufficient data available."); $("#lTable").innerHTML = '<p class="small">Insufficient data available.</p>'; }
+      else {
+        var sets = [{ label: String(b), data: rows.map(function (r) { return r.v1; }), backgroundColor: cssVar("--accent"), borderRadius: 3 }];
+        if (!same) sets.unshift({ label: String(a), data: rows.map(function (r) { return r.v0; }), backgroundColor: cssVar("--caution"), borderRadius: 3 });
+        var opt = barOptions(""); opt.indexAxis = "y";
+        opt.scales = { x: { beginAtZero: true, title: { display: true, text: M.unit }, grid: { color: cssVar("--line") } }, y: { grid: { display: false }, ticks: { autoSkip: false } } };
+        opt.plugins = { legend: { display: !same }, tooltip: { callbacks: { label: function (i) { return i.dataset.label + ": " + fmt(i.parsed.x, M.d) + " " + M.unit; } } } };
+        makeChart($("#lTowns"), { type: "bar", data: { labels: rows.map(function (r) { return r.name; }), datasets: sets }, options: opt });
+        var two = function (v) { return fmt(v, 2); }, whole = function (v) { return fmt(v, 0); };
+        makeTable($("#lTable"), [{ key: "name", label: "Township" }, { key: "area", label: "Area in basin (km²)", num: true, fmt: two }]
+          .concat(same ? [] : [{ key: "b0", label: "Built-up " + a + " (km²)", num: true, fmt: two }])
+          .concat([{ key: "b1", label: "Built-up " + b + " (km²)", num: true, fmt: two }])
+          .concat(same ? [] : [{ key: "grew", label: "Change (km²)", num: true, fmt: two }, { key: "p0", label: "People " + a, num: true, fmt: whole }])
+          .concat([{ key: "p1", label: "People " + b, num: true, fmt: whole }, { key: "dens", label: "People per km² " + b, num: true, fmt: whole }]), rows, { sortKey: "dens", dir: -1 });
+      }
+      var pal = cfg.stationPalette.concat(["#8a8f98", "#b56576", "#c9ada7"]), use = barOptions("% of the basin");
+      use.scales.x.stacked = true; use.scales.y.stacked = true; use.scales.y.max = 100; use.plugins.legend = { display: true, position: "bottom" };
+      makeChart($("#lUse"), { type: "bar", data: { labels: surveys, datasets: classes.map(function (c, i) { return { label: c, backgroundColor: pal[i % pal.length], data: surveys.map(function (s) { var q = basin.land_use.filter(function (x) { return x[0] === s && x[1] === c; })[0]; return q ? q[2] : 0; }) }; }) }, options: use });
+    }
+    ["lFrom", "lTo", "lTown"].forEach(function (id) { $("#" + id).addEventListener("change", draw); });
+    draw();
   }
 
   /* ----- floods and land height ----- */
@@ -891,6 +946,46 @@
     };
   }
 
+  /* ---------- light and dark theme ---------- */
+  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function savedTheme() { try { return localStorage.getItem("yanshui-theme"); } catch (e) { return null; } }
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return t ? t === "dark" : !!(systemDark && systemDark.matches);
+  }
+  function labelThemeButton() {
+    var dark = isDark(), b = $("#themeBtn");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      (dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>' : '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>') +
+      "</svg>" + (dark ? "Light mode" : "Dark mode");
+  }
+  /* Charts take their colours when drawn, so draw the page again and put the
+     reader's choices back as they were. */
+  function redrawInTheme() {
+    labelThemeButton();
+    var kept = {}, y = window.scrollY;
+    Array.prototype.forEach.call(document.querySelectorAll("#view select[id], #view input[id]"), function (f) { kept[f.id] = f.value; });
+    route();
+    Object.keys(kept).forEach(function (id) {
+      var f = document.getElementById(id);
+      if (!f || f.value === kept[id]) return;
+      f.value = kept[id];
+      f.dispatchEvent(new Event(f.tagName === "SELECT" ? "change" : "input"));
+    });
+    window.scrollTo(0, y);
+  }
+  function startTheme() {
+    labelThemeButton();
+    $("#themeBtn").addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("yanshui-theme", next); } catch (e) { /* the choice then lasts until the page closes */ }
+      redrawInTheme();
+    });
+    /* Follow the computer's setting until the reader chooses. */
+    if (systemDark) systemDark.addEventListener("change", function () { if (!savedTheme()) redrawInTheme(); });
+  }
+
   /* ---------- router ---------- */
   var RENDER = { overview: pageOverview, terrain: pageTerrain, quality: pageQuality, hydro: pageHydro, land: pageLand, floods: pageFloods, status: pageStatus };
   function route() {
@@ -915,7 +1010,7 @@
       stations = parseCSV(r[0]); obs = parseCSV(r[1]); terrainGrid = JSON.parse(r[2]); riverLine = JSON.parse(r[3]); basinLine = JSON.parse(r[4]); basin = JSON.parse(r[5]);
       buildNav(); route();
       window.addEventListener("hashchange", route);
-      if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", route);
+      startTheme();
     })
     .catch(function (err) {
       $("#view").innerHTML = '<div class="notice"><strong>The data files could not be loaded.</strong><span>' + esc(err.message) + ". Is the local program running?</span></div>";

@@ -16,7 +16,7 @@ Addresses:
     POST /api/hide       hide a note or a saved comparison
 
 Run from the project folder, then open http://localhost:8765
-    PYTHONPATH=src .venv/bin/python -m analyst_agent.dashboard_server
+    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.dashboard_server
 """
 
 import json
@@ -307,7 +307,7 @@ def main():
     config = load_config()
     if not config["database"].is_file():
         sys.exit("The research database does not exist yet. Build it first with:\n"
-                 "PYTHONPATH=src .venv/bin/python -m analyst_agent.research_db")
+                 f'PYTHONPATH=src "{sys.executable}" -m analyst_agent.research_db')
     try:
         server = make_server(config)
     except OSError as error:

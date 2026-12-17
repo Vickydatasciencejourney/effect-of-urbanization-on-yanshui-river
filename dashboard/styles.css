@@ -5,7 +5,7 @@
   --frame: #f3f3f0;
   --card: #ffffff;
   --ink: #17201d;
-  --muted: #68736f;
+  --muted: #606b67;
   --line: #e4e6e2;
   --accent: #1f7a5c;
   --accent-soft: #e6f2ec;
@@ -33,6 +33,13 @@
     --stage: #0f1c24; --good: #46c28b; --caution: #e8ad48; --alert: #e5605f; --none: #3a4a43;
     --demo-ink: #f0c36a; --demo-bg: #3a2c0e; --shadow: none; color-scheme: dark;
   }
+}
+/* Chosen with the switch. Keep these values the same as in the block above. */
+:root[data-theme="dark"] {
+  --page: #0b1411; --frame: #101b17; --card: #16231e; --ink: #e6efea; --muted: #94a59d; --line: #25352e;
+  --accent: #53c59a; --accent-soft: #163329; --accent-ink: #06231a; --rail-btn: #16231e; --rail-active: #e6efea; --rail-active-ink: #101b17;
+  --stage: #0f1c24; --good: #46c28b; --caution: #e8ad48; --alert: #e5605f; --none: #3a4a43;
+  --demo-ink: #f0c36a; --demo-bg: #3a2c0e; --shadow: none; color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -127,9 +134,9 @@ a.navcard:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--accen
 .btn[aria-pressed="true"] { background: var(--rail-active); color: var(--rail-active-ink); }
 
 .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-.pill.good { background: color-mix(in srgb, var(--good) 15%, var(--card)); color: var(--good); }
-.pill.caution { background: color-mix(in srgb, var(--caution) 18%, var(--card)); color: var(--caution); }
-.pill.alert { background: color-mix(in srgb, var(--alert) 15%, var(--card)); color: var(--alert); }
+.pill.good { background: color-mix(in srgb, var(--good) 15%, var(--card)); color: color-mix(in srgb, var(--good) 55%, var(--ink)); }
+.pill.caution { background: color-mix(in srgb, var(--caution) 18%, var(--card)); color: color-mix(in srgb, var(--caution) 55%, var(--ink)); }
+.pill.alert { background: color-mix(in srgb, var(--alert) 15%, var(--card)); color: color-mix(in srgb, var(--alert) 55%, var(--ink)); }
 .pill.none { background: var(--frame); color: var(--muted); }
 
 .chart-box { position: relative; height: 260px; }
@@ -182,7 +189,7 @@ tbody tr:hover { background: var(--accent-soft); }
 .matrix .m-name { padding: 7px 4px; font-weight: 600; }
 .m-cell.none { color: var(--muted); background: transparent; border: 1px dashed var(--line); }
 .m-cell.demo { color: var(--demo-ink); background: var(--demo-bg); }
-.m-cell.real { color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); }
+.m-cell.real { color: color-mix(in srgb, var(--good) 55%, var(--ink)); background: color-mix(in srgb, var(--good) 14%, var(--card)); }
 
 /* 3D terrain */
 .t-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
@@ -235,3 +242,9 @@ tbody tr:hover { background: var(--accent-soft); }
 
 /* real data: 28 stations, so the watchlist scrolls inside its card */
 .watch { max-height: 460px; overflow-y: auto; padding-right: 6px; }
+
+/* light and dark switch */
+.top-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.theme-btn { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; background: var(--card); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
+.theme-btn svg { width: 16px; height: 16px; }
+.chart-box.towns { height: 520px; }

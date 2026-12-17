@@ -76,14 +76,15 @@ def _window(ring, left, top, size, width, height, name):
 
 
 def _values_inside(cells, box, ring, left, top, size):
-    """The values of the squares whose centre is inside the outline."""
+    """The squares whose centre is inside the outline: (values, centre x, centre y)."""
     grid_x, grid_y = np.meshgrid(left + (np.arange(box[0], box[2]) + 0.5) * size,
                                  top - (np.arange(box[1], box[3]) + 0.5) * size)
-    return cells[inside_polygon(grid_x, grid_y, ring)]
+    inside = inside_polygon(grid_x, grid_y, ring)
+    return cells[inside], grid_x[inside], grid_y[inside]
 
 
-def measure_built_up(zip_path, boundary_path):
-    """Return (built-up km2, basin km2 as counted on this grid)."""
+def built_up_squares(zip_path, boundary_path):
+    """Every square in the basin: (built-up m2, centre x, centre y, square width in m)."""
     ring, data = _read_outline(boundary_path), _read_map(zip_path)
     limit, Image.MAX_IMAGE_PIXELS = Image.MAX_IMAGE_PIXELS, None  # the maps are large
     try:
@@ -95,11 +96,17 @@ def measure_built_up(zip_path, boundary_path):
     finally:
         Image.MAX_IMAGE_PIXELS = limit
 
-    values = _values_inside(cells, box, ring, left, top, size)
+    values, x, y = _values_inside(cells, box, ring, left, top, size)
     if (values == NO_DATA).any():
         raise DatabaseError(f"{zip_path.name}: part of the basin has no data.")
     if not values.size or values.max() > size * size:
         raise DatabaseError(f"{zip_path.name}: built-up values are out of range.")
+    return values, x, y, size
+
+
+def measure_built_up(zip_path, boundary_path):
+    """Return (built-up km2, basin km2 as counted on this grid)."""
+    values, _, _, size = built_up_squares(zip_path, boundary_path)
     return values.sum() / 1e6, values.size * size * size / 1e6
 
 
@@ -139,8 +146,8 @@ def _unpack_lzw(packed, width, height):
         return image.tobytes()
 
 
-def measure_population(zip_path, boundary_path):
-    """Return the modelled number of residents inside the basin."""
+def population_squares(zip_path, boundary_path):
+    """Every square in the basin: (residents, centre x, centre y, square width in m)."""
     ring, data = _read_outline(boundary_path), _read_map(zip_path)
     tags = _read_bigtiff_tags(data)
     if tags.get(258) != (64,) or tags.get(259) != (5,) or tags.get(317, (1,)) != (1,):
@@ -163,7 +170,12 @@ def measure_population(zip_path, boundary_path):
     x0, y0 = first_col * tile_w, first_row * tile_h
     cells = np.vstack(rows)[box[1] - y0:box[3] - y0, box[0] - x0:box[2] - x0]
 
-    values = _values_inside(cells, box, ring, left, top, size)
+    values, x, y = _values_inside(cells, box, ring, left, top, size)
     if not values.size or not np.isfinite(values).all() or values.min() < 0:
         raise DatabaseError(f"{zip_path.name}: part of the basin has no data.")
-    return float(values.sum())
+    return values, x, y, size
+
+
+def measure_population(zip_path, boundary_path):
+    """Return the modelled number of residents inside the basin."""
+    return float(population_squares(zip_path, boundary_path)[0].sum())

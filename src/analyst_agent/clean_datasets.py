@@ -8,7 +8,7 @@ Rules followed for every dataset:
   * Every change is written to the cleaning_logs table and the cleaning report.
 
 Run after river_analysis, from the project folder:
-    PYTHONPATH=src .venv/bin/python -m analyst_agent.clean_datasets
+    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.clean_datasets
 """
 
 import calendar

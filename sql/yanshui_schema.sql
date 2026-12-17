@@ -230,6 +230,17 @@ CREATE TABLE IF NOT EXISTS basin_population (
     residents  REAL NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS township_urbanisation (
+    -- The part of each township INSIDE the basin, from the GHSL maps, every 5 years.
+    district      TEXT NOT NULL,          -- Chinese name
+    district_en   TEXT NOT NULL,
+    year          INTEGER NOT NULL,
+    area_km2      REAL NOT NULL,          -- area inside the basin, counted in 100 m squares
+    built_up_km2  REAL NOT NULL,
+    residents     REAL NOT NULL,          -- modelled, not counted
+    PRIMARY KEY (district, year)
+);
+
 CREATE TABLE IF NOT EXISTS district_population_2020 (
     district          TEXT PRIMARY KEY,   -- 2020 census, whole district
     residents         INTEGER NOT NULL,

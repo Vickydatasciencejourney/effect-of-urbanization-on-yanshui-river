@@ -44,7 +44,7 @@
       "label": "Land use",
       "icon": "grid",
       "enabled": true,
-      "blurb": "Built-up area, land use and population inside the basin."
+      "blurb": "Built-up area, population, density and townships inside the basin. Choose the years to compare."
     },
     {
       "id": "floods",

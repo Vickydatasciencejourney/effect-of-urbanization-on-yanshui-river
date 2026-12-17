@@ -7,7 +7,7 @@ the SURFACE, so buildings and trees make a city look a few metres too high.
 Rivers: the official Water Resources Agency (WRA) files.
 
 Run from the project folder:
-    PYTHONPATH=src .venv/bin/python -m analyst_agent.terrain
+    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.terrain
 """
 
 import base64

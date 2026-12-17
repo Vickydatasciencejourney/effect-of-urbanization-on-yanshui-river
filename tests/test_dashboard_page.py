@@ -99,3 +99,18 @@ def test_every_dimension_and_result_name_is_known():
 
 def test_reach_follows_the_river_from_east_to_west():
     assert [reach_of(lon) for lon in (120.35, 120.25, 120.15)] == ["Upstream", "Midstream", "Downstream"]
+
+
+def test_both_themes_define_the_same_colours():
+    """The dark colours are written twice in the CSS; they must never drift apart."""
+    css = (PAGE_FOLDER / "styles.css").read_text(encoding="utf-8")
+
+    def tokens(start):
+        block = css[css.index(start) + len(start):]
+        return dict(re.findall(r"(--[\w-]+):\s*([^;]+);", block[:block.index("}")]))
+
+    system = tokens(':root:not([data-theme="light"]) {')
+    chosen = tokens(':root[data-theme="dark"] {')
+    assert system == chosen and len(system) > 15
+    fonts_and_shape = {"--font-body", "--font-head", "--radius"}
+    assert set(tokens(":root {")) - set(system) == fonts_and_shape

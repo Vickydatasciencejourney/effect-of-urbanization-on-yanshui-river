@@ -9,6 +9,7 @@ import csv
 import io
 import json
 import sqlite3
+import sys
 
 import numpy as np
 
@@ -33,7 +34,7 @@ def _layers(config):
     """The prepared map file (elevation, rivers, station details)."""
     if not config["map_layers"].is_file():
         raise DatabaseError("The map file is missing. Build it with: "
-                            "PYTHONPATH=src .venv/bin/python -m analyst_agent.terrain")
+                            f'PYTHONPATH=src "{sys.executable}" -m analyst_agent.terrain')
     return json.loads(config["map_layers"].read_text(encoding="utf-8"))
 
 
@@ -116,6 +117,14 @@ def _results(conn, config):
     return results
 
 
+def _townships(conn):
+    """Township figures, or an empty list if townships.py has not been run yet."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'township_urbanisation'").fetchone():
+        return []
+    return conn.execute("SELECT district, district_en, year, area_km2, built_up_km2, residents"
+                        " FROM township_urbanisation ORDER BY district, year").fetchall()
+
+
 def basin_json(conn, config):
     """Basin-wide series and the saved results."""
     def table(sql):
@@ -125,6 +134,7 @@ def basin_json(conn, config):
         "results": _results(conn, config),
         "built_up": table("SELECT year, built_up_km2, percent_of_basin FROM built_up_area ORDER BY year"),
         "people": table("SELECT year, residents FROM basin_population ORDER BY year"),
+        "townships": _townships(conn),
         "land_use": table("SELECT survey, class_name, percent_of_basin FROM land_use ORDER BY survey, class_name"),
         "floods": table("SELECT year, source, places FROM flood_reports ORDER BY year, source"),
         "rain": table("SELECT year, month, rain_mm FROM basin_monthly_rainfall WHERE rain_mm IS NOT NULL"
