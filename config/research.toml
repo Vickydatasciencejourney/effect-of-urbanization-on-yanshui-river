@@ -1,0 +1,46 @@
+# Where the genuine Yanshui River research data lives.
+# "~" means your home folder. If you move the data, change it here only.
+
+[paths]
+research_data = "~/Downloads/hydrodynamic of wave/river yenshui raw data/research_data"
+
+# These are inside the research_data folder.
+database        = "processed/yanshui.sqlite"
+inventory       = "metadata/dataset_inventory.csv"
+download_log    = "metadata/download_log.csv"
+data_sources    = "metadata/data_sources.csv"
+grid_points     = "metadata/stations_vs_yanshui_basin.csv"
+basin_boundary  = "processed/yanshui_basin_wgs84.geojson"
+rainfall        = "raw/rainfall/NCDR_TCCIP_gridded_monthly_rain_Tainan.csv"
+yearbook_folder = "raw/river_discharge"
+built_up_folder = "raw/urbanisation"
+discharge_csv   = "processed/xinshi_daily_discharge_2001_2023.csv"
+basin_shapefile = "raw/watershed_gis/WRA_BASIN_shp.zip"
+
+temperature     = "raw/other_environmental/NCDR_TCCIP_gridded_monthly_temperature_Tainan.csv"
+groundwater     = "raw/other_environmental/WRA_groundwater_quality_history_161086.csv"
+land_use_folder = "raw/land_use"
+census          = "raw/urbanisation/DGBAS_census_Tainan_resident_population_by_district_2020_mp06005a109.xml"
+floods          = "raw/flooding_typhoon/NCDR_flood_disaster_points_recent5yr_130016.csv"
+elevation_folder = "raw/watershed_gis"           # Copernicus_DSM_COG_10_N2?_00_E120_00_DEM.tif
+river_lines     = "raw/watershed_gis/WRA_RIVER_shp.zip"
+river_channels  = "raw/watershed_gis/WRA_RIVERPOLY_shp.zip"
+wells           = "raw/other_environmental/WRA_groundwater_wells_32718.csv"
+districts       = "raw/watershed_gis/NLSC_township_boundaries_TWD97_1140318.zip"
+map_layers      = "processed/map_layers.json"    # generated file, safe to rebuild
+district_share  = "metadata/yanshui_basin_district_share.csv"
+workspace       = "processed/workspace.sqlite"   # your notes and saved comparisons
+cleaned_folder  = "processed/cleaned"            # generated files, safe to rebuild
+cleaning_report = "reports/cleaning_report.md"   # generated file
+
+# Parts shown as "Insufficient data available" until the question is settled.
+# The data stays in the database. Delete a line here to show that part again.
+[insufficient]
+LEVEL = "The water level at 新市 dropped suddenly in 2006. The gauge's history is needed to know why."
+level_at_same_flow = "The gauge's history is needed to know whether the channel or the gauge changed."
+runoff_share = "In some years the river carried more water than the rain supplied, and the cause is unknown."
+q_trend = "Only 14 complete years, and a possible gauge change in 2006, so a trend cannot be judged yet."
+
+[dashboard]
+# The dashboard is only reachable from this computer, at http://localhost:8765
+port = 8765

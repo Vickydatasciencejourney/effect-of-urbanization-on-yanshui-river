@@ -143,8 +143,10 @@ def _failed(result, stage, message):
     return result
 
 
-def answer_question(question, db_path=DEFAULT_DB_PATH, max_rows=DEFAULT_MAX_ROWS):
+def answer_question(question, db_path=DEFAULT_DB_PATH, max_rows=DEFAULT_MAX_ROWS, tables=None):
     """Answer one plain-English question about the database.
+
+    `tables` limits which tables the model is told about (default: all).
 
     Returns a QueryResult. This function does not raise for ordinary problems
     (Ollama off, bad SQL, unknown table...): check result.ok and result.error.
@@ -159,7 +161,7 @@ def answer_question(question, db_path=DEFAULT_DB_PATH, max_rows=DEFAULT_MAX_ROWS
 
     # 1. Show the model what the database looks like.
     try:
-        schema = get_schema_text(db_path)
+        schema = get_schema_text(db_path, tables)
     except DatabaseError as error:
         return _failed(result, "database", str(error))
     if not schema.strip():

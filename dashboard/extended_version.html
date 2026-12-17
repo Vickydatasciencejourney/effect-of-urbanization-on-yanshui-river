@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yanshui River Basin — Research Dashboard</title>
+  <!-- Load Inter font and Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load MapLibre GL JS 4.7.1 for True 3D Terrain, Satellite Imagery & Topographic Contours -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Load Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background-color: #f1f5f9;
+    }
+    /* MapLibre 3D Container & Custom Station Pins */
+    /* Keep the required credits above the bar at the bottom of the map */
+    .maplibregl-ctrl-bottom-right { bottom: 30px !important; }
+    .maplibregl-map {
+      font-family: 'Inter', sans-serif;
+    }
+    .maplibregl-popup-content {
+      border-radius: 14px !important;
+      padding: 12px 14px !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25) !important;
+      border: 1px solid #e2e8f0;
+    }
+    .station-3d-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .station-3d-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .station-3d-stem {
+      width: 3px;
+      height: 16px;
+      background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.35));
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.4);
+    }
+    .station-3d-base {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.35);
+    }
+    .station-3d-marker.selected-pin .station-3d-badge {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.55), 0 8px 18px rgba(15, 23, 42, 0.55);
+    }
+    .station-3d-marker.dimmed-pin {
+      opacity: 0.48;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. HEADER -->
+    <header class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="basinBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Yanshui River basin</span>
+          <span id="dataBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">Loading data…</span>
+          <span id="terrainBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">Loading map…</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Yanshui River Basin — Research Dashboard</h1>
+        <p class="text-sm text-slate-600">Explore the real research data, see every saved calculation with its formula and source, and ask questions in plain English.</p>
+      </div>
+    </header>
+
+    <div id="loadError" role="alert" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm"></div>
+
+    <!-- 2. ASK THE DATA ANALYST AGENT PANEL -->
+    <section aria-label="Ask the Data Analyst Agent" class="bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 font-bold text-sm">
+            AI
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Ask the Data Analyst Agent</h2>
+            <p class="text-xs text-slate-300">
+              Your question goes to Qwen on this computer. Qwen writes a read-only SQL query, and the answer comes from your research database.
+            </p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 self-start md:self-auto">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Read-Only SELECT Guard Active
+        </span>
+      </div>
+
+      <!-- Natural language query input form -->
+      <form id="agentQueryForm" class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="agentQueryInput"
+          type="text"
+          maxlength="500"
+          aria-label="Question for the data analyst agent"
+          placeholder="e.g., What was the average monthly rainfall in the watershed?"
+          class="flex-1 rounded-xl bg-slate-800/90 border border-slate-700 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-teal-400"
+        />
+        <button
+          id="agentSubmitBtn"
+          type="submit"
+          class="rounded-xl bg-teal-500 hover:bg-teal-400 active:bg-teal-600 text-slate-950 font-semibold text-sm px-5 py-2.5 transition cursor-pointer shrink-0 disabled:opacity-50"
+        >
+          Ask
+        </button>
+      </form>
+
+      <!-- Clickable preset agent prompts -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-slate-400 mr-1">Try asking:</span>
+        <button type="button" data-agent-prompt="What was the average monthly rainfall in the watershed?" class="agent-preset-btn text-xs bg-slate-800 hover:bg-slate-700 text-teal-200 border border-slate-700 rounded-full px-3 py-1.5 transition cursor-pointer">What was the average monthly rainfall in the watershed?</button>
+        <button type="button" data-agent-prompt="Which year had the highest total rainfall?" class="agent-preset-btn text-xs bg-slate-800 hover:bg-slate-700 text-teal-200 border border-slate-700 rounded-full px-3 py-1.5 transition cursor-pointer">Which year had the highest total rainfall?</button>
+        <button type="button" data-agent-prompt="Which 5 months had the most rainfall? Show the year and month" class="agent-preset-btn text-xs bg-slate-800 hover:bg-slate-700 text-teal-200 border border-slate-700 rounded-full px-3 py-1.5 transition cursor-pointer">Which 5 months had the most rainfall? Show the year and month</button>
+        <button type="button" data-agent-prompt="Which year had the highest average river discharge?" class="agent-preset-btn text-xs bg-slate-800 hover:bg-slate-700 text-teal-200 border border-slate-700 rounded-full px-3 py-1.5 transition cursor-pointer">Which year had the highest average river discharge?</button>
+      </div>
+
+      <!-- Answer and the SQL Qwen wrote -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+        <div class="lg:col-span-6 bg-slate-800/75 border border-slate-700/90 rounded-xl p-4 space-y-2" aria-live="polite">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-300">Answer</div>
+          <p id="agentAnswerText" class="text-sm text-white font-medium leading-relaxed">Ask a question, or press one of the examples.</p>
+          <div id="agentResultTable" class="table-scroll overflow-auto max-h-64"></div>
+        </div>
+        <div class="lg:col-span-6 bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-300 mb-2">SQL written by Qwen</div>
+            <pre id="sqlPreviewBox" class="text-teal-300 font-mono text-xs overflow-x-auto leading-relaxed whitespace-pre-wrap"></pre>
+          </div>
+          <p class="mt-3 pt-2 border-t border-slate-800/90 text-[11px] text-slate-400">Qwen is a small model and can misread a question. Check that the SQL matches what you asked before using a number in your research.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FILTERS -->
+    <section aria-label="Filters" class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+        <div class="lg:col-span-3">
+          <label for="parameterFilter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Measurement</label>
+          <select id="parameterFilter" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div class="lg:col-span-3">
+          <label for="stationFilter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Location</label>
+          <select id="stationFilter" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="periodFilter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Period</label>
+          <select id="periodFilter" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="seasonFilter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Season</label>
+          <select id="seasonFilter" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="ALL">All months</option>
+            <option value="wet">Wet (May–Oct)</option>
+            <option value="dry">Dry (Nov–Apr)</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <button id="resetViewBtn" type="button" class="w-full rounded-xl border border-slate-300 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-800 font-semibold text-sm px-4 py-2.5 transition cursor-pointer">Reset</button>
+        </div>
+      </div>
+      <div class="mt-3.5 pt-3 border-t border-slate-100 text-xs text-slate-500"><span id="activeSliceSummary"></span></div>
+    </section>
+
+    <!-- RESULTS PANEL: every saved calculation -->
+    <section aria-label="Saved calculations" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Research Results</h2>
+        <p class="text-xs text-slate-500">Every calculation saved in the database appears here. These use the full record and do not change with the filters.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="downloadResultsBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3.5 py-2 transition cursor-pointer">Download results (CSV)</button>
+        <a href="/report" target="_blank" rel="noopener" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3.5 py-2 transition cursor-pointer">Open printable report (PDF)</a>
+      </div>
+      <div id="resultsList" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      <div id="waitingBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-amber-900">Insufficient data available</h3>
+        <p class="text-xs text-amber-900">These parts are paused until their open question is settled.</p>
+        <ul id="waitingList" class="text-xs text-slate-700 space-y-1.5 list-disc pl-4"></ul>
+      </div>
+    </section>
+
+    <!-- COMPARE TWO MEASUREMENTS -->
+    <section aria-label="Compare two measurements" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Compare two measurements</h2>
+        <p class="text-xs text-slate-500">See whether two things rise and fall together. A link is not proof that one causes the other.</p>
+      </div>
+      <form id="compareForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+        <div class="lg:col-span-3"><label for="compareX" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Across (x)</label><select id="compareX" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select></div>
+        <div class="lg:col-span-3"><label for="compareY" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Up (y)</label><select id="compareY" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select></div>
+        <div class="lg:col-span-2"><label for="compareStep" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">One point per</label><select id="compareStep" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"><option value="month">Month</option><option value="year">Year</option></select></div>
+        <label class="lg:col-span-2 flex items-center gap-2 text-sm text-slate-700 py-2.5"><input id="compareSeason" type="checkbox" class="w-4 h-4 accent-teal-600" /> Remove the season</label>
+        <button type="submit" class="lg:col-span-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-4 py-2.5 transition cursor-pointer">Compare</button>
+      </form>
+      <div id="compareResult" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5" aria-live="polite">
+        <div id="compareChartBox" class="lg:col-span-7 relative min-h-[300px]"><canvas id="compareChart" aria-label="Scatter plot of the two measurements"></canvas></div>
+        <div class="lg:col-span-5 space-y-3 text-sm text-slate-700">
+          <h3 id="compareTitle" class="font-semibold text-slate-900"></h3>
+          <p id="compareFinding"></p>
+          <dl id="compareNumbers" class="grid grid-cols-2 gap-2 text-xs"></dl>
+          <button id="compareSaveBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3.5 py-2 transition cursor-pointer">Save to Research Results</button>
+          <span id="compareSaved" class="text-xs text-teal-700"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE 3D EARTH, CONTOUR & TERRAIN VIEWER + STATION DIRECTORY -->
+    <section aria-label="Interactive 3D Yanshui River Basin Terrain Explorer" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- 3D MapLibre Terrain & Contour Viewer -->
+      <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col space-y-3">
+        <!-- Top Map Header + Live Google Earth Launcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">Yanshui Basin Map</h2>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 text-sky-800 border border-sky-200">
+                Official basin outline (WRA)
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Pins show the average month at each place. Drag to pan, right-drag (or Ctrl+drag) to tilt. Heights: Copernicus GLO-30. Rivers and outline: WRA.
+            </p>
+          </div>
+
+          <a
+            id="launchGoogleEarthBtn"
+            href="https://earth.google.com/web/@23.022,120.235,350a,28000d,35y,-18h,58t,0r"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-3.5 py-2.5 shadow-sm transition shrink-0"
+          >
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="launchGoogleEarthLabel">Launch Live Google Earth 3D</span>
+          </a>
+        </div>
+
+        <!-- 3D Terrain, Hypsometric Color & Contour Controls Toolbar -->
+        <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3 items-center text-xs">
+          <!-- Layer Toggle Pills -->
+          <div class="xl:col-span-5 flex flex-wrap items-center gap-1.5">
+            <button
+              id="toggleSatelliteBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600"
+            >
+              Satellite Earth
+            </button>
+            <button
+              id="toggleHypsoBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600"
+            >
+              Elevation Colors
+            </button>
+            <button
+              id="toggleContoursBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600"
+            >
+              Contours (10m/50m)
+            </button>
+          </div>
+
+          <!-- 3D Pitch Slider -->
+          <div class="xl:col-span-3 flex items-center gap-2">
+            <label for="pitchSlider" class="font-semibold text-slate-700 whitespace-nowrap">
+              3D Tilt: <span id="pitchValueLabel" class="font-mono text-teal-700">56°</span>
+            </label>
+            <input
+              id="pitchSlider"
+              type="range"
+              min="0"
+              max="70"
+              value="56"
+              class="w-full accent-teal-600 cursor-pointer"
+            />
+          </div>
+
+          <!-- Terrain Exaggeration Slider -->
+          <div class="xl:col-span-3 flex items-center gap-2">
+            <label for="exagSlider" class="font-semibold text-slate-700 whitespace-nowrap">
+              Height ×: <span id="exagValueLabel" class="font-mono text-teal-700">2.4x</span>
+            </label>
+            <input
+              id="exagSlider"
+              type="range"
+              min="1.0"
+              max="10.0"
+              step="0.5"
+              value="3"
+              class="w-full accent-teal-600 cursor-pointer"
+            />
+          </div>
+
+          <!-- Quick Compass / Rotate Button -->
+          <div class="xl:col-span-1 flex justify-end">
+            <button
+              id="rotateCameraBtn"
+              type="button"
+              title="Rotate 3D Camera Bearing +45°"
+              class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-slate-700 transition cursor-pointer"
+            >
+              ↻ 45°
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Map Canvas + Floating Legend & Live Cursor Readout -->
+        <div class="relative w-full h-[430px] sm:h-[470px] rounded-xl border border-slate-300 overflow-hidden bg-slate-900">
+          <div id="yanshui3DMap" class="w-full h-full"></div>
+
+          <!-- Floating Elevation & Contour Color Legend (Bottom-Left) -->
+          <div class="absolute bottom-9 left-3 z-20 bg-slate-950/85 backdrop-blur-sm text-white border border-slate-700/80 rounded-xl p-2.5 text-[11px] shadow-lg max-w-[250px] space-y-1.5 pointer-events-none">
+            <div class="font-semibold text-slate-200 flex items-center justify-between gap-2">
+              <span>Height above sea level</span>
+              <span class="font-mono text-[10px] text-teal-300">metres</span>
+            </div>
+            <!-- Gradient bar matching hypsometric shader -->
+            <div
+              class="h-2.5 w-full rounded-full border border-white/20"
+              style="background: linear-gradient(90deg, #1e3a8a 0 14.2%, #0f766e 0 28.5%, #14b8a6 0 42.8%, #65a30d 0 57.1%, #eab308 0 71.4%, #ea580c 0 85.7%, #b91c1c 0);"
+            ></div>
+            <div class="flex justify-between text-[10px] font-mono text-slate-300">
+              <span>&lt;0</span><span>0</span><span>5</span><span>10</span><span>20</span><span>50</span><span>100+</span>
+            </div>
+            <div class="pt-1 border-t border-slate-800 text-[10px] text-amber-200">Surface height: includes buildings and trees</div>
+          </div>
+
+          <!-- Live Cursor Coordinate, Elevation & Reach Readout Bar (Bottom) -->
+          <div class="absolute bottom-0 inset-x-0 z-20 bg-slate-950/90 text-slate-200 px-3 py-1.5 text-[11px] font-mono flex flex-wrap items-center justify-between gap-2 border-t border-slate-800">
+            <span id="cursorCoordReadout">Move the cursor over the map</span>
+            <span class="text-[10px] text-slate-400">Google Earth opens in a new tab</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Station Location Guide & 3D Camera Navigator -->
+      <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Places measured</h2>
+            <p class="text-xs text-slate-500">Press one to select it</p>
+          </div>
+          <button id="showAllStationsMapBtn" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-800 underline cursor-pointer">
+            Show whole basin
+          </button>
+        </div>
+
+        <div id="stationDirectoryList" class="space-y-2.5 overflow-y-auto max-h-[505px] pr-1 table-scroll">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SUMMARY CARDS -->
+    <section aria-label="Summary cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-kpi-label="Average month" data-sampled="Middle value">Average month</div>
+        <div id="kpiMeanValue" class="mt-2 text-2xl font-bold text-slate-900">—</div>
+        <div id="kpiMeanSub" class="mt-1 text-xs text-slate-500"></div>
+      </div>
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-kpi-label="Highest month" data-sampled="Highest sample">Highest month</div>
+        <div id="kpiMaxValue" class="mt-2 text-2xl font-bold text-slate-900">—</div>
+        <div id="kpiMaxSub" class="mt-1 text-xs text-slate-500"></div>
+      </div>
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-kpi-label="Lowest month" data-sampled="Lowest sample">Lowest month</div>
+        <div id="kpiMinValue" class="mt-2 text-2xl font-bold text-slate-900">—</div>
+        <div id="kpiMinSub" class="mt-1 text-xs text-slate-500"></div>
+      </div>
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-kpi-label="Months of data" data-sampled="Number of samples">Months of data</div>
+        <div id="kpiCountValue" class="mt-2 text-2xl font-bold text-slate-900">—</div>
+        <div id="kpiCountSub" class="mt-1 text-xs text-slate-500"></div>
+      </div>
+    </section>
+
+    <!-- 6. CHARTS: TIME-SERIES TREND & UPSTREAM-TO-DOWNSTREAM COMPARISON -->
+    <section aria-label="Analytical Charts" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 id="timeSeriesTitle" class="text-base font-bold text-slate-900">Rainfall over time</h2>
+            <p id="timeSeriesSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[295px] w-full">
+          <canvas id="timeSeriesChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 id="stationBarTitle" class="text-base font-bold text-slate-900">Comparison by location</h2>
+            <p id="stationBarSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[295px] w-full">
+          <canvas id="stationComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-12 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+        <h2 id="spreadTitle" class="text-base font-bold text-slate-900">How the values are spread</h2>
+        <p id="spreadSubtitle" class="text-xs text-slate-500 mt-0.5 mb-4"></p>
+        <div class="relative h-56 w-full"><canvas id="spreadChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE SEARCHABLE & SORTABLE DATA INSPECTOR TABLE -->
+    <section aria-label="Data Inspector Table" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Data table</h2>
+          <p id="tableSummaryLabel" class="text-xs text-slate-500"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="downloadChartBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3.5 py-2 transition cursor-pointer">Download chart (PNG)</button>
+          <button id="downloadTableBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3.5 py-2 transition cursor-pointer">Download rows (CSV)</button>
+          <input
+            id="tableSearchInput"
+            type="text"
+            placeholder="Search location or date, e.g. 2009-08"
+            aria-label="Search data inspector table"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 w-64"
+          />
+        </div>
+      </div>
+
+      <div class="table-scroll overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50 text-slate-600 font-semibold select-none">
+            <tr>
+              <th data-sort-key="station_id" class="sortable-col py-2.5 px-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap">Location ↕</th>
+              <th data-sort-key="date" class="sortable-col py-2.5 px-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap">Month ↕</th>
+              <th data-sort-key="season" class="sortable-col py-2.5 px-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap">Season ↕</th>
+              <th data-sort-key="value" class="sortable-col py-2.5 px-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap text-right">Value ↕</th>
+              <th data-sort-key="qc_flag" class="sortable-col py-2.5 px-3 cursor-pointer hover:bg-slate-100 whitespace-nowrap">Quality check ↕</th>
+              <th class="py-2.5 px-3 whitespace-nowrap text-center">Map</th>
+            </tr>
+          </thead>
+          <tbody id="inspectorTableBody" class="divide-y divide-slate-100 bg-white text-slate-700">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RESEARCH NOTES -->
+    <section aria-label="Research notes" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Research notes</h2>
+        <p class="text-xs text-slate-500">Keep your questions, hypotheses and decisions here. They are saved on this computer and included in the report.</p>
+      </div>
+      <form id="noteForm" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        <div class="lg:col-span-3"><label for="noteKind" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Kind</label><select id="noteKind" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select></div>
+        <div class="lg:col-span-7"><label for="noteText" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Note</label><textarea id="noteText" rows="2" maxlength="4000" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea></div>
+        <button type="submit" class="lg:col-span-2 lg:mt-6 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-4 py-2.5 transition cursor-pointer">Save note</button>
+      </form>
+      <p id="noteMessage" role="status" class="text-xs text-rose-700"></p>
+      <ul id="notesList" class="space-y-2 text-sm"></ul>
+    </section>
+
+    <!-- DATA CLEANING -->
+    <section aria-label="Data cleaning" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-3">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Data cleaning</h2>
+        <p class="text-xs text-slate-500">Raw files are never changed. Doubtful values are kept and flagged, but left out of the analysis. Nothing is filled in.</p>
+      </div>
+      <div class="table-scroll overflow-x-auto border border-slate-200 rounded-xl"><table id="cleaningSummary" class="min-w-full text-xs"></table></div>
+      <details>
+        <summary class="cursor-pointer text-sm font-semibold text-teal-700">Every change and check, with the reason</summary>
+        <div class="mt-3 table-scroll overflow-x-auto border border-slate-200 rounded-xl"><table id="cleaningLog" class="min-w-full text-xs"></table></div>
+      </details>
+    </section>
+
+    <!-- 8. SOURCES -->
+    <section aria-label="Data sources" class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-3">
+      <details>
+        <summary class="cursor-pointer text-base font-bold text-slate-900">Data sources</summary>
+        <ol id="sourcesList" class="mt-3 space-y-2 text-xs text-slate-600"></ol>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * 1. DATA
+     * Every number on this page comes from the local program (/api/dashboard),
+     * which reads the SQLite research database. No measurement is typed in here.
+     */
+    let DATA = null;
+    let STATION_MAP = {};
+
+    // What each measurement needs, filled in by start():
+    //   stations  its places on the map
+    //   rows      one row per place and month
+    //   overall   one row per month for "all places" (the basin average, or the gauge)
+    const LOADED = {};
+    const EMPTY = { stations: [], rows: [], overall: [] };
+    const current = () => LOADED[state.parameter] || EMPTY;
+
+    // A measurement with available: false shows "No data yet". To add one, load
+    // it into the database, serve it, and describe it here.
+    const PARAMETERS = {
+      RAIN: { label: 'Monthly rainfall (mm)', noun: 'rainfall', unit: 'mm', available: true, allText: 'Basin average', yearly: 'total', pinNote: 'Centre of a 5 km rainfall grid cell.<br>Not a physical rain gauge.' },
+      FLOW: { label: 'River discharge (m³/s)', noun: 'river discharge', unit: 'm³/s', available: true, allText: '新市 gauge', yearly: 'average', pinNote: 'WRA river gauge 1650H006.<br>Measures the 146 km² upstream, not the lower urban basin.' },
+      LEVEL: { label: 'River water level (m)', noun: 'water level', unit: 'm', digits: 2, available: true, allText: '新市 gauge', yearly: 'average', fromZero: false, pinNote: 'WRA river gauge 1650H006.' },
+      TEMP: { label: 'Air temperature (°C)', noun: 'air temperature', unit: '°C', available: true, allText: 'Basin average', yearly: 'average', fromZero: false, pinNote: 'Centre of a 5 km temperature grid cell.' },
+      // sampled: measured now and then, not every month, so the page uses the middle value.
+      SS: { label: 'River suspended solids (mg/L)', noun: 'suspended solids', unit: 'mg/L', digits: 0, available: true, sampled: true, allText: '新市 gauge', pinNote: 'About 30 river samples a year.' },
+      GW_AMMONIA: { label: 'Groundwater: ammonia (mg/L)', noun: 'ammonia in groundwater', unit: 'mg/L', digits: 2, available: true, sampled: true, allText: 'All wells in the basin', pinNote: 'Groundwater wells, not river water.' },
+      GW_NITRATE: { label: 'Groundwater: nitrate (mg/L)', noun: 'nitrate in groundwater', unit: 'mg/L', digits: 2, available: true, sampled: true, allText: 'All wells in the basin', pinNote: 'Groundwater wells, not river water.' },
+      GW_ARSENIC: { label: 'Groundwater: arsenic (mg/L)', noun: 'arsenic in groundwater', unit: 'mg/L', digits: 3, available: true, sampled: true, allText: 'All wells in the basin', pinNote: 'Groundwater wells, not river water.' },
+      GW_CONDUCTIVITY: { label: 'Groundwater: conductivity, saltiness (µS/cm)', noun: 'conductivity of groundwater', unit: 'µS/cm', digits: 0, available: true, sampled: true, allText: 'All wells in the basin', pinNote: 'Groundwater wells, not river water.' },
+      GW_PH: { label: 'Groundwater: pH', noun: 'pH of groundwater', unit: 'pH', available: true, sampled: true, allText: 'All wells in the basin', fromZero: false, pinNote: 'Groundwater wells, not river water.' },
+      DO: { label: 'River dissolved oxygen — no data yet', available: false }
+    };
+
+    const MAX_TABLE_ROWS = 200;
+
+    /** Makes text safe to place inside HTML. */
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+    }
+
+    const seasonOf = (month) => (month >= 5 && month <= 10 ? 'wet' : 'dry');
+    const digitsNow = () => PARAMETERS[state.parameter].digits ?? 1;
+    const formatNumber = (value) => value.toLocaleString('en', { minimumFractionDigits: digitsNow(), maximumFractionDigits: digitsNow() });
+    const formatValue = (value) => `${formatNumber(value)} ${PARAMETERS[state.parameter].unit}`;
+
+    /**
+     * Helper: Build a live Google Earth Web 3D URL for either the whole Yanshui Basin or a specific station.
+     */
+    function buildGoogleEarthUrl(station = null) {
+      if (station) {
+        // 3D tilted close-up camera on station coordinates
+        const alt = 250;
+        return `https://earth.google.com/web/@${station.lat.toFixed(5)},${station.lng.toFixed(5)},${alt}a,2600d,35y,-25h,62t,0r`;
+      }
+      // Full Yanshui River corridor view from foothills to Anping/Taijiang estuary
+      return 'https://earth.google.com/web/@23.016,120.238,320a,29000d,35y,-20h,58t,0r';
+    }
+
+    /**
+     * 2. REAL ELEVATION (Copernicus GLO-30, averaged to about 90 m)
+     * Loaded from the local program. It measures the surface, so it includes
+     * buildings and trees. Outside the loaded area the height is unknown (null).
+     */
+    let MAP_LAYERS = null;
+    let heightGrid = null;
+
+    function unpackHeights(terrain) {
+      const bytes = Uint8Array.from(atob(terrain.decimetres), (c) => c.charCodeAt(0));
+      const view = new DataView(bytes.buffer);
+      const heights = new Float32Array(bytes.length / 2);
+      for (let i = 0; i < heights.length; i++) heights[i] = view.getInt16(i * 2, true) / 10;
+      return { ...terrain, heights };
+    }
+
+    /** Height in metres, blended from the four nearest squares, or null. */
+    function elevationAt(lng, lat) {
+      const g = heightGrid;
+      if (!g || lng < g.west || lng > g.east || lat < g.south || lat > g.north) return null;
+      const x = Math.min(Math.max((lng - g.west) / (g.east - g.west) * g.cols - 0.5, 0), g.cols - 1.001);
+      const y = Math.min(Math.max((g.north - lat) / (g.north - g.south) * g.rows - 0.5, 0), g.rows - 1.001);
+      const i = Math.floor(y), j = Math.floor(x), a = y - i, b = x - j;
+      const at = (r, c) => g.heights[r * g.cols + c];
+      return at(i, j) * (1 - a) * (1 - b) + at(i, j + 1) * (1 - a) * b + at(i + 1, j) * a * (1 - b) + at(i + 1, j + 1) * a * b;
+    }
+
+    /**
+     * 4. APPLICATION STATE
+     */
+    const state = {
+      parameter: 'RAIN',
+      station: 'ALL',        // 'ALL' means the basin average
+      period: 'ALL',
+      season: 'ALL',
+      tableSearch: '',
+      sortKey: 'date',
+      sortDir: 'desc',
+      showSatellite: true,
+      showHypso: true,
+      showContours: false,
+      pitch: 30,
+      exaggeration: 3.0      // heights are stretched on the map, because the plain is so flat
+    };
+
+    let map3D = null;
+    let map3DLoaded = false;
+    let map3DFallbackActive = false;
+    const mapLibreMarkers = {};
+    let activePopup = null;
+    let timeSeriesChart = null;
+    let stationComparisonChart = null;
+    let spreadChart = null;
+    let compareChart = null;
+    let lastComparison = null;
+
+    function showMapFallback() {
+      map3DFallbackActive = true;
+      map3DLoaded = false;
+      document.getElementById('yanshui3DMap').innerHTML =
+        '<div class="w-full h-full flex items-center justify-center p-6 text-center text-sm text-slate-200">The map could not load. It needs an internet connection. The charts, results and questions still work.</div>';
+    }
+
+    const els = Object.fromEntries([
+      'basinBadge', 'dataBadge', 'terrainBadge', 'loadError', 'agentQueryForm', 'agentQueryInput', 'agentSubmitBtn',
+      'agentAnswerText', 'agentResultTable', 'sqlPreviewBox', 'parameterFilter', 'stationFilter',
+      'periodFilter', 'seasonFilter', 'resetViewBtn', 'activeSliceSummary', 'resultsList',
+      'showAllStationsMapBtn', 'launchGoogleEarthBtn', 'launchGoogleEarthLabel', 'toggleSatelliteBtn',
+      'toggleHypsoBtn', 'toggleContoursBtn', 'pitchSlider', 'pitchValueLabel', 'exagSlider',
+      'exagValueLabel', 'rotateCameraBtn', 'cursorCoordReadout', 'stationDirectoryList',
+      'kpiMeanValue', 'kpiMeanSub', 'kpiMaxValue', 'kpiMaxSub', 'kpiMinValue', 'kpiMinSub',
+      'kpiCountValue', 'kpiCountSub', 'timeSeriesTitle', 'timeSeriesSubtitle', 'stationBarTitle',
+      'stationBarSubtitle', 'tableSearchInput', 'tableSummaryLabel', 'inspectorTableBody', 'sourcesList', 'cleaningSummary', 'cleaningLog',
+      'downloadResultsBtn', 'waitingBox', 'waitingList', 'compareForm', 'compareX', 'compareY', 'compareStep',
+      'compareSeason', 'compareResult', 'compareChartBox', 'compareTitle', 'compareFinding', 'compareNumbers',
+      'compareSaveBtn', 'compareSaved', 'noteForm', 'noteKind', 'noteText', 'noteMessage', 'notesList',
+      'spreadTitle', 'spreadSubtitle', 'downloadChartBtn', 'downloadTableBtn'
+    ].map((id) => [id, document.getElementById(id)]));
+
+    /**
+     * 5. MAP TILES MADE FROM THE REAL ELEVATION
+     *  (A) 'yanshui-dem://{z}/{x}/{y}' -> Terrarium RGB-encoded elevation tiles so MapLibre renders true 3D pitched mesh relief.
+     *  (B) 'yanshui-hypso://{z}/{x}/{y}' -> Height colours, with contour lines every 10 m and thicker ones every 50 m.
+     */
+    function tile2Lng(x, z) {
+      return (x / Math.pow(2, z)) * 360 - 180;
+    }
+
+    function tile2Lat(y, z) {
+      const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, z);
+      return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+    }
+
+    function registerElevationTiles() {
+      // (A) Terrarium RGB DEM Tile Protocol for MapLibre 3D Terrain Mesh
+      maplibregl.addProtocol('yanshui-dem', (params) => {
+        return new Promise((resolve) => {
+          const match = params.url.match(/yanshui-dem:\/\/(\d+)\/(\d+)\/(\d+)/);
+          if (!match) {
+            resolve({ data: new ArrayBuffer(0) });
+            return;
+          }
+          const z = Number(match[1]);
+          const x = Number(match[2]);
+          const y = Number(match[3]);
+          const size = 256;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const imgData = ctx.createImageData(size, size);
+          const data = imgData.data;
+
+          const west = tile2Lng(x, z);
+          const east = tile2Lng(x + 1, z);
+
+          for (let py = 0; py < size; py++) {
+            const lat = tile2Lat(y + (py + 0.5) / size, z);
+            for (let px = 0; px < size; px++) {
+              const lng = west + ((px + 0.5) / size) * (east - west);
+              const elev = elevationAt(lng, lat) ?? 0;
+              // Terrarium encoding: val = elev + 32768
+              const val = Math.max(0, elev + 32768);
+              const r = Math.floor(val / 256);
+              const g = Math.floor(val % 256);
+              const b = Math.floor((val - Math.floor(val)) * 256);
+
+              const idx = (py * size + px) * 4;
+              data[idx] = r;
+              data[idx + 1] = g;
+              data[idx + 2] = b;
+              data[idx + 3] = 255;
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          canvas.toBlob((blob) => {
+            blob.arrayBuffer().then((buf) => resolve({ data: buf }));
+          }, 'image/png');
+        });
+      });
+
+      // (B) Hypsometric Elevation Shading + 5m/20m Topographic Contour Lines Protocol
+      maplibregl.addProtocol('yanshui-hypso', (params) => {
+        return new Promise((resolve) => {
+          const match = params.url.match(/yanshui-hypso:\/\/(\d+)\/(\d+)\/(\d+)\?(.*)/);
+          if (!match) {
+            resolve({ data: new ArrayBuffer(0) });
+            return;
+          }
+          const z = Number(match[1]);
+          const x = Number(match[2]);
+          const y = Number(match[3]);
+          const query = new URLSearchParams(match[4] || '');
+          const showHypso = query.get('hypso') === '1';
+          const showContours = query.get('contours') === '1';
+
+          const size = 256;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          if (!showHypso && !showContours) {
+            canvas.toBlob((blob) => blob.arrayBuffer().then((buf) => resolve({ data: buf })), 'image/png');
+            return;
+          }
+
+          const west = tile2Lng(x, z);
+          const east = tile2Lng(x + 1, z);
+
+          // Sample elevation grid (size + 1) to detect contour crossings cleanly
+          const gridW = size + 1;
+          const elevGrid = new Float32Array(gridW * gridW);
+          for (let py = 0; py < gridW; py++) {
+            const lat = tile2Lat(y + (py + 0.5) / size, z);
+            for (let px = 0; px < gridW; px++) {
+              const lng = west + ((px + 0.5) / size) * (east - west);
+              elevGrid[py * gridW + px] = elevationAt(lng, lat) ?? NaN;
+            }
+          }
+
+          const imgData = ctx.createImageData(size, size);
+          const data = imgData.data;
+
+          // The same steps as the legend on the map
+          function getHypsoColor(e) {
+            if (e < -0.5) return [30, 58, 138];
+            if (e < 5) return [15, 118, 110];
+            if (e < 10) return [20, 184, 166];
+            if (e < 20) return [101, 163, 13];
+            if (e < 50) return [234, 179, 8];
+            if (e < 100) return [234, 88, 12];
+            return [185, 28, 28];
+          }
+
+          const labelCandidates = [];
+
+          for (let py = 0; py < size; py++) {
+            for (let px = 0; px < size; px++) {
+              const e00 = elevGrid[py * gridW + px];
+              const e10 = elevGrid[py * gridW + (px + 1)];
+              const e01 = elevGrid[(py + 1) * gridW + px];
+
+              let r = 0;
+              let g = 0;
+              let b = 0;
+              let a = 0;
+
+              // Leave the open sea (exactly 0 m) and unknown places clear
+              if (Number.isNaN(e00) || Number.isNaN(e10) || Number.isNaN(e01)) continue;
+
+              if (showHypso && e00 !== 0) {
+                const [hr, hg, hb] = getHypsoColor(e00);
+                r = hr;
+                g = hg;
+                b = hb;
+                a = 105; // see-through, over the satellite picture
+              }
+
+              if (showContours) {
+                // Check 10 m minor contours and 50 m major contours
+                const binMinor_00 = Math.floor(e00 / 10);
+                const binMinor_10 = Math.floor(e10 / 10);
+                const binMinor_01 = Math.floor(e01 / 10);
+
+                const binMajor_00 = Math.floor(e00 / 50);
+                const binMajor_10 = Math.floor(e10 / 50);
+                const binMajor_01 = Math.floor(e01 / 50);
+
+                const isMajor = binMajor_00 !== binMajor_10 || binMajor_00 !== binMajor_01;
+                const isMinor = binMinor_00 !== binMinor_10 || binMinor_00 !== binMinor_01;
+
+                if (isMajor && e00 >= 10) {
+                  r = 255;
+                  g = 247;
+                  b = 205;
+                  a = 235;
+                  if (px % 96 === 48 && py % 96 === 48 && z >= 11) {
+                    const level = Math.max(binMajor_00, binMajor_10, binMajor_01) * 50;
+                    if (level > 0) labelCandidates.push({ px, py, text: `${level}m` });
+                  }
+                } else if (isMinor && e00 >= 5) {
+                  r = 248;
+                  g = 250;
+                  b = 252;
+                  a = 145;
+                  if (px % 128 === 64 && py % 128 === 64 && z >= 12) {
+                    const level = Math.max(binMinor_00, binMinor_10, binMinor_01) * 10;
+                    if (level > 0 && level % 50 !== 0) labelCandidates.push({ px, py, text: `${level}m` });
+                  }
+                }
+              }
+
+              const idx = (py * size + px) * 4;
+              data[idx] = r;
+              data[idx + 1] = g;
+              data[idx + 2] = b;
+              data[idx + 3] = a;
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+
+          // Draw crisp contour elevation labels (such as '10m' and '50m')
+          if (showContours && labelCandidates.length > 0) {
+            ctx.font = '600 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            labelCandidates.slice(0, 4).forEach((lbl) => {
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+              ctx.fillRect(lbl.px - 14, lbl.py - 7, 28, 14);
+              ctx.fillStyle = '#fef08a';
+              ctx.fillText(lbl.text, lbl.px, lbl.py);
+            });
+          }
+
+          canvas.toBlob((blob) => {
+            blob.arrayBuffer().then((buf) => resolve({ data: buf }));
+          }, 'image/png');
+        });
+      });
+    }
+
+    /**
+     * 6. INITIALIZE MAPLIBRE GL 3D TERRAIN & SATELLITE EARTH MAP
+     */
+    function init3DBasinMap() {
+      try {
+        if (typeof maplibregl === 'undefined') {
+          showMapFallback();
+          return;
+        }
+
+        registerElevationTiles();
+
+        map3D = new maplibregl.Map({
+          container: 'yanshui3DMap',
+          center: [120.238, 23.018],
+          zoom: 11.4,
+          pitch: state.pitch,
+          bearing: -18,
+          maxPitch: 75,
+          antialias: true,
+          style: {
+            version: 8,
+            sources: {
+              'esri-satellite': {
+                type: 'raster',
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                ],
+                tileSize: 256,
+                attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics | Heights: Copernicus GLO-30, ESA | Rivers: WRA'
+              },
+              'yanshui-dem-source': {
+                type: 'raster-dem',
+                tiles: ['yanshui-dem://{z}/{x}/{y}'],
+                tileSize: 256,
+                encoding: 'terrarium'
+              },
+              'yanshui-hypso-source': {
+                type: 'raster',
+                tiles: [`yanshui-hypso://{z}/{x}/{y}?hypso=${state.showHypso ? 1 : 0}&contours=${state.showContours ? 1 : 0}`],
+                tileSize: 256
+              }
+            },
+            terrain: {
+              source: 'yanshui-dem-source',
+              exaggeration: state.exaggeration
+            },
+            sky: {
+              'sky-color': '#0f172a',
+              'horizon-color': '#38bdf8',
+              'fog-color': '#e2e8f0',
+              'fog-ground-blend': 0.55,
+              'horizon-fog-blend': 0.8
+            },
+            layers: [
+              {
+                id: 'satellite-base-layer',
+                type: 'raster',
+                source: 'esri-satellite',
+                paint: {
+                  'raster-opacity': state.showSatellite ? 1 : 0.15
+                }
+              },
+              {
+                id: 'hypso-contour-layer',
+                type: 'raster',
+                source: 'yanshui-hypso-source',
+                paint: {
+                  'raster-opacity': 1
+                }
+              }
+            ]
+          }
+        });
+
+        map3D.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+        map3D.on('error', (err) => {
+          const errMsg = err && err.error && err.error.message ? String(err.error.message) : '';
+          if (errMsg.includes('SecurityError') || errMsg.includes('Location')) {
+            showMapFallback();
+          }
+        });
+
+        map3D.on('load', () => {
+          map3DLoaded = true;
+
+          // Official basin outline (real data, from the local program)
+          map3D.addSource('basin-outline', { type: 'geojson', data: DATA.boundary });
+          map3D.addLayer({
+            id: 'basin-outline-line',
+            type: 'line',
+            source: 'basin-outline',
+            paint: { 'line-color': '#facc15', 'line-width': 3 }
+          });
+
+          // Official river channels and streams (real data, WRA)
+          if (MAP_LAYERS) {
+            map3D.addSource('rivers', { type: 'geojson', data: MAP_LAYERS.rivers });
+            map3D.addLayer({
+              id: 'river-streams', type: 'line', source: 'rivers', filter: ['==', ['get', 'kind'], 'stream'],
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: { 'line-color': '#7dd3fc', 'line-width': 1.6 }
+            });
+            map3D.addLayer({
+              id: 'river-main-area', type: 'fill', source: 'rivers',
+              filter: ['all', ['==', ['get', 'kind'], 'main'], ['==', ['geometry-type'], 'Polygon']],
+              paint: { 'fill-color': '#0284c7', 'fill-opacity': 0.85 }
+            });
+            map3D.addLayer({
+              id: 'river-main-line', type: 'line', source: 'rivers', filter: ['==', ['get', 'kind'], 'main'],
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: { 'line-color': '#0284c7', 'line-width': 3.5 }
+            });
+          }
+
+          render3DMarkersAndDirectory();
+          fit3DCameraToVisibleStations();
+        });
+
+        // Live cursor coordinate, elevation (m ASL), and topographic zone readout
+        map3D.on('mousemove', (e) => {
+          const { lng, lat } = e.lngLat;
+          const elev = elevationAt(lng, lat);
+          els.cursorCoordReadout.textContent = `Cursor: ${lat.toFixed(4)}°N, ${lng.toFixed(4)}°E · ${elev === null ? 'Height not loaded here' : `Surface height: ${elev.toFixed(0)} m`}`;
+        });
+
+        // Sync pitch slider when user right-drags or tilts the 3D canvas manually
+        map3D.on('pitch', () => {
+          const currentPitch = Math.round(map3D.getPitch());
+          state.pitch = currentPitch;
+          els.pitchSlider.value = currentPitch;
+          els.pitchValueLabel.textContent = `${currentPitch}°`;
+        });
+      } catch (err) {
+        map3D = null;
+        map3DLoaded = false;
+        showMapFallback();
+      }
+    }
+
+
+    /**
+     * 6. FILTERING
+     */
+    function selectedPeriod() {
+      return state.period === 'ALL' ? null : DATA.periods[Number(state.period)];
+    }
+
+    function matchesTime(row) {
+      const period = selectedPeriod();
+      return (!period || (row.year >= period.start_year && row.year <= period.end_year)) &&
+             (state.season === 'ALL' || row.season === state.season);
+    }
+
+    /** The monthly series for the summary cards and the time chart. */
+    function getSeries() {
+      const rows = state.station === 'ALL' ? current().overall : current().rows.filter((r) => r.station_id === state.station);
+      return rows.filter(matchesTime);
+    }
+
+    /** The rows for the table: every place, or the selected one. */
+    function getTableRows() {
+      return current().rows.filter((r) => matchesTime(r) && (state.station === 'ALL' || r.station_id === state.station));
+    }
+
+    /** The table rows that match the search box. */
+    function getSearchedRows(search) {
+      return getTableRows().filter((r) => !search || `${STATION_MAP[r.station_id].short} ${r.date}`.toLowerCase().includes(search));
+    }
+
+    /** The typical value: the mean, or the middle value for occasional samples. */
+    function typicalOf(rows) {
+      const good = rows.filter((r) => r.value !== null).map((r) => r.value);
+      if (!good.length) return null;
+      if (!PARAMETERS[state.parameter].sampled) return good.reduce((a, b) => a + b, 0) / good.length;
+      good.sort((a, b) => a - b);
+      const half = Math.floor(good.length / 2);
+      return good.length % 2 ? good[half] : (good[half - 1] + good[half]) / 2;
+    }
+
+    /**
+     * 7. MAP PINS AND GRID POINT LIST
+     */
+    function render3DMarkersAndDirectory() {
+      const selected = STATION_MAP[state.station];
+      els.launchGoogleEarthBtn.href = buildGoogleEarthUrl(selected || null);
+      els.launchGoogleEarthLabel.textContent = selected ? 'Open this point in Google Earth' : 'Open in Google Earth';
+
+      Object.values(mapLibreMarkers).forEach((marker) => marker.remove());
+      const cards = current().stations.map((st) => {
+        const mean = typicalOf(current().rows.filter((r) => r.station_id === st.station_id && matchesTime(r)));
+        const isSelected = state.station === st.station_id;
+        const label = mean === null ? 'No data' : formatValue(mean);
+
+        if (map3D && map3DLoaded && !map3DFallbackActive) {
+          const el = document.createElement('div');
+          el.className = `station-3d-marker ${isSelected ? 'selected-pin' : ''} ${selected && !isSelected ? 'dimmed-pin' : ''}`;
+          el.innerHTML = `
+            <div class="station-3d-badge" style="background-color:#0369a1;">${mean === null ? '—' : mean.toLocaleString('en', { maximumFractionDigits: mean < 1 ? 2 : mean < 20 ? 1 : 0 })}</div>
+            <div class="station-3d-stem"></div>
+            <div class="station-3d-base" style="background-color:#0369a1;"></div>`;
+          el.addEventListener('click', (ev) => { ev.stopPropagation(); selectStation(st); });
+          mapLibreMarkers[st.station_id] = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+            .setLngLat([st.lng, st.lat]).addTo(map3D);
+        }
+
+        return `
+          <button type="button" data-dir-station="${esc(st.station_id)}"
+            class="station-dir-card w-full text-left border ${isSelected ? 'border-teal-500 bg-teal-50/50 ring-1 ring-teal-500' : 'border-slate-200 bg-slate-50/60 hover:bg-slate-100/80'} rounded-xl p-3 transition cursor-pointer">
+            <span class="block font-semibold text-xs text-slate-900">${esc(st.short)}</span>
+            <span class="block mt-1 text-xs text-slate-600">${PARAMETERS[state.parameter].sampled ? 'Middle value' : 'Average month'}: <strong class="text-slate-900">${label}</strong></span>
+          </button>`;
+      });
+      els.stationDirectoryList.innerHTML = cards.join('') || '<p class="text-xs text-slate-500">No data yet.</p>';
+      els.stationDirectoryList.querySelectorAll('.station-dir-card').forEach((card) => {
+        card.addEventListener('click', () => selectStation(STATION_MAP[card.dataset.dirStation]));
+      });
+    }
+
+    function openStation3DPopup(st) {
+      if (!map3D || !map3DLoaded) return;
+      if (activePopup) activePopup.remove();
+      activePopup = new maplibregl.Popup({ offset: 36, closeOnClick: false })
+        .setLngLat([st.lng, st.lat])
+        .setHTML(`<div class="text-xs text-slate-700"><strong class="text-slate-900">${esc(st.short)}</strong><br>${PARAMETERS[state.parameter].pinNote}</div>`)
+        .addTo(map3D);
+    }
+
+    function selectStation(st) {
+      state.station = st.station_id;
+      els.stationFilter.value = st.station_id;
+      refreshDashboard(true);
+    }
+
+    function fit3DCameraToVisibleStations() {
+      if (!map3D || !map3DLoaded) return;
+      if (activePopup) { activePopup.remove(); activePopup = null; }
+      const selected = STATION_MAP[state.station];
+      if (selected) {
+        map3D.flyTo({ center: [selected.lng, selected.lat], zoom: 12, pitch: state.pitch, duration: 950 });
+        openStation3DPopup(selected);
+        return;
+      }
+      const bounds = new maplibregl.LngLatBounds();
+      DATA.boundary.features[0].geometry.coordinates.flat(Infinity).forEach((v, i, all) => {
+        if (i % 2 === 0) bounds.extend([v, all[i + 1]]);
+      });
+      map3D.fitBounds(bounds, { padding: 45, pitch: state.pitch, bearing: 0, duration: 950 });
+    }
+
+    /**
+     * 8. SUMMARY CARDS
+     */
+    function updateKPICards(rows) {
+      const good = rows.filter((r) => r.value !== null);
+      if (!good.length) {
+        ['kpiMean', 'kpiMax', 'kpiMin', 'kpiCount'].forEach((k) => {
+          els[`${k}Value`].textContent = PARAMETERS[state.parameter].paused ? 'Insufficient data' : 'No data';
+          els[`${k}Sub`].textContent = '';
+        });
+        return;
+      }
+      const most = good.reduce((a, b) => (b.value > a.value ? b : a));
+      const least = good.reduce((a, b) => (b.value < a.value ? b : a));
+      const ties = good.filter((r) => r.value === least.value).length;
+      els.kpiMeanValue.textContent = formatValue(typicalOf(good));
+      const sampled = PARAMETERS[state.parameter].sampled;
+      document.querySelectorAll('[data-kpi-label]').forEach((el) => { el.textContent = sampled ? el.dataset.sampled : el.dataset.kpiLabel; });
+      els.kpiMeanSub.textContent = sampled ? 'Half of the samples are above this, half below' : 'Mean of the months selected';
+      els.kpiMaxValue.textContent = formatValue(most.value);
+      els.kpiMaxSub.textContent = most.date;
+      els.kpiMinValue.textContent = formatValue(least.value);
+      els.kpiMinSub.textContent = ties > 1 ? `${ties} ${sampled ? 'samples' : 'months'} share this value` : least.date;
+      els.kpiCountValue.textContent = good.length.toLocaleString('en');
+      els.kpiCountSub.textContent = `${good[0].date} to ${good[good.length - 1].date}` +
+        (good.length < rows.length ? ` · ${rows.length - good.length} missing or flagged` : '');
+    }
+
+    /**
+     * 9. CHARTS
+     */
+    function drawChart(canvas, type, labels, values, unit, color, onPick, fromZero = true) {
+      return new Chart(canvas.getContext('2d'), {
+        type,
+        data: { labels, datasets: [{ data: values, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: labels.length > 70 ? 0 : 2.5, borderRadius: 4 }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          onClick: (_event, hits) => { if (onPick && hits.length) onPick(hits[0].index); },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => (ctx.parsed.y === null ? 'Missing' : `${ctx.parsed.y.toLocaleString('en', { maximumFractionDigits: 3 })} ${unit}`) } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#64748b', autoSkip: true, maxRotation: 45 } },
+            y: { beginAtZero: fromZero, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 }, color: '#64748b' }, title: { display: true, text: unit } }
+          }
+        }
+      });
+    }
+
+    function renderCharts(rows) {
+      if (timeSeriesChart) timeSeriesChart.destroy();
+      if (stationComparisonChart) stationComparisonChart.destroy();
+      timeSeriesChart = stationComparisonChart = null;
+
+      const meta = PARAMETERS[state.parameter];
+      const place = state.station === 'ALL' ? meta.allText : STATION_MAP[state.station].short;
+      if (!rows.length) {
+        els.timeSeriesTitle.textContent = els.stationBarTitle.textContent = meta.paused ? 'Insufficient data available' : meta.available ? 'No data for this selection' : 'No data yet';
+        els.timeSeriesSubtitle.textContent = els.stationBarSubtitle.textContent = meta.paused ? meta.paused : meta.available ? 'Try another period.' : 'This measurement has not been loaded into the research database.';
+        return;
+      }
+
+      let labels, values;
+      const fromZero = meta.fromZero !== false;
+      const seasonText = { ALL: '', wet: 'wet-season ', dry: 'dry-season ' }[state.season];
+      if (meta.sampled) {
+        const years = new Map();
+        for (let y = rows[0].year; y <= rows[rows.length - 1].year; y += 1) years.set(y, []);
+        rows.forEach((r) => years.get(r.year).push(r));
+        labels = [...years.keys()];
+        values = [...years.values()].map(typicalOf);
+        els.timeSeriesTitle.textContent = `Middle value of ${seasonText}${meta.noun} each year`;
+      } else if (state.period === 'ALL') {
+        // Decades of months are too dense to read, so show one value per year.
+        // Years with no table at all still get a place, so the gap is visible.
+        const years = new Map();
+        for (let y = rows[0].year; y <= rows[rows.length - 1].year; y += 1) years.set(y, []);
+        rows.forEach((r) => years.get(r.year).push(r.value));
+        const expected = state.season === 'ALL' ? 12 : 6;
+        labels = [...years.keys()];
+        // A year with any missing month is left out: its figure would mislead.
+        values = [...years.values()].map((v) => {
+          if (v.length !== expected || v.includes(null)) return null;
+          const total = v.reduce((a, b) => a + b, 0);
+          return meta.yearly === 'total' ? total : total / v.length;
+        });
+        els.timeSeriesTitle.textContent = `Yearly ${meta.yearly} ${seasonText}${meta.noun}`;
+      } else {
+        labels = rows.map((r) => r.date);
+        values = rows.map((r) => r.value);
+        els.timeSeriesTitle.textContent = `Monthly ${seasonText}${meta.noun}`;
+      }
+      els.timeSeriesSubtitle.textContent = `${place}, ${rows[0].year}–${rows[rows.length - 1].year}${values.includes(null) ? '. Gaps are incomplete or missing.' : ''}`;
+      timeSeriesChart = drawChart(document.getElementById('timeSeriesChart'), meta.sampled || state.season === 'ALL' || state.period === 'ALL' ? 'line' : 'bar', labels, values, meta.unit, '#0369a1', null, fromZero);
+
+      if (current().stations.length === 1) {
+        // Only one place, so compare the months of the year instead.
+        const months = [...new Set(rows.map((r) => r.month))].sort((a, b) => a - b);
+        els.stationBarTitle.textContent = `${meta.sampled ? 'Middle value' : 'Average'} of ${meta.noun} by month of the year`;
+        els.stationBarSubtitle.textContent = `${place}${meta.sampled ? '' : ', complete months only'}`;
+        stationComparisonChart = drawChart(document.getElementById('stationComparisonChart'), 'bar', months, months.map((m) => typicalOf(rows.filter((r) => r.month === m))), meta.unit, '#0d9488', null, fromZero);
+        return;
+      }
+
+      els.stationBarTitle.textContent = meta.sampled ? `Middle value of ${meta.noun} at each place` : `Average ${seasonText}month at each grid point`;
+      els.stationBarSubtitle.textContent = 'West to east. Press a bar to select that point.';
+      const means = current().stations.map((st) => typicalOf(current().rows.filter((r) => r.station_id === st.station_id && matchesTime(r))));
+      const colors = current().stations.map((st) => (state.station === 'ALL' || state.station === st.station_id ? '#0d9488' : '#cbd5e1'));
+      stationComparisonChart = drawChart(document.getElementById('stationComparisonChart'), 'bar', current().stations.map((s) => s.short), means, meta.unit, colors, (i) => selectStation(current().stations[i]), fromZero);
+    }
+
+    /**
+     * 10. RESEARCH RESULTS: one card per saved calculation
+     */
+    const resultCharts = [];
+    const removeButton = (r) => (r.saved_number ? `<button type="button" data-remove-comparison="${esc(r.saved_number)}" class="text-[11px] text-slate-500 underline cursor-pointer">Remove</button>` : '');
+
+    /** Sends something to the local program and returns its answer. */
+    async function send(address, body) {
+      const reply = await fetch(address, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const answer = await reply.json();
+      if (!reply.ok) throw new Error(answer.error);
+      return answer;
+    }
+
+    /** Fetches results and notes again after something was saved or removed. */
+    async function reloadSaved() {
+      const reply = await fetch('/api/dashboard');
+      const fresh = await reply.json();
+      if (!reply.ok) throw new Error(fresh.error);
+      DATA.results = fresh.results;
+      DATA.notes = fresh.notes;
+      renderResults();
+      renderNotes();
+    }
+
+    function renderResults() {
+      resultCharts.splice(0).forEach((chart) => chart.destroy());
+      const ready = DATA.results.filter((r) => !r.insufficient);
+      const waiting = DATA.results.filter((r) => r.insufficient);
+      els.waitingBox.classList.toggle('hidden', !waiting.length);
+      els.waitingList.innerHTML = waiting.map((r) => `<li><strong>${esc(r.title)}:</strong> ${esc(r.insufficient)} ${removeButton(r)}</li>`).join('');
+      els.resultsList.innerHTML = ready.map((r, i) => `
+        <article class="border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2">
+          <h3 class="text-sm font-semibold text-slate-900">${esc(r.title)}</h3>
+          ${r.series
+            ? `<div class="relative h-40"><canvas id="resultChart${i}" aria-label="${esc(r.title)}"></canvas></div>`
+            : `<div class="text-2xl font-bold text-slate-900">${esc(r.value.toLocaleString('en', { minimumFractionDigits: Math.abs(r.value) < 100 ? 1 : 0, maximumFractionDigits: Math.abs(r.value) < 1 ? 2 : 1 }))} ${esc(r.unit)}</div>`}
+          ${r.finding ? `<p class="text-slate-800 ${r.finding.startsWith('Data warning') ? 'bg-amber-50 border border-amber-200 rounded-lg p-2' : ''}">${esc(r.finding)}</p>` : ''}
+          <p>${esc(r.why)}</p>
+          <details>
+            <summary class="cursor-pointer font-semibold text-teal-700">How it was calculated</summary>
+            <dl class="mt-2 space-y-1.5">
+              <div><dt class="font-semibold text-slate-700">Formula</dt><dd>${esc(r.formula)}</dd></div>
+              <div><dt class="font-semibold text-slate-700">Data used</dt><dd>${esc(r.inputs)}</dd></div>
+              <div><dt class="font-semibold text-slate-700">Limitations</dt><dd>${esc(r.limitations)}</dd></div>
+              <div><dt class="font-semibold text-slate-700">Sources</dt><dd>${!r.source_ids.length ? 'The two datasets compared' : r.source_ids.length > 3 ? `[${esc(r.source_ids[0])}] to [${esc(r.source_ids[r.source_ids.length - 1])}]` : r.source_ids.map((id) => `[${esc(id)}]`).join(' ')} (listed at the bottom of the page)</dd></div>
+              <div><dt class="font-semibold text-slate-700">Made by</dt><dd>${esc(r.created_by)}, ${esc(r.created_at)}</dd></div>
+            </dl>
+          </details>
+          ${removeButton(r)}
+        </article>`).join('');
+      document.querySelectorAll('[data-remove-comparison]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await send('/api/hide', { what: 'comparison', number: Number(btn.dataset.removeComparison) });
+          await reloadSaved();
+        });
+      });
+      ready.forEach((r, i) => {
+        if (r.series) resultCharts.push(drawChart(document.getElementById(`resultChart${i}`), 'bar', r.series.labels, r.series.values, r.unit || '', '#0369a1'));
+      });
+    }
+
+    function renderNotes() {
+      els.notesList.innerHTML = DATA.notes.map((n) => `
+        <li class="border border-slate-200 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500"><span><strong class="text-teal-800">${esc(n.kind)}</strong> · ${esc(n.created_at)}</span>
+            <button type="button" data-remove-note="${esc(n.id)}" class="underline cursor-pointer">Remove</button></div>
+          <p class="mt-1 whitespace-pre-wrap text-slate-800">${esc(n.text)}</p>
+        </li>`).join('') || '<li class="text-xs text-slate-500">No notes yet.</li>';
+      els.notesList.querySelectorAll('[data-remove-note]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await send('/api/hide', { what: 'note', number: Number(btn.dataset.removeNote) });
+            await reloadSaved();
+          } catch (error) { els.noteMessage.textContent = error.message; }
+        });
+      });
+    }
+
+    /** Compares two measurements and draws the scatter plot. */
+    async function runComparison() {
+      els.compareResult.classList.remove('hidden');
+      els.compareSaved.textContent = '';
+      if (compareChart) { compareChart.destroy(); compareChart = null; }
+      els.compareNumbers.innerHTML = '';
+      els.compareSaveBtn.classList.add('hidden');
+      els.compareChartBox.classList.add('hidden');
+      const settings = { x: els.compareX.value, y: els.compareY.value, step: els.compareStep.value, remove_season: els.compareSeason.checked && els.compareStep.value === 'month' };
+      try {
+        const a = await send('/api/compare', settings);
+        els.compareTitle.textContent = a.title;
+        els.compareFinding.textContent = a.finding;
+        if (!a.enough) return;
+        lastComparison = settings;
+        const f = (v, d = 2) => v.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+        els.compareNumbers.innerHTML = [
+          ['Spearman correlation', f(a.spearman)], ['Pearson correlation', f(a.pearson)],
+          ['p-value', a.p < 0.001 ? '< 0.001' : f(a.p, 3)], ['R² of the line', f(a.r_squared)],
+          ['Points', a.n], ['Years', a.years],
+          ['Line', `y = ${a.slope.toPrecision(3)} × x ${a.intercept < 0 ? '−' : '+'} ${Math.abs(a.intercept).toPrecision(3)}`]
+        ].map(([k, v]) => `<div class="bg-slate-50 rounded-lg p-2"><dt class="text-slate-500">${esc(k)}</dt><dd class="font-semibold text-slate-900">${esc(v)}</dd></div>`).join('');
+        els.compareSaveBtn.classList.remove('hidden');
+        els.compareChartBox.classList.remove('hidden');
+        const xs = a.points.map((p) => p[0]), low = Math.min(...xs), high = Math.max(...xs);
+        compareChart = new Chart(document.getElementById('compareChart').getContext('2d'), {
+          data: { datasets: [
+            { type: 'scatter', label: 'Data', data: a.points.map(([x, y, label]) => ({ x, y, label })), backgroundColor: 'rgba(3,105,161,0.55)', pointRadius: 3 },
+            { type: 'line', label: 'Straight-line fit', data: [low, high].map((x) => ({ x, y: a.slope * x + a.intercept })), borderColor: '#b45309', borderWidth: 2, pointRadius: 0 }
+          ] },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { boxWidth: 12 } }, tooltip: { filter: (item) => item.datasetIndex === 0, callbacks: { label: (c) => `${c.raw.label}: ${c.raw.x}, ${c.raw.y}` } } },
+            scales: { x: { type: 'linear', title: { display: true, text: a.x_label } }, y: { title: { display: true, text: a.y_label } } }
+          }
+        });
+      } catch (error) {
+        els.compareTitle.textContent = 'This comparison did not work';
+        els.compareFinding.textContent = error.message;
+      }
+    }
+
+    /** Groups the selected values into 12 equal ranges and counts each one. */
+    function renderSpread(rows) {
+      if (spreadChart) { spreadChart.destroy(); spreadChart = null; }
+      const meta = PARAMETERS[state.parameter];
+      const values = rows.map((r) => r.value).filter((v) => v !== null).sort((a, b) => a - b);
+      els.spreadSubtitle.textContent = '';
+      if (values.length < 10) {
+        els.spreadTitle.textContent = 'Insufficient data available to show how the values are spread';
+        return;
+      }
+      const low = values[0], size = (values[values.length - 1] - low) / 12 || 1;
+      const counts = Array(12).fill(0);
+      values.forEach((v) => { counts[Math.min(11, Math.floor((v - low) / size))] += 1; });
+      const at = (q) => {  // percentile, with straight-line steps between values
+        const spot = q * (values.length - 1), i = Math.floor(spot);
+        return values[i] + (spot - i) * ((values[i + 1] ?? values[i]) - values[i]);
+      };
+      const mean = values.reduce((a, b) => a + b, 0) / values.length;
+      const sd = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / (values.length - 1));
+      els.spreadTitle.textContent = 'How the values are spread';
+      els.spreadSubtitle.textContent = `Median ${formatValue(at(0.5))} · middle half ${formatNumber(at(0.25))} to ${formatValue(at(0.75))} · 1 in 10 above ${formatValue(at(0.9))} · standard deviation ${formatValue(sd)}`;
+      spreadChart = drawChart(document.getElementById('spreadChart'), 'bar', counts.map((_, i) => `${formatNumber(low + i * size)}–${formatNumber(low + (i + 1) * size)}`), counts, meta.sampled ? 'samples' : 'months', '#7c3aed');
+    }
+
+    /** Saves rows as a CSV file that Excel opens with Chinese text intact. */
+    function downloadCsv(name, headings, rows) {
+      const cell = (v) => {
+        let text = String(v ?? '');
+        if (typeof v === 'string' && /^[=+\-@]/.test(text)) text = `'${text}`;   // stop Excel running it as a formula
+        return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+      };
+      const text = '\ufeff' + [headings, ...rows].map((row) => row.map(cell).join(',')).join('\r\n');
+      downloadFile(name, URL.createObjectURL(new Blob([text], { type: 'text/csv' })));
+    }
+
+    function downloadFile(name, address) {
+      const link = document.createElement('a');
+      link.href = address;
+      link.download = name;
+      link.click();
+      if (address.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(address), 1000);
+    }
+
+    /** What was cleaned, flagged or left out, and why. */
+    function renderCleaning() {
+      const cells = (values, tag = 'td') => `<tr>${values.map((v) => `<${tag} class="py-2 px-3 text-left align-top">${esc(typeof v === 'number' ? v.toLocaleString('en') : v)}</${tag}>`).join('')}</tr>`;
+      els.cleaningSummary.innerHTML =
+        `<thead class="bg-slate-50 text-slate-600">${cells(['Dataset', 'Raw files', 'Rows in raw files', 'Rows for the basin', 'Usable values', 'Missing', 'Flagged'], 'th')}</thead>` +
+        `<tbody class="divide-y divide-slate-100">${DATA.cleaning.summary.map((s) => cells([s.dataset, s.raw_files, s.rows_raw, s.rows_used, s.usable, s.missing, s.flagged])).join('')}</tbody>`;
+      els.cleaningLog.innerHTML =
+        `<thead class="bg-slate-50 text-slate-600">${cells(['Dataset', 'What was found', 'Count', 'What was done', 'Why'], 'th')}</thead>` +
+        `<tbody class="divide-y divide-slate-100">${DATA.cleaning.log.map((l) => cells([l.dataset, l.problem, l.rows_affected, l.action, l.reason])).join('')}</tbody>`;
+    }
+
+    function renderSources() {
+      els.sourcesList.innerHTML = DATA.sources.map((s) => `
+        <li><strong class="text-slate-900">[${esc(s.source_id)}] ${esc(s.dataset_name || s.file_name)}</strong><br>
+          ${esc(s.provider)} · downloaded ${esc(s.accessed_date || 'date not recorded')} · ${esc(s.license || 'licence not recorded')}<br>
+          <span class="break-all">${esc(s.url)}</span><br>
+          <span class="font-mono text-[10px] text-slate-400 break-all">SHA-256 ${esc(s.sha256)}</span></li>`).join('');
+    }
+
+    /**
+     * 11. DATA TABLE
+     */
+    function renderInspectorTable() {
+      const search = state.tableSearch.trim().toLowerCase();
+      const rows = getSearchedRows(search);
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      rows.sort((a, b) => {
+        const x = a[state.sortKey], y = b[state.sortKey];
+        if (x === null || y === null) return (x === null) - (y === null);   // missing values last
+        return (x < y ? -1 : x > y ? 1 : 0) * dir;
+      });
+
+      const shown = rows.slice(0, MAX_TABLE_ROWS);
+      els.tableSummaryLabel.textContent = rows.length > shown.length
+        ? `Showing the first ${shown.length} of ${rows.length.toLocaleString('en')} rows. Use the filters or search to narrow it down.`
+        : `${rows.length} rows`;
+      els.inspectorTableBody.innerHTML = shown.map((r) => `
+        <tr>
+          <td class="py-2 px-3 whitespace-nowrap">${esc(STATION_MAP[r.station_id].short)}</td>
+          <td class="py-2 px-3 font-mono text-xs">${esc(r.date)}</td>
+          <td class="py-2 px-3">${esc(r.season)}</td>
+          <td class="py-2 px-3 text-right tabular-nums font-semibold text-slate-900">${r.value !== null ? formatNumber(r.value) : r.shown === null || r.shown === undefined ? 'missing' : `${formatNumber(r.shown)} (not used)`}</td>
+          <td class="py-2 px-3">${esc(r.qc_flag)}</td>
+          <td class="py-2 px-3 text-center"><button type="button" data-locate="${esc(r.station_id)}" class="text-teal-700 underline cursor-pointer">Show</button></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500">No data to show.</td></tr>';
+      els.inspectorTableBody.querySelectorAll('[data-locate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('yanshui3DMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          selectStation(STATION_MAP[btn.dataset.locate]);
+        });
+      });
+    }
+
+    /**
+     * 12. ASK QWEN (through the local program)
+     */
+    async function handleAgentQuery(question) {
+      question = question.trim();
+      if (!question || els.agentSubmitBtn.disabled) return;
+      els.agentSubmitBtn.disabled = true;
+      els.agentAnswerText.textContent = 'Qwen is writing a query…';
+      els.agentResultTable.innerHTML = '';
+      els.sqlPreviewBox.textContent = '';
+      try {
+        const reply = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question })
+        });
+        const answer = await reply.json();
+        if (!reply.ok) throw new Error(answer.error);
+        els.sqlPreviewBox.textContent = answer.sql || '';
+        if (!answer.ok) {
+          els.agentAnswerText.textContent = `I could not answer this. ${answer.error}`;
+          return;
+        }
+        const show = (v) => (v === null ? 'no value' : typeof v === 'number' ? v.toLocaleString('en', { maximumFractionDigits: 2, useGrouping: !Number.isInteger(v) || Math.abs(v) > 9999 }) : v);
+        if (!answer.rows.length) {
+          els.agentAnswerText.textContent = 'The query ran, but found no matching rows.';
+        } else if (answer.rows.length === 1 && answer.columns.length === 1) {
+          els.agentAnswerText.textContent = `${answer.columns[0]}: ${show(answer.rows[0][0])}`;
+        } else {
+          els.agentAnswerText.textContent = answer.truncated ? `The first ${answer.rows.length} rows (more exist):` : `${answer.rows.length} row${answer.rows.length === 1 ? '' : 's'} found:`;
+          els.agentResultTable.innerHTML = `
+            <table class="text-xs text-slate-200 w-full"><thead><tr>${answer.columns.map((c) => `<th class="text-left py-1 pr-4 text-teal-300">${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody>${answer.rows.map((row) => `<tr>${row.map((v) => `<td class="py-1 pr-4 border-t border-slate-700">${esc(show(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        }
+      } catch (error) {
+        els.agentAnswerText.textContent = `The question could not be sent. Is the local program still running? (${error.message})`;
+      } finally {
+        els.agentSubmitBtn.disabled = false;
+      }
+    }
+
+    /**
+     * 13. REFRESH
+     */
+    function updateLayerToggleButton(btn, isActive) {
+      if (!btn) return;
+      btn.className = isActive
+        ? 'px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600'
+        : 'px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+    }
+
+    function refreshHypsoContourSource() {
+      updateLayerToggleButton(els.toggleSatelliteBtn, state.showSatellite);
+      updateLayerToggleButton(els.toggleHypsoBtn, state.showHypso);
+      updateLayerToggleButton(els.toggleContoursBtn, state.showContours);
+
+      if (!map3D || !map3DLoaded || map3DFallbackActive) return;
+
+      try {
+        if (map3D.getLayer('satellite-base-layer')) {
+          map3D.setPaintProperty(
+            'satellite-base-layer',
+            'raster-opacity',
+            state.showSatellite ? 1 : 0.15
+          );
+        }
+
+        const hypsoSource = map3D.getSource('yanshui-hypso-source');
+        if (hypsoSource && typeof hypsoSource.setTiles === 'function') {
+          hypsoSource.setTiles([
+            `yanshui-hypso://{z}/{x}/{y}?hypso=${state.showHypso ? 1 : 0}&contours=${state.showContours ? 1 : 0}`
+          ]);
+        }
+      } catch (_err) {
+        // Ignore transient source update errors when 3D map is in fallback or still loading
+      }
+    }
+
+    function refreshDashboard(moveMap = false) {
+      const rows = getSeries();
+      const period = selectedPeriod();
+      els.activeSliceSummary.textContent = [
+        PARAMETERS[state.parameter].label,
+        state.station === 'ALL' ? PARAMETERS[state.parameter].allText || 'No data' : STATION_MAP[state.station].short,
+        period ? `${period.start_year}–${period.end_year}` : 'All years',
+        els.seasonFilter.selectedOptions[0].textContent
+      ].join(' · ');
+      render3DMarkersAndDirectory();
+      if (moveMap) fit3DCameraToVisibleStations();
+      updateKPICards(rows);
+      renderCharts(rows);
+      renderSpread(rows);
+      renderInspectorTable();
+    }
+
+    function fillSelect(select, options) {
+      select.innerHTML = options.map(([value, text]) => `<option value="${esc(value)}">${esc(text)}</option>`).join('');
+    }
+
+    /** Each measurement has its own places, so refill the list when it changes. */
+    function fillStationFilter() {
+      state.station = 'ALL';
+      const places = current().stations;
+      fillSelect(els.stationFilter, [['ALL', PARAMETERS[state.parameter].allText || 'No data yet'],
+        ...(places.length > 1 ? places.map((s) => [s.station_id, s.short]) : [])]);
+    }
+
+    /**
+     * 14. EVENT LISTENERS
+     */
+    [['toggleSatelliteBtn', 'showSatellite'], ['toggleHypsoBtn', 'showHypso'], ['toggleContoursBtn', 'showContours']].forEach(([btn, key]) => {
+      els[btn].addEventListener('click', () => { state[key] = !state[key]; refreshHypsoContourSource(); });
+    });
+    els.pitchSlider.addEventListener('input', () => {
+      state.pitch = Number(els.pitchSlider.value);
+      els.pitchValueLabel.textContent = `${state.pitch}°`;
+      if (map3D) map3D.setPitch(state.pitch);
+    });
+    els.exagSlider.addEventListener('input', () => {
+      state.exaggeration = Number(els.exagSlider.value);
+      els.exagValueLabel.textContent = `${state.exaggeration.toFixed(1)}x`;
+      if (map3D && map3DLoaded) map3D.setTerrain({ source: 'yanshui-dem-source', exaggeration: state.exaggeration });
+    });
+    els.rotateCameraBtn.addEventListener('click', () => {
+      if (map3D) map3D.easeTo({ bearing: map3D.getBearing() + 45, duration: 500 });
+    });
+    [['parameterFilter', 'parameter'], ['stationFilter', 'station'], ['periodFilter', 'period'], ['seasonFilter', 'season']].forEach(([id, key]) => {
+      els[id].addEventListener('change', () => {
+        state[key] = els[id].value;
+        if (key === 'parameter') fillStationFilter();
+        refreshDashboard(key === 'station' || key === 'parameter');
+      });
+    });
+    els.resetViewBtn.addEventListener('click', () => {
+      Object.assign(state, { parameter: 'RAIN', station: 'ALL', period: 'ALL', season: 'ALL', tableSearch: '' });
+      els.parameterFilter.value = 'RAIN';
+      fillStationFilter();
+      els.stationFilter.value = els.periodFilter.value = els.seasonFilter.value = 'ALL';
+      els.tableSearchInput.value = '';
+      refreshDashboard(true);
+    });
+    els.showAllStationsMapBtn.addEventListener('click', () => {
+      state.station = els.stationFilter.value = 'ALL';
+      refreshDashboard(true);
+    });
+    els.agentQueryForm.addEventListener('submit', (e) => { e.preventDefault(); handleAgentQuery(els.agentQueryInput.value); });
+    document.querySelectorAll('.agent-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        els.agentQueryInput.value = btn.dataset.agentPrompt;
+        handleAgentQuery(btn.dataset.agentPrompt);
+      });
+    });
+    els.tableSearchInput.addEventListener('input', () => { state.tableSearch = els.tableSearchInput.value; renderInspectorTable(); });
+    document.querySelectorAll('.sortable-col').forEach((th) => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sortKey;
+        state.sortDir = state.sortKey === key && state.sortDir === 'asc' ? 'desc' : 'asc';
+        state.sortKey = key;
+        renderInspectorTable();
+      });
+    });
+
+    els.compareForm.addEventListener('submit', (e) => { e.preventDefault(); runComparison(); });
+    els.compareStep.addEventListener('change', () => { els.compareSeason.disabled = els.compareStep.value !== 'month'; });
+    els.compareSaveBtn.addEventListener('click', async () => {
+      try {
+        await send('/api/save', lastComparison);
+        await reloadSaved();
+        els.compareSaved.textContent = 'Saved. See Research Results.';
+      } catch (error) { els.compareSaved.textContent = error.message; }
+    });
+    els.noteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      els.noteMessage.textContent = '';
+      try {
+        await send('/api/note', { kind: els.noteKind.value, text: els.noteText.value });
+        els.noteText.value = '';
+        await reloadSaved();
+      } catch (error) { els.noteMessage.textContent = error.message; }
+    });
+    els.downloadTableBtn.addEventListener('click', () => {
+      const meta = PARAMETERS[state.parameter];
+      const rows = getSearchedRows(state.tableSearch.trim().toLowerCase());
+      downloadCsv(`yanshui_${state.parameter.toLowerCase()}.csv`, ['location', 'date', 'season', `value_${meta.unit || ''}`, 'quality_check', 'used_in_analysis'],
+        rows.map((r) => [STATION_MAP[r.station_id].short, r.date, r.season, r.value ?? r.shown ?? '', r.qc_flag, r.value === null ? 'no' : 'yes']));
+    });
+    els.downloadResultsBtn.addEventListener('click', () => {
+      downloadCsv('yanshui_results.csv', ['result', 'label', 'value', 'unit', 'finding', 'formula', 'data_used', 'limitations'],
+        DATA.results.flatMap((r) => {
+          const end = [r.unit, r.insufficient ? `Insufficient data available: ${r.insufficient}` : r.finding, r.formula, r.inputs, r.limitations];
+          return r.series ? r.series.labels.map((l, i) => [r.title, l, r.series.values[i], ...end]) : [[r.title, '', r.value, ...end]];
+        }));
+    });
+    els.downloadChartBtn.addEventListener('click', () => {
+      if (!timeSeriesChart) return;
+      const source = timeSeriesChart.canvas, copy = document.createElement('canvas');
+      copy.width = source.width;
+      copy.height = source.height + 60;
+      const pen = copy.getContext('2d');   // white background and a title, ready for a document
+      pen.fillStyle = '#ffffff';
+      pen.fillRect(0, 0, copy.width, copy.height);
+      pen.fillStyle = '#0f172a';
+      pen.font = '600 24px Inter, sans-serif';
+      pen.fillText(`${els.timeSeriesTitle.textContent} (${els.timeSeriesSubtitle.textContent})`, 16, 38, copy.width - 32);
+      pen.drawImage(source, 0, 60);
+      downloadFile(`yanshui_${state.parameter.toLowerCase()}_chart.png`, copy.toDataURL('image/png'));
+    });
+
+    /**
+     * 15. START: load the real data, then draw the page
+     */
+    async function start() {
+      try {
+        const reply = await fetch('/api/dashboard');
+        DATA = await reply.json();
+        if (!reply.ok) throw new Error(DATA.error);
+        if (!DATA.measures) throw new Error('The program running is an older version. Press Ctrl+C in Terminal and start it again.');
+      } catch (error) {
+        els.loadError.classList.remove('hidden');
+        els.loadError.textContent = `The research data could not be loaded, so nothing is shown. Start the local program and open http://localhost:8765 (${error.message})`;
+        els.dataBadge.textContent = 'No data loaded';
+        return;
+      }
+      const monthRow = (year, month, value, extra) => ({
+        date: `${year}-${String(month).padStart(2, '0')}`, year, month, season: seasonOf(month), value, ...extra
+      });
+      LOADED.RAIN = {
+        stations: DATA.stations.map((s) => ({ ...s, lng: s.lon, short: `${s.lat.toFixed(2)}°N ${s.lon.toFixed(2)}°E` })),
+        rows: DATA.observations.map(([station_id, date, value, qc_flag]) =>
+          monthRow(Number(date.slice(0, 4)), Number(date.slice(5, 7)), qc_flag === 'ok' ? value : null, { station_id, qc_flag })),
+        overall: DATA.basin_monthly.map((r) => monthRow(r.year, r.month, r.rain_mm))
+      };
+      const flow = DATA.gauges.length ? DATA.monthly_discharge.map((r) => monthRow(r.year, r.month, r.mean_m3s, {
+        station_id: DATA.gauges[0].station_id, qc_flag: r.mean_m3s === null ? 'days missing' : 'complete'
+      })) : [];
+      LOADED.FLOW = {
+        stations: DATA.gauges.map((s) => ({ ...s, lng: s.lon, short: `${s.name_zh} gauge` })),
+        rows: flow,
+        overall: flow
+      };
+      // The other measurements all arrive in the same shape.
+      Object.entries(DATA.more).forEach(([code, m]) => {
+        const stations = (m.stations || []).map((s) => ({ ...s, lng: s.lon, short: s.name }));
+        const rows = m.rows.map(([station_id, date, value, qc_flag]) => {
+          const year = Number(date.slice(0, 4)), month = Number(date.slice(5, 7));
+          const row = monthRow(year, month, qc_flag === 'ok' ? value : null, { station_id, qc_flag, shown: value });
+          return PARAMETERS[code].sampled ? { ...row, date } : row;
+        });
+        LOADED[code] = {
+          stations: m.stations ? stations : LOADED.RAIN.stations,
+          rows,
+          overall: m.overall ? m.overall.map(([year, month, value]) => monthRow(year, month, value)) : rows
+        };
+      });
+      STATION_MAP = Object.fromEntries(Object.values(LOADED).flatMap((l) => l.stations).map((s) => [s.station_id, s]));
+      const years = (rows) => (rows.length ? `${rows[0].year}–${rows[rows.length - 1].year}` : 'none yet');
+
+      const area = DATA.boundary.features[0].properties.area_km2;
+      els.basinBadge.textContent = `Official WRA basin outline · ${area.toFixed(1)} km²`;
+      els.dataBadge.textContent = `Real data: ${DATA.cleaning.summary.length} cleaned datasets, ${years(LOADED.RAIN.overall)}`;
+      // Parts listed under [insufficient] in config/research.toml are paused.
+      Object.entries(DATA.insufficient).forEach(([code, reason]) => {
+        if (!PARAMETERS[code]) return;
+        PARAMETERS[code].paused = reason;
+        PARAMETERS[code].label = PARAMETERS[code].label.replace(/ \(.*\)$/, '') + ' — insufficient data available';
+      });
+      fillSelect(els.parameterFilter, Object.entries(PARAMETERS).map(([k, p]) => [k, p.label]));
+      fillStationFilter();
+      fillSelect(els.periodFilter, [['ALL', 'All years'], ...DATA.periods.map((p, i) => [i, `${p.start_year}–${p.end_year}`])]);
+      els.pitchSlider.value = state.pitch;
+      els.pitchValueLabel.textContent = `${state.pitch}°`;
+      els.exagSlider.value = state.exaggeration;
+      els.exagValueLabel.textContent = `${state.exaggeration.toFixed(1)}x`;
+      refreshHypsoContourSource();
+
+      // The map still opens without these layers, but then it says so.
+      try {
+        const reply = await fetch('/api/map');
+        if (!reply.ok) throw new Error();
+        MAP_LAYERS = await reply.json();
+        heightGrid = unpackHeights(MAP_LAYERS.terrain);
+        els.terrainBadge.textContent = 'Real elevation and river lines';
+      } catch (_error) {
+        els.terrainBadge.textContent = 'Elevation and rivers not loaded: the map is flat';
+      }
+      init3DBasinMap();
+      renderResults();
+      renderCleaning();
+      renderNotes();
+      renderSources();
+      const measures = Object.entries(DATA.measures);
+      fillSelect(els.compareX, measures);
+      fillSelect(els.compareY, measures);
+      els.compareY.value = 'FLOW';
+      fillSelect(els.noteKind, DATA.note_kinds.map((k) => [k, k]));
+      refreshDashboard(false);
+    }
+    window.addEventListener('DOMContentLoaded', start);
+  </script>
+</body>
+</html>

@@ -8,6 +8,8 @@ dependencies = [
     "ollama>=0.6.5",
     "pandas>=3.1.2",
     "numpy>=2.5.5",
+    "pdfplumber>=0.11.11",  # reads the discharge tables in the yearbook PDFs
+    "pillow>=13.0.0",       # reads the satellite map images
 ]
 
 [project.optional-dependencies]

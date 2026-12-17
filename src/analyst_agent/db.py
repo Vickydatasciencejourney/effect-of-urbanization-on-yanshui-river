@@ -9,6 +9,7 @@ This module can:
 Everything stays on your computer in a single database file.
 """
 
+import re
 import sqlite3
 from pathlib import Path
 
@@ -253,8 +254,11 @@ def run_read_only_query(db_path, sql, params=(), max_rows=DEFAULT_MAX_ROWS):
         conn.close()
 
 
-def get_schema_text(db_path):
+def get_schema_text(db_path, tables=None):
     """Return the CREATE TABLE statements as text.
+
+    Pass `tables` (a list of names) to describe only those tables. A small model
+    answers better when it is not shown tables it does not need.
 
     This is what we will later show to Qwen so it knows which tables and
     columns exist when it writes SQL.
@@ -265,7 +269,16 @@ def get_schema_text(db_path):
             "SELECT sql FROM sqlite_master "
             "WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
         )
-        return "\n\n".join(row[0] for row in cursor.fetchall())
+        statements = {
+            re.match(r"CREATE TABLE\s+[\"'`\[]?(\w+)", row[0]).group(1): row[0]
+            for row in cursor.fetchall()
+        }
+        if tables is not None:
+            unknown = set(tables) - set(statements)
+            if unknown:
+                raise DatabaseError(f"Unknown tables: {sorted(unknown)}")
+            statements = {name: statements[name] for name in tables}
+        return "\n\n".join(statements.values())
     except sqlite3.Error as error:
         raise DatabaseError(f"Could not read the schema: {error}") from error
     finally:
