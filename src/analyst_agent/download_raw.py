@@ -8,8 +8,8 @@ you already have is never overwritten.
 """
 
 import hashlib
+import subprocess
 import sys
-import urllib.error
 import urllib.request
 
 from analyst_agent.db import DatabaseError
@@ -29,9 +29,18 @@ def files_to_get(config):
 
 
 def download(address):
+    """Get one file. The caller checks its fingerprint before saving it."""
     request = urllib.request.Request(address, headers={"User-Agent": "Mozilla/5.0 (research data download)"})
-    with urllib.request.urlopen(request, timeout=300) as reply:
-        return reply.read()
+    try:
+        with urllib.request.urlopen(request, timeout=300) as reply:
+            return reply.read()
+    except OSError:
+        # Python cannot agree on a secure connection with some government
+        # servers. The curl program, part of macOS, Windows and Linux, often can.
+        reply = subprocess.run(["curl", "-fsSL", "--http1.1", "-m", "900", "-A", "Mozilla/5.0", "--", address], capture_output=True)
+        if reply.returncode:
+            raise OSError(reply.stderr.decode("utf-8", "replace").strip() or "curl failed") from None
+        return reply.stdout
 
 
 def download_all(config=None, get=download):
@@ -43,7 +52,7 @@ def download_all(config=None, get=download):
             continue
         try:
             data = get(address)
-        except (urllib.error.URLError, OSError) as error:
+        except OSError as error:
             problems.append(f"{path.name}: could not download ({error}). Address: {address}")
             continue
         if hashlib.sha256(data).hexdigest() != sha256:

@@ -3,8 +3,10 @@
 1. data/yanshui/  the cleaned database, the same tables as CSV, and the source lists
 2. docs/          the dashboard as plain files, for GitHub Pages
 
-It reads your research folder and never changes it. The raw files are not
-copied; analyst_agent.download_raw fetches them from the official sources.
+It reads your research folder and never changes it. The large raw files are not
+copied; analyst_agent.download_raw fetches them from the official sources. The
+raw files in CHANGING are copied, because their sources are updated over time
+and would no longer match this study.
 
     PYTHONPATH=src python -m analyst_agent.publish
 """
@@ -25,6 +27,7 @@ WEBSITE = PROJECT_ROOT / "docs"
 COPIES = ["basin_boundary", "map_layers", "map_overlays", "discharge_csv", "inventory", "download_log",
           "data_sources", "grid_points", "district_share", "cleaning_report"]
 EXTRA_COPIES = ["metadata/data_dictionary.md", "reports/data_quality_report.md"]
+CHANGING = ["raw/*/WRA_*_[0-9]*.csv", "raw/*/NCDR_*.csv"]
 # Every table that holds research data. Log tables stay in the database only.
 TABLES = ["observations", "stations", "parameters", "sources", "basin_monthly_rainfall",
           "basin_monthly_temperature", "monthly_discharge", "monthly_water_level", "yearly_summary",
@@ -92,7 +95,8 @@ def publish(config=None, shared=SHARED, website=WEBSITE):
     config = config or load_config()
     if config["root"].resolve() == shared.resolve():
         raise DatabaseError("This is already the shared copy. Set your own research folder in config/local.toml.")
-    for path in [config[name] for name in COPIES] + [config["root"] / name for name in EXTRA_COPIES]:
+    changing = [path for pattern in CHANGING for path in sorted(config["root"].glob(pattern))]
+    for path in [config[name] for name in COPIES] + [config["root"] / name for name in EXTRA_COPIES] + changing:
         target = shared / path.relative_to(config["root"])
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)

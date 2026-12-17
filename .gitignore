@@ -10,6 +10,7 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+.pytest_tmp/
 .ruff_cache/
 .mypy_cache/
 .coverage
@@ -47,5 +48,8 @@ dashboard/extended_version.html
 
 # --- Yanshui data: the shared database IS in Git, the large raw files are not ---
 !data/yanshui/processed/yanshui.sqlite
-data/yanshui/raw/
+data/yanshui/raw/*/*
+# These sources change over time, so the copies used in the study are kept.
+!data/yanshui/raw/*/WRA_*.csv
+!data/yanshui/raw/*/NCDR_*.csv
 data/yanshui/processed/workspace.sqlite

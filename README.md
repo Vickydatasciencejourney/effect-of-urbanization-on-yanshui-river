@@ -106,11 +106,13 @@ The map photos, map library and charts load from the internet.
 
 ## Repeat the whole study
 
-The original files (about 520 MB) stay at their official sources. This downloads them and checks each one against the copy used here:
+The large original files (about 510 MB) stay at their official sources. The smaller ones that change over time are already in `data/yanshui/raw`. This downloads the rest and checks each one against the copy used here:
 
 ```bash
 PYTHONPATH=src python -m analyst_agent.download_raw
 ```
+
+If a server refuses a file or the source has changed, the program tells you its address and saves nothing for that file.
 
 To rebuild the database, first rename `data/yanshui/processed/yanshui.sqlite`, then run these in order, each as `PYTHONPATH=src python -m analyst_agent.<name>`:
 

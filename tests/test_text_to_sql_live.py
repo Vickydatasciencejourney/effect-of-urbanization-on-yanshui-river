@@ -5,7 +5,7 @@ They are skipped by default. Run them on purpose with:
     .venv/bin/python -m pytest -m live -s
 
 Nothing here is mocked. The database is a throwaway copy of the practice data
-built inside .pytest_cache/tmp/ (ignored by Git). The tests contain no SQL
+built inside .pytest_tmp/ (ignored by Git). The tests contain no SQL
 execution of their own: every query goes through text_to_sql.answer_question(),
 which sends it through db.run_read_only_query().
 
@@ -76,9 +76,9 @@ def require_real_qwen():
 
 @pytest.fixture(scope="module")
 def live_db(tmp_path_factory):
-    """A throwaway practice database, guaranteed to live inside .pytest_cache/tmp/."""
+    """A throwaway practice database, guaranteed to live inside .pytest_tmp/."""
     folder = tmp_path_factory.mktemp("live")
-    allowed_root = (PROJECT_ROOT / ".pytest_cache" / "tmp").resolve()
+    allowed_root = (PROJECT_ROOT / ".pytest_tmp").resolve()
     assert allowed_root in folder.resolve().parents, (
         f"Temporary folder {folder} is not inside {allowed_root}. "
         "Run pytest from the project root so --basetemp applies."

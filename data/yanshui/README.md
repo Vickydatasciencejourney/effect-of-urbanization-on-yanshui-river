@@ -48,7 +48,7 @@ The study area is the official basin no. 1650 of the Water Resources Agency (404
 | `ok` | Passed the checks |
 | `suspect` | Doubtful. Kept, but left out of averages |
 | `impossible` | Outside what is physically possible. Kept, but never used |
-| `unchecked` | No usable value, so there was nothing to check |
+| `unchecked` | Either no value (an empty cell), or a groundwater salt that could not be compared with conductivity |
 
 One exception: three days of discharge are flagged `suspect` but still count in the monthly averages, because the official yearbook uses them too.
 
@@ -62,6 +62,7 @@ One exception: three days of discharge are flagged `suspect` but still count in 
 | `metadata/data_sources.csv` | Every source considered, with links and licences |
 | `metadata/data_dictionary.md` | Fields of the original files |
 | `reports/cleaning_report.md` | Every cleaning step and how many rows it touched |
+| `raw/*/*.csv` | The original files whose official source is updated over time, exactly as downloaded on 9 December 2026 |
 | `reports/data_quality_report.md` | Known problems in the original files |
 
 ## Known limits
