@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var cfg, stations = [], obs = [], terrainGrid = null, riverLine = null, basinLine = null, basin = null;
+  var cfg, stations = [], obs = [], terrainGrid = null, riverLine = null, basinLine = null, basin = null, overlays = {};
   var charts = [], cleanup = null, currentPage = null;
 
   /* ---------- small helpers ---------- */
@@ -162,7 +162,7 @@
 
   /* ---------- shell: navigation ---------- */
   function buildNav() {
-    $("#brandTitle").textContent = cfg.app.title;
+    $("#brandTitle").textContent = $("#projectTitle").textContent = cfg.app.title;
     var nav = $("#nav"), h = "", soon = false;
     cfg.pages.forEach(function (p) {
       if (p.enabled) {
@@ -176,7 +176,7 @@
     $("#sideFoot").textContent = "";
     var pill = $("#modePill");
     if (cfg.app.dataMode === "demo") { pill.textContent = "Demo data"; pill.title = cfg.app.demoNotice; }
-    else { pill.textContent = "Live data"; pill.className = "mode-pill live"; }
+    else { pill.textContent = cfg.app.snapshot ? "Data of " + cfg.app.snapshot : "Live data"; pill.className = "mode-pill live"; }
   }
   function setActive(id) {
     Array.prototype.forEach.call(document.querySelectorAll("#nav a"), function (a) {
@@ -257,7 +257,7 @@
       "</div>";
 
     h += '<div class="row2">' +
-      '<div class="card"><div class="card-head"><h2>Tainan terrain map</h2><a href="#/terrain">Open full 3D view →</a></div><div id="miniMap"></div><div class="chips" id="mapChips" style="margin-top:12px"></div></div>' +
+      '<div class="card"><div class="card-head"><h2>Where is the Yanshui River?</h2><a href="#/terrain">Open terrain map →</a></div><div id="earth"></div><div class="chips" id="mapChips" style="margin-top:12px"></div></div>' +
       '<div class="card"><div class="card-head"><h2>Readings against targets</h2><p>Latest 12 per station</p></div><div id="dots"></div><div class="chips" style="margin-top:10px"><span class="chip" style="--c:var(--good)"><i></i>Within</span><span class="chip" style="--c:var(--caution)"><i></i>Caution</span><span class="chip" style="--c:var(--alert)"><i></i>Outside</span><span class="chip"><i></i>None</span></div></div>' +
       '<div class="card"><div class="card-head"><h2>Basin trend</h2><div class="field" style="min-width:130px"><label for="ovParam" class="sr">Parameter</label><select id="ovParam">' + Object.keys(cfg.parameters).map(function (p) { return '<option value="' + p + '">' + esc(cfg.parameters[p].label) + "</option>"; }).join("") + '</select></div></div><div class="chart-box"><canvas id="ovTrend" role="img" aria-label="Mean of the selected parameter across stations over time"></canvas></div><div class="insight" id="ovInsight"></div></div></div>';
 
@@ -269,8 +269,7 @@
       '<div class="card"><div class="card-head"><h2>Basin facts</h2><p>From the cleaned data</p></div><div id="facts"></div></div></div>';
     view.innerHTML = h;
 
-    /* terrain preview */
-    pageTerrain($("#miniMap"), true);
+    drawEarth($("#earth"));
     $("#mapChips").innerHTML = cfg.reaches.map(function (r) {
       return '<span class="chip" style="--c:' + r.color + '"><i></i>' + esc(r.label) + ", " + stations.filter(function (s) { return s.reach === r.id; }).length + " stations</span>";
     }).join("");
@@ -617,7 +616,8 @@
       "<li>Raw government files stay in <code>research_data/raw</code>. Their fingerprints are checked before every load.</li>" +
       "<li>The cleaning scripts keep missing values missing and flag doubtful ones. See <code>reports/cleaning_report.md</code>.</li>" +
       "<li>Cleaned records and results are stored in <code>processed/yanshui.sqlite</code>.</li>" +
-      "<li>This page reads that database each time it opens. Nothing is typed in.</li></ol></div>" +
+      "<li>" + (cfg.app.snapshot ? "This website is a copy made from that database on " + esc(cfg.app.snapshot) + "." : "This page reads that database each time it opens.") + " Nothing is typed in.</li>" +
+      '<li>You can <a href="' + esc(cfg.app.repository) + '">download the cleaned data and the code</a> and use them in your own research.</li></ol></div>' +
       '<div class="card"><div class="card-head"><h2>Cleaning summary</h2><p>Before and after</p></div><div id="sClean"></div></div>' +
       '<div class="card"><div class="card-head"><h2>Station list</h2><p>All are inside the official basin outline</p></div><div id="sStations"></div></div>';
     view.innerHTML = h;
@@ -638,23 +638,107 @@
     ], stations.map(function (s) { return Object.assign({}, s, { elevation_m: +s.elevation_m, built_up_pct: +s.built_up_pct }); }), { sortKey: "elevation_m" });
   }
 
+  /* ----- live 3D Earth on the Overview page ----- */
+  var earthView = null;        /* where the reader left the camera, so a theme change does not lose it */
+  var earthLibrary = null;     /* the map library is large, so it is fetched only when first needed */
+  function loadEarthLibrary() {
+    if (!earthLibrary) earthLibrary = new Promise(function (done, failed) {
+      document.head.appendChild(el("link", { rel: "stylesheet", href: cfg.earth.style }));
+      var s = el("script", { src: cfg.earth.library });
+      s.onload = done;
+      s.onerror = function () { earthLibrary = null; s.remove(); failed(new Error("no internet")); };
+      document.head.appendChild(s);
+    });
+    return earthLibrary;
+  }
+  function earthStyle() {
+    var E = cfg.earth, src = {
+      world: { type: "raster", tiles: [E.world.tiles], tileSize: 256, maxzoom: E.world.maxZoom, attribution: E.world.credit },
+      photos: { type: "raster", tiles: [E.photos.tiles], tileSize: 256, minzoom: 7, maxzoom: E.photos.maxZoom, bounds: E.photos.bounds, attribution: E.photos.credit },
+      heights: { type: "raster-dem", tiles: [E.heights.tiles], tileSize: 256, maxzoom: E.heights.maxZoom, encoding: "terrarium", attribution: E.heights.credit },
+      basin: { type: "geojson", data: basinLine },
+      rivers: { type: "geojson", data: riverLine },
+      stations: { type: "geojson", data: { type: "FeatureCollection", features: stations.map(function (s) {
+        return { type: "Feature", properties: { id: s.station_id, color: reachColor(s.reach) }, geometry: { type: "Point", coordinates: [+s.lon, +s.lat] } };
+      }) } }
+    };
+    return {
+      version: 8, projection: { type: "globe" }, sources: src,
+      terrain: { source: "heights", exaggeration: E.exaggeration },
+      sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 8, 0] },
+      layers: [
+        { id: "sea", type: "background", paint: { "background-color": "#0b1a33" } },
+        { id: "world", type: "raster", source: "world" },
+        { id: "photos", type: "raster", source: "photos", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 7.5, 0, 8.5, 1] } },
+        { id: "basin-fill", type: "fill", source: "basin", paint: { "fill-color": "#ffe066", "fill-opacity": 0.08 } },
+        { id: "rivers", type: "line", source: "rivers", minzoom: 8, paint: { "line-color": "#4fc3f7", "line-width": 2 } },
+        { id: "basin-line", type: "line", source: "basin", paint: { "line-color": "#ffe066", "line-width": 3 } },
+        { id: "stations", type: "circle", source: "stations", minzoom: 8, paint: { "circle-radius": 7, "circle-color": ["get", "color"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } }
+      ]
+    };
+  }
+  function drawEarth(box) {
+    var E = cfg.earth, map = null, left = false;
+    box.innerHTML = '<div class="t-toolbar earth-bar">' + E.views.map(function (v, i) { return '<button class="btn" type="button" data-i="' + i + '">' + esc(v.label) + "</button>"; }).join("") + "</div>" +
+      '<div class="earth-stage"><div class="earth-map" role="region" aria-label="3D Earth showing Tainan and the Yanshui basin"></div><p class="t-fallback">Loading the 3D Earth…</p></div>' +
+      '<p class="small" style="margin-top:8px">' + esc(E.note) + "</p>";
+    var buttons = box.querySelectorAll("button"), message = $(".t-fallback", box);
+    Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
+    cleanup = function () {
+      left = true;
+      if (map) { var c = map.getCenter(); earthView = { center: [c.lng, c.lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() }; map.remove(); }
+    };
+    loadEarthLibrary().then(function () {
+      if (left) return;                                    /* the reader already went to another page */
+      var start = E.views[0].camera, first = !earthView;
+      var camera = earthView || Object.assign({}, start, { center: [start.center[0] - 100, start.center[1]] });
+      map = new maplibregl.Map(Object.assign({ container: $(".earth-map", box), style: earthStyle(), maxPitch: 75, cooperativeGestures: true, attributionControl: { compact: false } }, camera));
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+      message.style.display = "none";
+      /* Turn the Earth until Taiwan faces us, unless the reader has already taken over. */
+      var touched = false;
+      map.once("style.load", function () { if (first && !touched) map.easeTo(Object.assign({ duration: 5000 }, start)); });
+      new maplibregl.Marker({ element: el("div", { class: "earth-tag" }, esc(E.marker.label)), anchor: "bottom" }).setLngLat(E.marker.at).addTo(map);
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.disabled = false;
+        b.addEventListener("click", function () { touched = true; map.flyTo(Object.assign({ duration: 4000 }, E.views[+b.getAttribute("data-i")].camera)); });
+      });
+      map.on("click", "stations", function (e) {
+        var s = stationById(e.features[0].properties.id), w = stationWorst(s);
+        new maplibregl.Popup({ maxWidth: "260px" }).setLngLat([+s.lon, +s.lat])
+          .setHTML("<strong>" + esc(s.station_id + " " + s.station_name) + "</strong><br>" + esc(s.reach + " · " + s.district) + "<br>" + esc(w.text) + (w.when ? "<br>" + esc("Latest: " + w.when) : "")).addTo(map);
+      });
+      map.on("mouseenter", "stations", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "stations", function () { map.getCanvas().style.cursor = ""; });
+    }).catch(function (err) {
+      if (left) return;
+      if (map) { map.remove(); map = null; }
+      message.style.display = "";
+      message.textContent = err.message === "no internet" ? "The 3D Earth needs an internet connection. The rest of the dashboard works without it. Connect and reload the page to try again." : "This browser could not draw the 3D Earth. The rest of the dashboard still works.";
+    });
+  }
+
   /* ----- 3D terrain ----- */
-  function pageTerrain(view, compact) {
-    var T = cfg.terrain;
+  var terrainLayers = { colors: true, contours: true, river: true, stations: true, subbasins: false, townships: false, water: false, built: false };   /* kept while the reader moves between pages */
+  function pageTerrain(view) {
+    var T = cfg.terrain, LC = T.layerColors, ready = !!overlays.subbasins, builtYears = Object.keys(overlays.built_up || {});
+    function layerButton(id, key, text) { return '<button class="btn" id="' + id + '" aria-pressed="' + terrainLayers[key] + '"' + (ready ? "" : " disabled") + ">" + text + "</button>"; }
     var params = Object.keys(cfg.parameters);
-    var h = (compact ? "" : noticeHTML()) +
-      '<div class="t-layout' + (compact ? " compact" : "") + '"><div class="card"><div class="t-toolbar">' +
-      '<button class="btn" id="tbColors" aria-pressed="true">Elevation colours</button>' +
-      '<button class="btn" id="tbContours" aria-pressed="true">Contours</button>' +
-      '<button class="btn" id="tbRiver" aria-pressed="true">River</button>' +
-      '<button class="btn" id="tbStations" aria-pressed="true">Stations</button>' +
+    var h = noticeHTML() +
+      '<div class="t-layout"><div class="card"><div class="t-toolbar">' +
+      '<button class="btn" id="tbColors" aria-pressed="' + terrainLayers.colors + '">Elevation colours</button>' +
+      '<button class="btn" id="tbContours" aria-pressed="' + terrainLayers.contours + '">Contours</button>' +
+      '<button class="btn" id="tbRiver" aria-pressed="' + terrainLayers.river + '">River</button>' +
+      '<button class="btn" id="tbStations" aria-pressed="' + terrainLayers.stations + '">Stations</button>' +
+      layerButton("tbSub", "subbasins", "Sub-basins") + layerButton("tbTown", "townships", "Townships") +
+      layerButton("tbWater", "water", "Water-level stations") + layerButton("tbBuilt", "built", "Built-up land") +
+      '<label class="range">Built-up year <select id="tbYear" class="t-select">' + builtYears.map(function (y, k) { return "<option" + (k === builtYears.length - 1 ? " selected" : "") + ">" + y + "</option>"; }).join("") + "</select></label>" +
       '<label class="range">Exaggeration <input type="range" id="tbEx" min="1" max="' + T.maxExaggeration + '" step="1" value="' + T.defaultExaggeration + '"><span id="tbExV"></span>×</label>' +
       '<label class="range">Tilt <input type="range" id="tbTilt" min="0" max="80" step="1" value="' + T.defaultTilt + '"><span id="tbTiltV"></span>°</label>' +
       '<button class="btn" id="tbRot">Rotate 45°</button><button class="btn" id="tbReset">Reset view</button></div>' +
-      '<div class="t-stage" id="stage"><div class="t-canvas" id="glHost"></div><div class="t-labels" id="labels"></div>' +
-      '<div class="t-legend"><strong>Elevation (m)</strong><div class="t-ramp" id="ramp"></div><div class="t-ramp-labels"><span>0</span><span>50</span><span>100+</span></div></div>' +
-      '<div class="t-readout"><span id="readout">Move the pointer over the terrain</span><span>Drag to rotate · ' + (compact ? "Ctrl + scroll" : "scroll") + ' to zoom · right-drag to pan</span></div></div>' +
-      '<p class="small t-note" style="margin-top:8px">' + esc(T.terrainNote) + " Contours every " + T.minorContour + " m, heavier every " + T.majorContour + " m.</p></div>" +
+      '<div class="t-wrap"><div class="t-stage" id="stage"><div class="t-canvas" id="glHost"></div><div class="t-labels" id="labels2"></div><div class="t-labels" id="labels"></div>' +
+      '<div class="t-readout"><span id="readout">Move the pointer over the terrain</span><span>Drag to rotate · scroll to zoom · right-drag to pan</span></div></div><div class="t-legend" id="legend"></div></div>' +
+      '<p class="small t-note" style="margin-top:8px">' + esc(T.terrainNote) + " Contours every " + T.minorContour + " m, heavier every " + T.majorContour + " m." + (ready ? "" : " The extra layers are not ready. Stop the dashboard program and start it again; if that does not help, run analyst_agent.overlays.") + '</p><div id="waterList"></div></div>' +
       '<div class="card t-side"><div class="card-head"><h2>Stations</h2></div><div class="field" style="margin-bottom:10px"><label for="pinBy">Colour pins by</label><select id="pinBy"><option value="reach">Reach</option><option value="station">Each station</option>' +
       params.filter(function (p) { return cfg.parameters[p].rule && stationsWith(p).length; }).map(function (p) { return '<option value="' + p + '">Latest ' + esc(cfg.parameters[p].label) + " against target</option>"; }).join("") + '</select></div><div class="dir" id="dir"></div></div></div>';
     view.innerHTML = h;
@@ -662,7 +746,6 @@
     var ex = T.defaultExaggeration;
     $("#tbExV").textContent = ex; $("#tbTiltV").textContent = T.defaultTilt;
     var rampCss = T.ramp.map(function (s) { return s[1] + " " + Math.min(100, s[0]) + "%"; }).join(",");
-    $("#ramp").style.background = "linear-gradient(90deg," + rampCss + ")";
 
     var G = terrainGrid, ncols = G.ncols, nrows = G.nrows;
     var kmLng = 111.32 * Math.cos(23.04 * Math.PI / 180), kmLat = 110.6;
@@ -687,7 +770,7 @@
     }
     var SEA = hex(T.seaColor || "#cfe3ec");
 
-    var state = { colors: true, contours: true, river: true, stations: true, pinBy: "reach", sel: null };
+    var state = Object.assign(terrainLayers, { pinBy: "reach", sel: null });
     var host = $("#glHost"), stage = $("#stage"), renderer;
     try {
       if (typeof THREE === "undefined") throw new Error("three.js did not load");
@@ -729,7 +812,37 @@
     var minorLines, majorLines, riverLine3, outline3, pinGroup = new THREE.Group();
     scene.add(pinGroup);
 
-    function applyColors() { colors.set(state.colors ? colHyp : colPlain); geom.attributes.color.needsUpdate = true; }
+    /* Built-up share around every point of the mesh, 0 to 100. 255 means no satellite value. */
+    var share = null, BUILT = hex(LC.built);
+    function readShare() {
+      var text = atob(overlays.built_up[$("#tbYear").value]); share = new Uint8Array(text.length);
+      for (var k = 0; k < text.length; k++) share[k] = text.charCodeAt(k);
+    }
+    function applyColors() {
+      colors.set(state.colors && !state.built ? colHyp : colPlain);
+      if (state.built) {
+        readShare();
+        for (var k = 0; k < nv; k++) if (share[k] !== 255 && G.z[k] >= 0.4) {
+          var t = Math.min(1, share[k] / T.builtFullAt);
+          for (var j = 0; j < 3; j++) colors[k * 3 + j] = colPlain[k * 3 + j] * (1 - t) + BUILT[j] * t;
+        }
+      }
+      geom.attributes.color.needsUpdate = true;
+      drawLegend();
+    }
+    function drawLegend() {
+      function ramp3(title, css, marks) { return "<strong>" + title + '</strong><div class="t-ramp" style="background:linear-gradient(90deg,' + css + ')"></div><div class="t-ramp-labels">' + marks.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>"; }
+      function key(shape, color, text) { return '<div class="t-key"><i class="' + shape + '" style="--c:' + color + '"></i>' + esc(text) + "</div>"; }
+      var h = state.built ? ramp3("Built-up share in " + esc($("#tbYear").value) + " (%)", "#cdd2cd," + LC.built, ["0", T.builtFullAt / 2, T.builtFullAt + "+"])
+        : state.colors ? ramp3("Elevation (m)", rampCss, ["0", "50", "100+"]) : "";
+      h += key("line", "#17201d", "Basin outline");
+      if (state.river) h += key("line", "#0b62a0", "Yanshui River") + key("line", "#5aaede", "Smaller streams");
+      if (state.subbasins) h += key("line", LC.subbasin, "Sub-basins");
+      if (state.townships) h += key("line", LC.township, "Township borders");
+      if (state.stations) h += cfg.reaches.map(function (r) { return state.pinBy === "reach" ? key("dot", r.color, r.label) : ""; }).join("");
+      if (state.water) h += key("gem", LC.waterActive, "Water level, active") + key("gem", LC.waterClosed, "Water level, closed");
+      $("#legend").innerHTML = h;
+    }
     function applyHeights() {
       for (var k = 0; k < nv; k++) pos[k * 3 + 1] = G.z[k] / 1000 * ex;
       geom.attributes.position.needsUpdate = true;
@@ -796,6 +909,57 @@
       outline3 = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(edge), new THREE.LineBasicMaterial({ color: 0x17201d }));
       scene.add(outline3);
     }
+    /* Extra layers. Each is a group that is rebuilt when the heights are stretched. */
+    var extra = new THREE.Group(), tags = []; scene.add(extra);
+    function buildExtra() {
+      while (extra.children.length) { var o = extra.children.pop(); o.geometry.dispose(); }
+      tags.forEach(function (t) { t.el.remove(); }); tags = [];
+      function border(lines, color, up, wide) {
+        var pts = [];
+        lines.forEach(function (line) {
+          for (var k = 0; k + 1 < line.length; k++) {
+            var a = line[k], b = line[k + 1];
+            /* Townships reach beyond the map, so leave out what lies outside it. */
+            if (!onMap(a) || !onMap(b)) continue;
+            for (var w = 0; w < wide; w++) [a, b].forEach(function (q) {
+              var xz = toXZ(q[0], q[1]); pts.push(new THREE.Vector3(xz[0] + w * 0.035, elevAt(q[0], q[1]) / 1000 * ex + up, xz[1] + w * 0.035));
+            });
+          }
+        });
+        extra.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: new THREE.Color(color) })));
+      }
+      function tag(at, up, cls, html) {
+        var xz = toXZ(at[0], at[1]), l = el("div", { class: cls }, html);
+        $("#labels2").appendChild(l);
+        tags.push({ el: l, at: new THREE.Vector3(xz[0], elevAt(at[0], at[1]) / 1000 * ex + up, xz[1]) });
+      }
+      if (state.townships) overlays.townships.forEach(function (q) {
+        border(q.lines, LC.township, 0.09, 1);
+        tag(q.label_at, 0.1, "t-name", esc(q.name_en) + "<br>" + esc(q.name));
+      });
+      if (state.subbasins) overlays.subbasins.forEach(function (q) {
+        border([q.outline], LC.subbasin, 0.12, 3);
+        tag(q.label_at, 0.1, "t-name sub", esc(q.name_en + " " + q.name) + "<br>" + fmt(q.area_km2, 1) + " km²");
+      });
+      if (state.water) overlays.water_stations.forEach(function (q) {
+        var xz = toXZ(q.lon, q.lat), y = elevAt(q.lon, q.lat) / 1000 * ex;
+        var gem = new THREE.Mesh(new THREE.OctahedronGeometry(q.active ? 0.42 : 0.3), new THREE.MeshBasicMaterial({ color: new THREE.Color(q.active ? LC.waterActive : LC.waterClosed) }));
+        gem.position.set(xz[0], y + 0.45, xz[1]); extra.add(gem);
+        if (q.active) tag([q.lon, q.lat], 1, "t-name water", esc(q.name));
+      });
+    }
+    function onMap(q) { return q[0] >= G.lng0 && q[0] <= G.lng0 + (ncols - 1) * G.dlng && q[1] <= G.lat0 && q[1] >= G.lat0 - (nrows - 1) * G.dlat; }
+    function listWater() {
+      var box = $("#waterList"); box.innerHTML = "";
+      if (!state.water) return;
+      box.innerHTML = '<h3 style="margin:14px 0 6px">Water-level stations in the basin</h3><div id="waterTable"></div><p class="small" style="margin-top:8px">' +
+        esc("This is the official station list. Daily readings are loaded for 新市 only, and they are paused until the sudden drop in 2006 is explained. " +
+          (overlays.water_stations_left_out.length ? "Left out: " + overlays.water_stations_left_out.map(function (q) { return q.name + " (" + q.id + ", " + q.river + ")"; }).join(" and ") + ". The list places them here, but their river and address belong elsewhere." : "")) + "</p>";
+      makeTable($("#waterTable"), [{ key: "id", label: "ID" }, { key: "name", label: "Name" }, { key: "river", label: "River" },
+        { key: "state", label: "Status", html: function (q) { return pill(q.active ? "good" : "none", q.state); } },
+        { key: "since", label: "Since" }, { key: "a1", label: "Alert level 1 (m)", num: true }, { key: "a2", label: "Alert level 2 (m)", num: true }],
+        overlays.water_stations.map(function (q) { return { id: q.id, name: q.name, river: q.river, active: q.active, state: q.active ? "Active" : "Closed", since: q.since || "not listed", a1: q.alert_1 == null ? "not set" : q.alert_1, a2: q.alert_2 == null ? "not set" : q.alert_2 }; }));
+    }
     var labelEls = {}, pinMeshes = {};
     function pinColor(s) {
       if (state.pinBy === "station") return stationColor(s.station_id);
@@ -815,11 +979,11 @@
         pinMeshes[s.station_id] = ball;
         var l = el("div", { class: "t-pin" + (state.sel === s.station_id ? " sel" : "") }, esc(s.station_id));
         l.style.background = colr; labelEls[s.station_id] = l;
-        if (!compact || s.station_id.indexOf("RG-") !== 0) lab.appendChild(l);   /* the small map has no room for every name */
+        lab.appendChild(l);
       });
       pinGroup.visible = state.stations; lab.style.display = state.stations ? "" : "none";
     }
-    function rebuildAll() { applyHeights(); buildContours(); buildRiver(); buildPins(); dirty = true; }
+    function rebuildAll() { applyHeights(); buildContours(); buildRiver(); buildExtra(); buildPins(); dirty = true; }
 
     /* camera */
     var home = new THREE.Vector3(0, 0.3, 0);
@@ -843,12 +1007,13 @@
       if (!dirty) return;
       dirty = false; placeCamera(); renderer.render(scene, camera);
       var w = stage.clientWidth, hh = stage.clientHeight;
-      stations.forEach(function (s) {
-        var m = pinMeshes[s.station_id], l = labelEls[s.station_id]; if (!m || !l) return;
-        v3.copy(m.position).project(camera);
+      function put(l, at) {
+        v3.copy(at).project(camera);
         if (v3.z > 1 || v3.z < -1) { l.style.display = "none"; return; }
         l.style.display = ""; l.style.left = ((v3.x * 0.5 + 0.5) * w) + "px"; l.style.top = ((-v3.y * 0.5 + 0.5) * hh) + "px";
-      });
+      }
+      stations.forEach(function (s) { var m = pinMeshes[s.station_id], l = labelEls[s.station_id]; if (m && l) put(l, m.position); });
+      tags.forEach(function (t) { put(t.el, t.at); });
     }
 
     /* pointer controls */
@@ -877,7 +1042,7 @@
       }
       dirty = true;
     });
-    canvas.addEventListener("wheel", function (e) { if (compact && !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); cam.dist = Math.max(3, Math.min(90, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
+    canvas.addEventListener("wheel", function (e) { e.preventDefault(); cam.dist = Math.max(3, Math.min(90, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hoverBusy = false;
     function hover(e) {
       if (hoverBusy) return; hoverBusy = true;
@@ -891,25 +1056,33 @@
         if (!hit) { ro.textContent = "Move the pointer over the terrain"; return; }
         var lng = G.lng0 + (hit.point.x + W / 2) / kmLng, lat = G.lat0 - (hit.point.z + Hh / 2) / kmLat;
         ro.textContent = lat.toFixed(4) + "° N, " + lng.toFixed(4) + "° E · " + fmt(elevAt(lng, lat), 0) + " m";
+        if (state.built) { var sh = share[Math.round((G.lat0 - lat) / G.dlat) * ncols + Math.round((lng - G.lng0) / G.dlng)]; if (sh != null && sh !== 255) ro.textContent += " · " + sh + "% built-up"; }
       });
     }
 
     /* controls */
     function toggle(id, key, fn) {
       var b = $("#" + id);
-      b.addEventListener("click", function () { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); fn(); dirty = true; });
+      b.addEventListener("click", function () { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); fn(); drawLegend(); dirty = true; });
     }
-    toggle("tbColors", "colors", applyColors);
+    /* The surface can carry one colouring at a time. */
+    function surface(other, id) { return function () { if (state.colors && state.built) { state[other] = false; $("#" + id).setAttribute("aria-pressed", "false"); } applyColors(); }; }
+    toggle("tbColors", "colors", surface("built", "tbBuilt"));
     toggle("tbContours", "contours", function () { minorLines.visible = majorLines.visible = state.contours; });
     toggle("tbRiver", "river", function () { if (riverLine3) riverLine3.visible = state.river; });
     toggle("tbStations", "stations", function () { pinGroup.visible = state.stations; $("#labels").style.display = state.stations ? "" : "none"; });
+    toggle("tbSub", "subbasins", buildExtra);
+    toggle("tbTown", "townships", buildExtra);
+    toggle("tbWater", "water", function () { buildExtra(); listWater(); });
+    toggle("tbBuilt", "built", surface("colors", "tbColors"));
+    $("#tbYear").addEventListener("change", function () { if (!state.built) $("#tbBuilt").click(); else { applyColors(); dirty = true; } });
     $("#tbEx").addEventListener("input", function (e) { ex = +e.target.value; $("#tbExV").textContent = ex; rebuildAll(); });
     $("#tbTilt").addEventListener("input", function (e) { cam.pol = THREE.MathUtils.degToRad(+e.target.value); $("#tbTiltV").textContent = e.target.value; dirty = true; });
     $("#tbRot").addEventListener("click", function () { cam.az += Math.PI / 4; dirty = true; });
     $("#tbReset").addEventListener("click", function () {
       cam.target.copy(home); cam.az = THREE.MathUtils.degToRad(T.defaultBearing); cam.pol = THREE.MathUtils.degToRad(T.defaultTilt); cam.dist = HOME_DIST; syncTilt(); state.sel = null; refreshDir(); dirty = true;
     });
-    $("#pinBy").addEventListener("change", function (e) { state.pinBy = e.target.value; buildPins(); refreshDir(); dirty = true; });
+    $("#pinBy").addEventListener("change", function (e) { state.pinBy = e.target.value; buildPins(); refreshDir(); drawLegend(); dirty = true; });
 
     function select(id) {
       state.sel = id; var s = stationById(id);
@@ -936,12 +1109,12 @@
     var ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(size) : null;
     if (ro) ro.observe(stage); else window.addEventListener("resize", size);
 
-    applyColors(); rebuildAll(); buildDirectory(select); size(); syncTilt(); frame();
+    applyColors(); rebuildAll(); listWater(); buildDirectory(select); size(); syncTilt(); frame();
     if (pendingStation) { select(pendingStation); pendingStation = null; }
     cleanup = function () {
       disposed = true; cancelAnimationFrame(raf);
       if (ro) ro.disconnect(); else window.removeEventListener("resize", size);
-      geom.dispose(); [minorLines, majorLines, outline3].concat(riverLine3 ? riverLine3.children : []).forEach(function (o) { if (o) o.geometry.dispose(); });
+      geom.dispose(); extra.children.concat([minorLines, majorLines, outline3]).concat(riverLine3 ? riverLine3.children : []).forEach(function (o) { if (o) o.geometry.dispose(); });
       renderer.dispose();
     };
   }
@@ -1005,9 +1178,9 @@
   }
 
   /* ---------- start ---------- */
-  getText("config.json").then(function (t) { cfg = JSON.parse(t); return Promise.all([getText(cfg.files.stations), getText(cfg.files.observations), getText(cfg.terrain.grid), getText(cfg.terrain.river), getText(cfg.terrain.basin), getText(cfg.files.basin)]); })
+  getText("config.json").then(function (t) { cfg = JSON.parse(t); return Promise.all([getText(cfg.files.stations), getText(cfg.files.observations), getText(cfg.terrain.grid), getText(cfg.terrain.river), getText(cfg.terrain.basin), getText(cfg.files.basin), getText(cfg.terrain.overlays).catch(function () { return "{}"; })]); })
     .then(function (r) {
-      stations = parseCSV(r[0]); obs = parseCSV(r[1]); terrainGrid = JSON.parse(r[2]); riverLine = JSON.parse(r[3]); basinLine = JSON.parse(r[4]); basin = JSON.parse(r[5]);
+      stations = parseCSV(r[0]); obs = parseCSV(r[1]); terrainGrid = JSON.parse(r[2]); riverLine = JSON.parse(r[3]); basinLine = JSON.parse(r[4]); basin = JSON.parse(r[5]); overlays = JSON.parse(r[6]);
       buildNav(); route();
       window.addEventListener("hashchange", route);
       startTheme();

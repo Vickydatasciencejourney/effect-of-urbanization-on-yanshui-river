@@ -1,0 +1,309 @@
+﻿dataset,station_id,station_name,status,twd97_x,twd97_y,lon,lat,inside_yanshui_basin,distance_to_basin_km,suitability,notes
+TCCIP 5 km grid point,120.15_23.00,grid cell centre,,162862.32,2544535.69,120.15,23.0,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.15_23.05,grid cell centre,,162894.45,2550072.78,120.15,23.05,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.20_22.95,grid cell centre,,167958.13,2538969.84,120.2,22.95,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.20_23.00,grid cell centre,,167988.31,2544506.85,120.2,23.0,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.20_23.05,grid cell centre,,168018.55,2550043.89,120.2,23.05,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.25_23.05,grid cell centre,,173142.6,2550016.75,120.25,23.05,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.25_23.10,grid cell centre,,173171.01,2555553.78,120.25,23.1,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.30_23.00,grid cell centre,,178240.15,2544454.41,120.3,23.0,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.30_23.05,grid cell centre,,178266.61,2549991.36,120.3,23.05,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.30_23.10,grid cell centre,,178293.13,2555528.35,120.3,23.1,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.35_23.00,grid cell centre,,183366.02,2544430.81,120.35,23.0,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.35_23.05,grid cell centre,,183390.59,2549967.73,120.35,23.05,True,0.0,A,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.10_23.05,grid cell centre,,157770.31,2550103.42,120.1,23.05,False,0.14,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.40_23.00,grid cell centre,,188491.84,2544408.97,120.4,23.0,False,0.23,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.30_22.95,grid cell centre,,178213.75,2538917.49,120.3,22.95,False,0.24,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.25_23.00,grid cell centre,,173114.25,2544479.75,120.25,23.0,False,0.59,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.30_23.15,grid cell centre,,178319.7,2561065.37,120.3,23.15,False,1.06,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.40_22.95,grid cell centre,,188469.21,2538872.12,120.4,22.95,False,1.06,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.40_23.05,grid cell centre,,188514.52,2549945.84,120.4,23.05,False,1.08,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.35_22.95,grid cell centre,,183341.5,2538893.93,120.35,22.95,False,1.18,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.35_23.10,grid cell centre,,183415.21,2555504.67,120.35,23.1,False,1.66,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.15_22.95,grid cell centre,,162830.26,2538998.63,120.15,22.95,False,1.68,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.25_23.15,grid cell centre,,173199.48,2561090.85,120.25,23.15,False,2.01,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.10_23.00,grid cell centre,,157736.29,2544566.28,120.1,23.0,False,2.26,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.20_23.10,grid cell centre,,168048.85,2555580.96,120.2,23.1,False,2.62,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.15_23.10,grid cell centre,,162926.65,2555609.9,120.15,23.1,False,3.01,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.25_22.95,grid cell centre,,173085.96,2538942.79,120.25,22.95,False,3.4,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.35_23.15,grid cell centre,,183439.88,2561041.66,120.35,23.15,False,3.4,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.20_22.90,grid cell centre,,167928.01,2533432.87,120.2,22.9,False,3.6,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.15_22.90,grid cell centre,,162798.26,2533461.61,120.15,22.9,False,3.78,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.40_23.10,grid cell centre,,188537.25,2555482.75,120.4,23.1,False,3.89,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.05_23.05,grid cell centre,,152646.12,2550135.81,120.05,23.05,False,4.3,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.10_23.10,grid cell centre,,157804.41,2555640.6,120.1,23.1,False,4.42,B,cell is 0.05 deg (~5 km) wide
+TCCIP 5 km grid point,120.45_23.00,grid cell centre,,193617.64,2544388.87,120.45,23.0,False,4.62,B,cell is 0.05 deg (~5 km) wide
+WRA discharge station,1650H006,新市,現存,175901.45,2550922.06,120.276876,23.0583,True,0.0,A,river=鹽水溪; established=1991-01-01; basin_code=1650
+WRA discharge station,1630H013,左鎮,現存,186552.22,2551816.14,120.380775,23.066815,False,0.86,B,river=菜寮溪; established=1991-01-01; basin_code=1630
+WRA discharge station,1630H010,西港,已廢,168710.47,2556397.9,120.206415,23.107409,False,2.55,B,river=曾文溪; established=; basin_code=1630
+WRA discharge station,1630H025,新中(1),現存,182200.44,2561647.25,120.33787,23.155418,False,3.07,B,river=曾文溪; established=2011-04-29; basin_code=1630
+WRA discharge station,1630H016,麻善大橋,已廢,174296.11,2563446.04,120.260592,23.171318,False,3.56,B,river=曾文溪; established=; basin_code=1630
+WRA discharge station,1630H018,二溪大橋,現存,186941.23,2557218.68,120.384349,23.115616,False,3.97,B,river=曾文溪; established=2001-01-01; basin_code=1630
+WRA discharge station,1660H008,大苓,已廢,180981.32,2533794.83,120.327214,22.903858,False,4.56,B,river=深坑子溪; established=; basin_code=1660
+WRA discharge station,1660H009,南雄橋(阿蓮(2)),現存,182100.59,2532185.92,120.338195,22.889375,False,6.27,C,river=二仁溪; established=1991-01-01; basin_code=1660
+WRA discharge station,1660H001,崗山頭,已廢,184533.65,2530818.6,120.361966,22.877125,False,8.17,C,river=二仁溪; established=; basin_code=1660
+WRA discharge station,1660H010,崇德橋,現存,184549.0,2530658.14,120.362122,22.875676,False,8.33,C,river=二仁溪; established=1991-01-01; basin_code=1660
+WRA discharge station,1630H020,玉豐大橋,現存,193884.82,2558046.14,120.452107,23.123338,False,9.78,C,river=曾文溪; established=2004-01-01; basin_code=1630
+WRA discharge station,1630H005,玉田,現存,194518.88,2557433.28,120.45832,23.117825,False,10.06,C,river=後堀溪; established=1993-01-01; basin_code=1630
+WRA discharge station,1590H012,新營,現存,179715.4,2577209.81,120.312884,23.295841,False,17.0,C,river=急水溪; established=1958-01-01; basin_code=1590
+WRA discharge station,1590H006,學甲,已廢,165975.05,2574633.36,120.178708,23.271931,False,17.29,C,river=急水溪; established=; basin_code=1590
+WRA discharge station,1590H003,山子腳,已廢,188009.8,2575508.82,120.394037,23.280816,False,17.65,C,river=龜重溪; established=; basin_code=1590
+WRA discharge station,1590H011,吉貝耍,已廢,185180.66,2577415.33,120.366302,23.297922,False,18.29,C,river=龜重溪; established=; basin_code=1590
+WRA discharge station,1630H004,照興(1),已廢,198421.51,2568010.47,120.496064,23.213465,False,19.61,C,river=大埔溪; established=; basin_code=1630
+WRA discharge station,1630H003,照興(2),已廢,198156.41,2568645.28,120.493452,23.219189,False,19.71,C,river=大埔溪; established=; basin_code=1630
+WRA discharge station,1630H002,照興(3),已廢,199425.94,2569893.81,120.505815,23.230503,False,21.44,D,river=大埔溪; established=; basin_code=1630
+WRA discharge station,1590H008,六溪,已廢,194193.41,2578946.41,120.454354,23.312079,False,23.93,D,river=六重溪; established=; basin_code=1590
+WRA discharge station,1590H010,六重,已廢,196364.44,2578169.11,120.475608,23.305133,False,24.73,D,river=六重溪; established=; basin_code=1590
+WRA groundwater well,3132016GW11180111,新化(2),active,178975.18,2548896.05,120.306965,23.04014,True,0.0,A,zone=嘉南平原; depth_m=120.0000; established=19960614
+WRA groundwater well,3132016GW11180121,新化(1),active,178975.18,2548896.05,120.306965,23.04014,True,0.0,A,zone=嘉南平原; depth_m=95.0000; established=19960614
+WRA groundwater well,3132016GW11180112,新化(1),active,179505.93,2548522.48,120.31216,23.036789,True,0.0,A,zone=嘉南平原; depth_m=60.0000; established=20141228
+WRA groundwater well,3132016GW11180122,新化(2),active,179505.6,2548522.36,120.312157,23.036788,True,0.0,A,zone=嘉南平原; depth_m=118.0000; established=20141228
+WRA groundwater well,3132016GW11190221,那菝(2),active,183243.88,2552123.92,120.348475,23.069465,True,0.0,A,zone=嘉南平原; depth_m=104.0000; established=19990424
+WRA groundwater well,3132016GW11190211,那菝(1),active,183240.36,2552117.35,120.348441,23.069405,True,0.0,A,zone=嘉南平原; depth_m=48.0000; established=19990329
+WRA groundwater well,3132016GW11190231,那菝(3),active,183240.49,2552117.17,120.348442,23.069404,True,0.0,A,zone=嘉南平原; depth_m=153.0000; established=19990329
+WRA groundwater well,3132016GW11190321,善化(2),active,176908.74,2559590.44,120.286293,23.13662,True,0.0,A,zone=嘉南平原; depth_m=119.0000; established=19990611
+WRA groundwater well,3132016GW11190341,善化(4),active,176908.77,2559590.65,120.286293,23.136622,True,0.0,A,zone=嘉南平原; depth_m=218.27; established=19990611
+WRA groundwater well,3132016GW11190311,善化(1),active,176914.52,2559591.95,120.286349,23.136634,True,0.0,A,zone=嘉南平原; depth_m=51.0000; established=19990611
+WRA groundwater well,3132016GW11190331,善化(3),active,176914.59,2559592.13,120.28635,23.136635,True,0.0,A,zone=嘉南平原; depth_m=173.0000; established=19990611
+WRA groundwater well,3132016GW11190111,小新(1),active,179388.81,2558203.81,120.310572,23.124206,True,0.0,A,zone=嘉南平原; depth_m=37.49; established=19960614
+WRA groundwater well,3132016GW11190121,小新(2),active,179389.02,2558203.94,120.310574,23.124208,True,0.0,A,zone=嘉南平原; depth_m=100.86; established=19960614
+WRA groundwater well,3132016GW11200211,南科(1),active,176239.08,2556065.23,120.279924,23.104758,True,0.0,A,zone=嘉南平原; depth_m=39.0000; established=20000531
+WRA groundwater well,3132016GW11200231,南科(3),active,176239.23,2556065.32,120.279925,23.104759,True,0.0,A,zone=嘉南平原; depth_m=179.52; established=20000531
+WRA groundwater well,3132016GW11200221,南科(2),active,176256.91,2556023.02,120.2801,23.104377,True,0.0,A,zone=嘉南平原; depth_m=99.0000; established=20000531
+WRA groundwater well,3132016GW11200241,南科(4),active,176257.15,2556022.99,120.280102,23.104377,True,0.0,A,zone=嘉南平原; depth_m=213.0000; established=20000531
+WRA groundwater well,3132016GW11200111,新市(1),active,177947.25,2553229.07,120.296732,23.079223,True,0.0,A,zone=嘉南平原; depth_m=60.0000; established=19990611
+WRA groundwater well,3132016GW11200131,新市(3),active,177947.41,2553228.96,120.296733,23.079222,True,0.0,A,zone=嘉南平原; depth_m=206.94; established=19990611
+WRA groundwater well,3132016GW11200121,新市(2),active,177945.66,2553220.19,120.296717,23.079142,True,0.0,A,zone=嘉南平原; depth_m=124.1; established=19990611
+WRA groundwater well,3132016GW11210121,南興(2),active,169880.09,2553490.78,120.217984,23.081216,True,0.0,A,zone=嘉南平原; depth_m=74.0000; established=19990611
+WRA groundwater well,3132016GW11210141,南興(4),active,169880.27,2553490.81,120.217986,23.081216,True,0.0,A,zone=嘉南平原; depth_m=230.42; established=19990611
+WRA groundwater well,3132016GW11210111,南興(1),active,169886.75,2553495.59,120.218049,23.081259,True,0.0,A,zone=嘉南平原; depth_m=36.0000; established=19990611
+WRA groundwater well,3132016GW11210131,南興(3),active,169886.94,2553495.63,120.218051,23.08126,True,0.0,A,zone=嘉南平原; depth_m=173.0000; established=19990611
+WRA groundwater well,3132016GW11281111,保西(1),active,177621.07,2543547.44,120.294004,22.991783,True,0.0,A,zone=嘉南平原; depth_m=41.0000; established=20170202
+WRA groundwater well,3132016GW11281121,保西(2),active,177621.07,2543547.44,120.294004,22.991783,True,0.0,A,zone=嘉南平原; depth_m=71.0000; established=20170202
+WRA groundwater well,3132016GW11290111,五甲(1),active,181853.69,2539921.33,120.335448,22.959217,True,0.0,A,zone=嘉南平原; depth_m=46.0000; established=20000516
+WRA groundwater well,3132016GW11290121,五甲(2),active,181853.86,2539921.24,120.335449,22.959217,True,0.0,A,zone=嘉南平原; depth_m=165.76; established=20000516
+WRA groundwater well,3132016GW11310211,龍昌(1),active,174929.88,2548242.4,120.267526,23.034059,True,0.0,A,zone=嘉南平原; depth_m=61.0000; established=20071120
+WRA groundwater well,3132016GW11310221,龍昌(2),active,174929.72,2548242.14,120.267525,23.034057,True,0.0,A,zone=嘉南平原; depth_m=148.0000; established=20071120
+WRA groundwater well,3132016GW11310111,永康(1),active,173672.48,2547468.33,120.255297,23.027012,True,0.0,A,zone=嘉南平原; depth_m=24.4; established=19950321
+WRA groundwater well,3132016GW11310121,永康(2),active,173651.28,2547452.63,120.255091,23.02687,True,0.0,A,zone=嘉南平原; depth_m=96.4; established=19950321
+WRA groundwater well,3132016GW21020111,省躬(1),disused,165836.76,2536964.82,120.179425,22.931789,True,0.0,A,zone=嘉南平原; depth_m=72.0000; established=20000531
+WRA groundwater well,3132016GW21020121,省躬(2),disused,165836.59,2536964.9,120.179423,22.93179,True,0.0,A,zone=嘉南平原; depth_m=243.0000; established=20000531
+WRA groundwater well,3132016GW21060321,土城(2),active,160775.77,2551875.4,120.129222,23.066165,True,0.0,A,zone=嘉南平原; depth_m=92.0000; established=20150104
+WRA groundwater well,3132016GW21060311,土城(1),active,160775.71,2551875.66,120.129222,23.066167,True,0.0,A,zone=嘉南平原; depth_m=35.0000; established=20150104
+WRA groundwater well,3132016GW21060211,台南(1),active,161350.93,2547892.33,120.135065,23.03023,True,0.0,A,zone=嘉南平原; depth_m=40.0000; established=20000531
+WRA groundwater well,3132016GW21060241,台南(4),active,161351.12,2547892.32,120.135067,23.03023,True,0.0,A,zone=嘉南平原; depth_m=263.0000; established=20000531
+WRA groundwater well,3132016GW21060221,台南(2),active,161354.34,2547887.78,120.135098,23.030189,True,0.0,A,zone=嘉南平原; depth_m=119.21; established=20000531
+WRA groundwater well,3132016GW21060231,台南(3),active,161354.55,2547877.77,120.135101,23.030098,True,0.0,A,zone=嘉南平原; depth_m=198.0000; established=20000531
+WRA groundwater well,3132016GW21060121,安慶(2),active,167254.87,2548870.41,120.192612,23.039366,True,0.0,A,zone=嘉南平原; depth_m=80.0000; established=19990611
+WRA groundwater well,3132016GW21060141,安慶(4),active,167254.81,2548870.6,120.192611,23.039368,True,0.0,A,zone=嘉南平原; depth_m=251.64; established=19990611
+WRA groundwater well,3132016GW21060111,安慶(1),active,167249.31,2548864.42,120.192558,23.039311,True,0.0,A,zone=嘉南平原; depth_m=40.17; established=19990611
+WRA groundwater well,3132016GW21060131,安慶(3),active,167249.23,2548864.58,120.192557,23.039313,True,0.0,A,zone=嘉南平原; depth_m=194.0000; established=19990611
+WRA groundwater well,3132016GW21070111,安平(1),active,164488.74,2544605.13,120.16586,23.000711,True,0.0,A,zone=嘉南平原; depth_m=11.7; established=19950321
+WRA groundwater well,3132016GW21070121,安平(2),active,164482.47,2544605.85,120.165799,23.000718,True,0.0,A,zone=嘉南平原; depth_m=56.41; established=19950321
+WRA groundwater well,3132016GW11270211,仁和(1),active,170199.02,2540060.73,120.221793,22.959959,False,0.41,B,zone=嘉南平原; depth_m=36.0000; established=20000320
+WRA groundwater well,3132016GW11070111,紀安(1),active,171843.4,2561290.18,120.236748,23.151736,False,2.72,B,zone=嘉南平原; depth_m=48.4; established=19940120
+WRA groundwater well,3132016GW11070121,紀安(2),active,171842.54,2561305.65,120.236739,23.151876,False,2.73,B,zone=嘉南平原; depth_m=213.32; established=19940106
+WRA groundwater well,3132016GW11270121,仁德(2),active,173587.04,2540363.88,120.254815,22.962855,False,3.06,B,zone=嘉南平原; depth_m=161.0000; established=19891005
+WRA groundwater well,3132016GW11270111,仁德(1),disused,173605.04,2540361.88,120.254991,22.962838,False,3.08,B,zone=嘉南平原; depth_m=55.0000; established=19891005
+WRA groundwater well,3132016GW11270112,仁德(1),active,173597.04,2540216.88,120.25492,22.961529,False,3.14,B,zone=嘉南平原; depth_m=54.0000; established=20000929
+WRA groundwater well,3132016GW11270131,仁德(3),active,173597.04,2540216.88,120.25492,22.961529,False,3.14,B,zone=嘉南平原; depth_m=221.81; established=20000929
+WRA groundwater well,3132016GW11270113,仁德(1),active,173618.6,2540241.57,120.255129,22.961752,False,3.15,B,zone=嘉南平原; depth_m=56.0000; established=20101104
+WRA groundwater well,3132016GW11270122,仁德(2),active,173618.73,2540241.37,120.255131,22.961751,False,3.15,B,zone=嘉南平原; depth_m=161.0000; established=20101105
+WRA groundwater well,3132016GW11270132,仁德(3),active,173618.47,2540241.3,120.255128,22.96175,False,3.15,B,zone=嘉南平原; depth_m=233.0000; established=20101105
+WRA groundwater well,3132016GW11100211,日新(1),active,182759.13,2561480.75,120.343333,23.153937,False,3.32,B,zone=嘉南平原; depth_m=44.0000; established=20170202
+WRA groundwater well,3132016GW11100221,日新(2),active,182759.13,2561480.75,120.343333,23.153937,False,3.32,B,zone=嘉南平原; depth_m=120.0000; established=20170202
+WRA groundwater well,3132016GW11100231,日新(3),active,182759.13,2561480.75,120.343333,23.153937,False,3.32,B,zone=嘉南平原; depth_m=161.0000; established=20170202
+WRA groundwater well,3132016GW11150211,三股(1),active,159642.34,2555855.33,120.117927,23.10204,False,3.65,B,zone=嘉南平原; depth_m=70.0000; established=19990415
+WRA groundwater well,3132016GW11150221,三股(2),active,159642.48,2555855.23,120.117929,23.102039,False,3.65,B,zone=嘉南平原; depth_m=229.45; established=19990415
+WRA groundwater well,3132016GW11140131,進學(3),active,167963.18,2558172.12,120.199025,23.123393,False,4.14,B,zone=嘉南平原; depth_m=245.0000; established=19990611
+WRA groundwater well,3132016GW11140111,進學(1),active,167963.14,2558171.94,120.199025,23.123392,False,4.14,B,zone=嘉南平原; depth_m=31.52; established=19990611
+WRA groundwater well,3132016GW11140121,進學(2),active,167970.13,2558172.0,120.199093,23.123392,False,4.14,B,zone=嘉南平原; depth_m=66.73; established=19990611
+WRA groundwater well,3132016GW11140141,進學(4),active,167970.17,2558172.21,120.199093,23.123394,False,4.14,B,zone=嘉南平原; depth_m=289.0000; established=19990611
+WRA groundwater well,3132016GW12150111,成功(1),active,166472.43,2532036.3,120.185888,22.887317,False,4.27,B,zone=嘉南平原; depth_m=78.0000; established=20000929
+WRA groundwater well,3132016GW12150121,成功(2),active,166472.45,2532036.49,120.185888,22.887319,False,4.27,B,zone=嘉南平原; depth_m=155.0000; established=20000929
+WRA groundwater well,3132016GW11070221,總爺(2),active,175205.07,2565213.39,120.269382,23.187318,False,4.87,B,zone=嘉南平原; depth_m=116.0000; established=19990415
+WRA groundwater well,3132016GW11070211,總爺(1),active,175210.45,2565211.21,120.269435,23.187298,False,4.87,B,zone=嘉南平原; depth_m=50.0000; established=19990415
+WRA groundwater well,3132016GW11070231,總爺(3),active,175210.24,2565211.11,120.269433,23.187297,False,4.87,B,zone=嘉南平原; depth_m=200.0000; established=19990415
+WRA groundwater well,3132016GW11270311,依仁(1),active,174252.43,2534880.22,120.261573,22.913368,False,5.87,C,zone=嘉南平原; depth_m=40.0000; established=20000531
+WRA groundwater well,3132016GW11100111,官田(1),active,182602.18,2565382.24,120.341628,23.189161,False,6.17,C,zone=嘉南平原; depth_m=71.0000; established=19990415
+WRA groundwater well,3132016GW11100131,官田(3),active,182601.45,2565379.74,120.341621,23.189139,False,6.17,C,zone=嘉南平原; depth_m=191.0000; established=19990415
+WRA groundwater well,3132016GW11100121,官田(2),active,182596.78,2565381.73,120.341575,23.189156,False,6.17,C,zone=嘉南平原; depth_m=108.0000; established=19990415
+WRA groundwater well,3132016GW11150411,十份(1),active,154995.38,2556227.17,120.072545,23.105138,False,6.58,C,zone=嘉南平原; depth_m=32.0000; established=19990415
+WRA groundwater well,3132016GW11150421,十份(2),active,154995.51,2556227.03,120.072546,23.105136,False,6.58,C,zone=嘉南平原; depth_m=209.0000; established=19990415
+WRA groundwater well,3132016GW11150431,十份(3),active,154996.86,2556234.23,120.072559,23.105202,False,6.58,C,zone=嘉南平原; depth_m=278.0000; established=19990415
+WRA groundwater well,3132016GW12120111,阿蓮(1),active,181032.68,2531566.65,120.327814,22.883739,False,6.79,C,zone=嘉南平原; depth_m=34.0000; established=20000531
+WRA groundwater well,3132016GW12120121,阿蓮(2),active,181032.87,2531566.65,120.327816,22.883739,False,6.79,C,zone=嘉南平原; depth_m=191.0000; established=20000531
+WRA groundwater well,3132016GW12160111,興達(1),active,167556.88,2529041.67,120.196616,22.860329,False,7.44,C,zone=嘉南平原; depth_m=90.0000; established=20000929
+WRA groundwater well,3132016GW12160121,興達(2),active,167556.88,2529041.67,120.196616,22.860329,False,7.44,C,zone=嘉南平原; depth_m=167.79; established=20000929
+WRA groundwater well,3132016GW12160112,興達(1),active,168039.17,2528833.87,120.201326,22.858477,False,7.79,C,zone=嘉南平原; depth_m=89.0000; established=20101114
+WRA groundwater well,3132016GW12160122,興達(2),active,168039.15,2528834.14,120.201326,22.858479,False,7.79,C,zone=嘉南平原; depth_m=171.0000; established=20101114
+WRA groundwater well,3132016GW11150111,大文(1),active,163419.08,2561078.22,120.154497,23.149403,False,8.5,C,zone=嘉南平原; depth_m=39.0000; established=19990415
+WRA groundwater well,3132016GW11150131,大文(3),active,163419.12,2561078.07,120.154498,23.149401,False,8.5,C,zone=嘉南平原; depth_m=139.0000; established=19990415
+WRA groundwater well,3132016GW11150121,大文(2),active,163413.82,2561084.75,120.154446,23.149461,False,8.5,C,zone=嘉南平原; depth_m=111.1; established=19990415
+WRA groundwater well,3132016GW11150141,大文(4),active,163413.88,2561084.58,120.154446,23.14946,False,8.5,C,zone=嘉南平原; depth_m=237.08; established=19990415
+WRA groundwater well,3132016GW12130211,竹滬(1),active,171050.8,2529362.46,120.230644,22.863394,False,8.69,C,zone=嘉南平原; depth_m=40.0000; established=20000531
+WRA groundwater well,3132016GW12130231,竹滬(3),active,171051.0,2529362.45,120.230646,22.863394,False,8.69,C,zone=嘉南平原; depth_m=226.0000; established=20000531
+WRA groundwater well,3132016GW12130221,竹滬(2),active,171042.5,2529359.74,120.230564,22.863369,False,8.69,C,zone=嘉南平原; depth_m=132.0000; established=20000531
+WRA groundwater well,3132016GW11150511,光復(1),active,158555.7,2561079.0,120.107008,23.149148,False,8.95,C,zone=嘉南平原; depth_m=36.0000; established=20071113
+WRA groundwater well,3132016GW11150521,光復(2),active,158555.7,2561079.0,120.107008,23.149148,False,8.95,C,zone=嘉南平原; depth_m=172.0000; established=20071113
+WRA groundwater well,3132016GW12130111,一甲(1),active,175119.47,2530569.11,120.270233,22.874477,False,9.05,C,zone=嘉南平原; depth_m=29.0000; established=20000929
+WRA groundwater well,3132016GW11070321,港尾(2),active,168769.66,2567223.62,120.206417,23.205165,False,9.39,C,zone=嘉南平原; depth_m=131.71; established=19990415
+WRA groundwater well,3132016GW11070341,港尾(4),active,168769.85,2567223.56,120.206419,23.205165,False,9.39,C,zone=嘉南平原; depth_m=253.1; established=19990415
+WRA groundwater well,3132016GW11070311,港尾(1),active,168768.82,2567234.8,120.206408,23.205266,False,9.4,C,zone=嘉南平原; depth_m=36.0000; established=19990415
+WRA groundwater well,3132016GW11070331,港尾(3),active,168769.0,2567234.7,120.20641,23.205265,False,9.4,C,zone=嘉南平原; depth_m=195.85; established=19990415
+WRA groundwater well,3132016GW11080141,下營(4),active,174372.97,2570029.53,120.261016,23.230768,False,9.75,C,zone=嘉南平原; depth_m=212.47; established=19990415
+WRA groundwater well,3132016GW11080111,下營(1),active,174380.54,2570028.32,120.26109,23.230758,False,9.75,C,zone=嘉南平原; depth_m=36.0000; established=19990415
+WRA groundwater well,3132016GW11080131,下營(3),active,174380.38,2570028.44,120.261088,23.230759,False,9.75,C,zone=嘉南平原; depth_m=185.75; established=19990415
+WRA groundwater well,3132016GW11080121,下營(2),active,174343.14,2570029.44,120.260724,23.230766,False,9.76,C,zone=嘉南平原; depth_m=118.68; established=19990415
+WRA groundwater well,3132016GW11090111,六甲(1),active,183536.61,2569397.52,120.35058,23.225457,False,10.19,C,zone=嘉南平原; depth_m=69.0000; established=19990415
+WRA groundwater well,3132016GW11090131,六甲(3),active,183536.52,2569397.35,120.35058,23.225455,False,10.19,C,zone=嘉南平原; depth_m=225.9; established=19990415
+WRA groundwater well,3132016GW11090121,六甲(2),active,183547.03,2569398.52,120.350682,23.225466,False,10.2,C,zone=嘉南平原; depth_m=177.77; established=19990415
+WRA groundwater well,3132016GW11080211,賀建(1),active,177954.57,2572722.44,120.295883,23.255245,False,12.29,C,zone=嘉南平原; depth_m=102.0000; established=20071201
+WRA groundwater well,3132016GW11080221,賀建(2),active,177954.82,2572722.4,120.295886,23.255245,False,12.29,C,zone=嘉南平原; depth_m=172.0000; established=20071201
+WRA groundwater well,3132016GW111511M2,後港,active,161591.66,2565008.54,120.136426,23.184795,False,12.41,C,zone=嘉南平原; depth_m=88.77; established=19870610
+WRA groundwater well,3132016GW11150311,頂山(1),active,159060.82,2564789.83,120.11172,23.182682,False,12.46,C,zone=嘉南平原; depth_m=39.0000; established=19990611
+WRA groundwater well,3132016GW11150321,頂山(2),active,159060.78,2564790.02,120.111719,23.182684,False,12.46,C,zone=嘉南平原; depth_m=237.0000; established=19990611
+WRA groundwater well,3132016GW12160211,永華(1),active,170427.79,2523940.12,120.224851,22.814401,False,13.21,C,zone=嘉南平原; depth_m=33.0000; established=20000530
+WRA groundwater well,3132017GW12190211,旗山(1),active,197958.53,2531098.33,120.492791,22.880122,False,13.29,C,zone=屏東平原; depth_m=26.0000; established=19980622
+WRA groundwater well,3132017GW12190221,旗山(2),active,197958.54,2531098.13,120.492791,22.88012,False,13.29,C,zone=屏東平原; depth_m=96.9; established=19980622
+WRA groundwater well,3132016GW11040111,柳營(1),active,179719.8,2574806.44,120.313038,23.27414,False,14.63,C,zone=嘉南平原; depth_m=24.1; established=19940206
+WRA groundwater well,3132016GW11040121,柳營(2),active,179701.71,2574803.36,120.312861,23.274111,False,14.63,C,zone=嘉南平原; depth_m=132.83; established=19940206
+WRA groundwater well,3132016GW11131111,宅港(1),active,168591.89,2572972.16,120.204373,23.257063,False,14.67,C,zone=嘉南平原; depth_m=41.0000; established=20170202
+WRA groundwater well,3132016GW11131121,宅港(2),active,168591.89,2572972.16,120.204373,23.257063,False,14.67,C,zone=嘉南平原; depth_m=110.0000; established=20170202
+WRA groundwater well,3132016GW11131131,宅港(3),active,168591.89,2572972.16,120.204373,23.257063,False,14.67,C,zone=嘉南平原; depth_m=146.0000; established=20170202
+WRA groundwater well,3132016GW12080111,岡山(1),active,174952.91,2524313.58,120.268912,22.817981,False,14.96,C,zone=嘉南平原; depth_m=22.0000; established=20000531
+WRA groundwater well,3132017GW12190111,中洲(1),active,196534.81,2527251.21,120.479048,22.845336,False,15.16,C,zone=屏東平原; depth_m=117.8; established=19960310
+WRA groundwater well,3132017GW12190121,中洲(2),active,196534.73,2527251.4,120.479047,22.845337,False,15.16,C,zone=屏東平原; depth_m=206.5; established=19960310
+WRA groundwater well,3132017GW12190311,廣福(1),active,199805.76,2528468.48,120.510879,22.856429,False,16.42,C,zone=屏東平原; depth_m=35.0000; established=20211231
+WRA groundwater well,3132017GW12190321,廣福(2),active,199805.76,2528468.48,120.510879,22.856429,False,16.42,C,zone=屏東平原; depth_m=135.0000; established=20211231
+WRA groundwater well,3132016GW11040212,太康(1),active,181405.48,2576520.15,120.329436,23.289686,False,16.61,C,zone=嘉南平原; depth_m=53.0000; established=20150107
+WRA groundwater well,3132016GW11040222,太康(2),active,181405.22,2576520.11,120.329434,23.289685,False,16.61,C,zone=嘉南平原; depth_m=110.0000; established=20150107
+WRA groundwater well,3132016GW11040232,太康(3),active,181405.34,2576519.91,120.329435,23.289683,False,16.61,C,zone=嘉南平原; depth_m=170.0000; established=20150107
+WRA groundwater well,3132016GW11020111,歡雅(1),active,172533.91,2576828.63,120.2427,23.292076,False,16.79,C,zone=嘉南平原; depth_m=108.0000; established=20070916
+WRA groundwater well,3132016GW11020121,歡雅(2),active,172533.92,2576828.95,120.2427,23.292079,False,16.79,C,zone=嘉南平原; depth_m=199.0000; established=20070916
+WRA groundwater well,3132016GW11040211,重溪(1),active,185089.99,2576153.35,120.365469,23.286523,False,17.06,C,zone=嘉南平原; depth_m=54.0000; established=19990611
+WRA groundwater well,3132016GW11040221,重溪(2),active,185089.99,2576153.35,120.365469,23.286523,False,17.06,C,zone=嘉南平原; depth_m=120.1; established=19990611
+WRA groundwater well,3132016GW11040231,重溪(3),active,185089.99,2576153.35,120.365469,23.286523,False,17.06,C,zone=嘉南平原; depth_m=178.03; established=19990611
+WRA groundwater well,3132016GW11040241,重溪(4),active,185089.99,2576153.35,120.365469,23.286523,False,17.06,C,zone=嘉南平原; depth_m=242.1; established=19990611
+WRA groundwater well,3132016GW12080211,柳橋(1),active,177374.72,2521452.18,120.292636,22.792249,False,17.15,C,zone=嘉南平原; depth_m=18.0000; established=20170202
+WRA groundwater well,3132016GW12080221,柳橋(2),active,177374.72,2521452.18,120.292636,22.792249,False,17.15,C,zone=嘉南平原; depth_m=38.0000; established=20170202
+WRA groundwater well,3132016GW12170111,彌陀(1),active,172759.94,2520598.82,120.247734,22.784337,False,17.2,C,zone=嘉南平原; depth_m=21.0000; established=20000929
+WRA groundwater well,3132016GW11170321,文山(2),active,160667.07,2571308.55,120.127025,23.24163,False,17.45,C,zone=嘉南平原; depth_m=169.0000; established=20071021
+WRA groundwater well,3132016GW11170311,文山(1),active,160654.91,2571309.95,120.126907,23.241642,False,17.46,C,zone=嘉南平原; depth_m=32.0000; established=20071021
+WRA groundwater well,3132017GW13090111,土庫(1),disused,199299.03,2524340.75,120.506076,22.819138,False,19.16,C,zone=屏東平原; depth_m=53.5; established=19900707
+WRA groundwater well,3132015GW10100311,過路(1),active,169051.59,2578566.44,120.208567,23.3076,False,19.49,C,zone=嘉南平原; depth_m=122.0000; established=20070919
+WRA groundwater well,3132015GW10100321,過路(2),active,169051.69,2578566.7,120.208568,23.307602,False,19.49,C,zone=嘉南平原; depth_m=178.0000; established=20070919
+WRA groundwater well,3132016GW110212M2,中莊,active,172484.45,2579952.41,120.242057,23.32028,False,19.85,C,zone=嘉南平原; depth_m=78.83; established=19860110
+WRA groundwater well,3132016GW11170211,錦湖(1),active,164990.45,2577325.84,120.168934,23.296192,False,20.15,D,zone=嘉南平原; depth_m=56.0000; established=19990415
+WRA groundwater well,3132016GW11170231,錦湖(3),active,164990.56,2577325.97,120.168935,23.296194,False,20.15,D,zone=嘉南平原; depth_m=174.0000; established=19990415
+WRA groundwater well,3132016GW11170221,錦湖(2),active,165001.11,2577321.35,120.169038,23.296152,False,20.15,D,zone=嘉南平原; depth_m=123.44; established=19990415
+WRA groundwater well,3132017GW13090211,里港(1),active,198339.18,2520243.0,120.496861,22.782104,False,21.93,D,zone=屏東平原; depth_m=71.89; established=19950330
+WRA groundwater well,3132017GW13090221,里港(2),active,198342.16,2520233.07,120.49689,22.782014,False,21.94,D,zone=屏東平原; depth_m=116.57; established=19950209
+WRA groundwater well,3132016GW11170121,北門(2),active,157651.2,2575722.62,120.097288,23.28132,False,22.74,D,zone=嘉南平原; depth_m=202.8; established=19910301
+WRA groundwater well,3132016GW11170111,北門(1),active,157651.15,2575739.24,120.097287,23.28147,False,22.75,D,zone=嘉南平原; depth_m=36.53; established=19910128
+WRA rain gauge,01O710,虎頭埤,現存,182062.67,2547281.96,120.337161,23.025693,True,0.0,A,basin_code=1650
+WRA rain gauge,01N860,崎頂,現存,184294.75,2540603.13,120.359222,22.965472,True,0.0,A,basin_code=1650
+WRA rain gauge,01P190,木柵,現存,195348.84,2541688.92,120.466983,22.975676,False,6.26,C,basin_code=1660
+WRA rain gauge,01P280,古亭坑,現存,188906.43,2532534.84,120.404513,22.892788,False,6.68,C,basin_code=1660
+WRA rain gauge,01P500,阿蓮(2),現存,180961.94,2530747.27,120.327161,22.876337,False,7.6,C,basin_code=1670
+WRA rain gauge,01O770,環湖,廢站,190413.45,2560826.54,120.418107,23.148324,False,8.92,C,basin_code=1630
+WRA rain gauge,01N850,南化(2),現存,196641.67,2549310.58,120.479327,23.044544,False,9.02,C,basin_code=1630
+WRA rain gauge,O1V81,溝坪,現存,199676.08,2543337.44,120.509132,22.990699,False,10.52,C,basin_code=1730
+WRA rain gauge,O1V82,圓富國中,現存,198681.0,2536506.0,120.499653,22.928978,False,10.8,C,basin_code=1730
+WRA rain gauge,O1P47,旗山(4),現存,196827.93,2531180.17,120.481769,22.880825,False,12.4,C,basin_code=1730
+WRA rain gauge,01O750,王爺宮,現存,188636.33,2569015.81,120.400423,23.222208,False,12.77,C,basin_code=1630
+WRA rain gauge,H1O080,牛稠埔,現存,185392.99,2526136.95,120.370535,22.834881,False,12.77,C,basin_code=1660
+WRA rain gauge,01P390,金山,現存,188215.21,2523577.7,120.398132,22.811876,False,15.34,C,basin_code=1670
+WRA rain gauge,H1O082,竹仔腳,現存,183817.92,2522635.82,120.355339,22.803203,False,15.97,C,basin_code=1670
+WRA rain gauge,01O190,東原,現存,193304.46,2573777.26,120.445856,23.265371,False,19.44,C,basin_code=1590
+WRA rain gauge,H0O660,曾文新村,現存,198661.5,2568818.65,120.498382,23.220771,False,20.23,D,basin_code=1630
+WRA rain gauge,01O080,六溪,現存,194693.74,2578610.85,120.459258,23.309066,False,23.97,D,basin_code=1590
+WRA rain gauge,01O200,北寮,現存,198481.23,2576529.51,120.496359,23.290395,False,24.97,D,basin_code=1590
+WRA water level station,1140H052,中正橋(即時),現存,169621.83,2546619.36,120.215823,23.019155,True,0.0,A,river=新店溪; established=; basin_code=1140
+WRA water level station,1590H021,地頭港橋,現存,176838.45,2548213.96,120.286149,23.033888,True,0.0,A,river=急水溪; established=2025-05-22; basin_code=1590
+WRA water level station,1650H001,那拔林,已廢,184225.79,2552228.13,120.358053,23.070445,True,0.0,A,river=那拔林溪; established=; basin_code=1650
+WRA water level station,1650H002,新化,已廢,180696.92,2550976.89,120.32367,23.059003,True,0.0,A,river=無名溪; established=; basin_code=1650
+WRA water level station,1650H003,虎頭埤,已廢,180749.5,2547250.53,120.324351,23.025356,True,0.0,A,river=虎頭溪; established=; basin_code=1650
+WRA water level station,1650H004,關廟,已廢,179381.14,2540841.93,120.311295,22.967428,True,0.0,A,river=許縣溪; established=; basin_code=1650
+WRA water level station,1650H005,三崁店,已廢,172763.6,2550726.34,120.246266,23.05639,True,0.0,A,river=鹽水溪; established=; basin_code=1650
+WRA water level station,1650H007,四草大橋,已廢,161850.89,2544225.86,120.140152,22.997149,True,0.0,A,river=鹽水溪; established=1961-01-01; basin_code=1650
+WRA water level station,1650H014,鹽水溪27號電塔,現存,170356.85,2548640.53,120.222889,23.037442,True,0.0,A,river=鹽水溪; established=2017-09-15; basin_code=1650
+WRA water level station,1650H012,中正橋,已廢,169625.0,2546622.0,120.215854,23.019179,True,0.0,A,river=鹽水溪; established=2010-11-03; basin_code=1650
+WRA water level station,1650H008,永安橋,已廢,172047.7,2550190.1,120.239308,23.051514,True,0.0,A,river=鹽水溪; established=2010-11-10; basin_code=1650
+WRA water level station,1650H017,溪頂寮橋,現存,169652.8,2547107.41,120.2161,23.023564,True,0.0,A,river=鹽水溪; established=2021-03-23; basin_code=1650
+WRA water level station,1650H006,新市,現存,175901.45,2550922.06,120.276876,23.0583,True,0.0,A,river=鹽水溪; established=1991-01-01; basin_code=1650
+WRA water level station,1650H019,開運橋,現存,176838.45,2548213.96,120.286149,23.033888,True,0.0,A,river=鹽水溪; established=2023-07-17; basin_code=1650
+WRA water level station,1650H013,新灣橋,現存,176416.2,2546780.7,120.282098,23.020927,True,0.0,A,river=許縣溪; established=2010-11-03; basin_code=1650
+WRA water level station,1650H016,許縣溪橋,現存,180806.61,2541293.64,120.325176,22.971567,True,0.0,A,river=許縣溪; established=2020-06-03; basin_code=1650
+WRA water level station,1650H009,安順橋,現存,169417.59,2547759.24,120.213771,23.029438,True,0.0,A,river=鹽水溪排水; established=2011-11-10; basin_code=1650
+WRA water level station,1650H010,第十號橋,已廢,163503.74,2550682.4,120.155911,23.055537,True,0.0,A,river=鹽水溪排水; established=2010-11-03; basin_code=1650
+WRA water level station,1650H015,鹽水溪排水郡安路三段,現存,170251.62,2548679.16,120.22186,23.037785,True,0.0,A,river=鹽水溪排水; established=2017-09-15; basin_code=1650
+WRA water level station,1650H018,曾文溪排水橋,現存,164537.82,2551406.67,120.165961,23.06213,True,0.0,A,river=曾文溪排水; established=2021-04-01; basin_code=1650
+WRA water level station,1650H011,仁愛橋,現存,170581.65,2551594.19,120.22493,23.064124,True,0.0,A,river=安順寮排水; established=2010-11-03; basin_code=1650
+WRA water level station,1630H008,安定,已廢,172622.85,2558822.66,120.244484,23.129492,False,0.17,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H013,左鎮,現存,186552.22,2551816.14,120.380775,23.066815,False,0.86,B,river=菜寮溪; established=1991-01-01; basin_code=1630
+WRA water level station,1630H006,山上,已廢,182268.3,2559525.73,120.338627,23.136264,False,1.49,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H028,玉峰橋,現存,185452.13,2555195.51,120.369897,23.097289,False,1.49,B,river=菜寮溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H033,國姓橋,現存,161305.0,2554099.0,120.134258,23.086271,False,1.58,B,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H029,北勢洲橋,現存,183121.17,2557662.02,120.347036,23.119469,False,1.87,B,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H017,山上(1),已廢,184821.22,2555947.2,120.363706,23.104052,False,2.08,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H009,海寮,已廢,169562.89,2556931.41,120.214708,23.112268,False,2.17,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1660H013,華醫大橋,現存,172783.0,2540087.0,120.246989,22.960318,False,2.51,B,river=三爺溪排水; established=2012-07-25; basin_code=1660
+WRA water level station,1630H010,西港,已廢,168710.47,2556397.9,120.206415,23.107409,False,2.55,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H007,東勢寮,已廢,180439.09,2562503.07,120.320631,23.163073,False,2.64,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H032,西港橋,現存,168582.44,2556428.52,120.205163,23.10768,False,2.67,B,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H030,曾文溪橋,現存,182200.44,2561647.25,120.33787,23.155418,False,3.07,B,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H025,新中(1),現存,182200.44,2561647.25,120.33787,23.155418,False,3.07,B,river=曾文溪; established=2011-04-29; basin_code=1630
+WRA water level station,1630H019,新中,已廢,182202.32,2561667.27,120.337887,23.155599,False,3.09,B,river=曾文溪; established=2000-01-01; basin_code=1630
+WRA water level station,1630H040,新曾文溪渡槽,現存,182322.0,2561618.0,120.339058,23.155159,False,3.16,B,river=曾文溪; established=2015-08-18; basin_code=1630
+WRA water level station,1630H016,麻善大橋,已廢,174296.11,2563446.04,120.260592,23.171318,False,3.56,B,river=曾文溪; established=; basin_code=1630
+WRA water level station,1630H031,麻善橋,現存,174281.6,2563467.7,120.260449,23.171512,False,3.59,B,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H023,麻善大橋,現存,174281.6,2563467.7,120.260449,23.171512,False,3.59,B,river=曾文溪; established=2010-11-03; basin_code=1630
+WRA water level station,1630H022,曾文溪橋,已廢,183217.43,2561486.27,120.347808,23.154006,False,3.63,B,river=曾文溪; established=2009-05-08; basin_code=1630
+WRA water level station,1630H018,二溪大橋,現存,186941.23,2557218.68,120.384349,23.115616,False,3.97,B,river=曾文溪; established=2001-01-01; basin_code=1630
+WRA water level station,1660H012,二層行橋,現存,170594.23,2535148.88,120.225899,22.915624,False,3.98,B,river=二仁溪; established=2012-07-25; basin_code=1660
+WRA water level station,1660H004,二橋,已廢,171050.47,2535302.79,120.230339,22.917036,False,4.21,B,river=二仁溪; established=; basin_code=1660
+WRA water level station,1660H008,大苓,已廢,180981.32,2533794.83,120.327214,22.903858,False,4.56,B,river=深坑子溪; established=; basin_code=1660
+WRA water level station,1630H037,官田橋,現存,182236.0,2564213.0,120.338103,23.178588,False,4.98,B,river=官田溪; established=2012-07-25; basin_code=1630
+WRA water level station,1660H011,39號二仁溪橋,現存,177990.2,2533509.8,120.298072,22.901158,False,5.27,C,river=二仁溪; established=2010-11-03; basin_code=1660
+WRA water level station,1660H002,阿蓮(1),已廢,181420.11,2532268.81,120.331559,22.890096,False,6.11,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1660H009,南雄橋(阿蓮(2)),現存,182100.59,2532185.92,120.338195,22.889375,False,6.27,C,river=二仁溪; established=1991-01-01; basin_code=1660
+WRA water level station,1660H003,中洲,已廢,174041.3,2533190.27,120.259597,22.898098,False,7.32,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1660H001,崗山頭,已廢,184533.65,2530818.6,120.361966,22.877125,False,8.17,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1660H010,崇德橋,現存,184549.0,2530658.14,120.362122,22.875676,False,8.33,C,river=二仁溪; established=1991-01-01; basin_code=1660
+WRA water level station,1630H027,走馬瀨,現存,191666.0,2559654.0,120.430383,23.13778,False,8.94,C,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1730H073,紅土崎,已廢,197824.36,2538015.53,120.49125,22.942583,False,9.44,C,river=口隘溪; established=2013-05-07; basin_code=1730
+WRA water level station,1660H005,崇德,已廢,184889.05,2529509.79,120.365484,22.86532,False,9.51,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1660H006,中坑,已廢,186517.57,2529331.59,120.381361,22.863773,False,9.51,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1730H065,溝坪橋,現存,198849.37,2543482.48,120.501063,22.991984,False,9.7,C,river=口隘溪; established=2010-11-10; basin_code=1730
+WRA water level station,1630H020,玉豐大橋,現存,193884.82,2558046.14,120.452107,23.123338,False,9.78,C,river=曾文溪; established=2004-01-01; basin_code=1630
+WRA water level station,1630H005,玉田,現存,194518.88,2557433.28,120.45832,23.117825,False,10.06,C,river=後堀溪; established=1993-01-01; basin_code=1630
+WRA water level station,1730H076,西圓潭橋,現存,197865.53,2536151.59,120.491714,22.925752,False,10.24,C,river=口隘溪; established=2013-09-13; basin_code=1730
+WRA water level station,1630H024,北寮橋,現存,197625.0,2552968.0,120.488798,23.077603,False,10.66,C,river=後堀溪; established=2010-11-10; basin_code=1630
+WRA water level station,1660H007,南安,已廢,184938.34,2528195.27,120.36602,22.853451,False,10.79,C,river=二仁溪; established=; basin_code=1660
+WRA water level station,1630H026,中正橋,現存,195404.71,2560012.95,120.466876,23.141149,False,12.11,C,river=曾文溪; established=1995-11-01; basin_code=1630
+WRA water level station,1630H036,竹圍橋,現存,196508.0,2559323.0,120.477674,23.134955,False,12.69,C,river=後旦溪; established=2012-07-25; basin_code=1630
+WRA water level station,1730H071,旗山橋,現存,197580.88,2531278.04,120.489104,22.881733,False,12.88,C,river=旗山溪; established=2011-04-29; basin_code=1730
+WRA water level station,1730H059,新旗尾橋,已廢,198212.56,2530099.88,120.4953,22.871113,False,14.15,C,river=旗山溪; established=2010-01-01; basin_code=1730
+WRA water level station,1670H001,竹子腳,已廢,182855.88,2523537.68,120.34593,22.811309,False,14.94,C,river=岡山溪; established=; basin_code=1670
+WRA water level station,1590H005,宅子港,已廢,167377.17,2573905.86,120.192451,23.265434,False,16.07,C,river=急水溪; established=; basin_code=1590
+WRA water level station,1670H003,前州橋,現存,176048.0,2522662.5,120.279657,22.80312,False,16.24,C,river=阿公店溪; established=2001-01-01; basin_code=1670
+WRA water level station,1590H019,向平橋,現存,187985.67,2574505.29,120.393842,23.271753,False,16.76,C,river=龜重溪; established=2019-09-01; basin_code=1590
+WRA water level station,1590H012,新營,現存,179715.4,2577209.81,120.312884,23.295841,False,17.0,C,river=急水溪; established=1958-01-01; basin_code=1590
+WRA water level station,1590H006,學甲,已廢,165975.05,2574633.36,120.178708,23.271931,False,17.29,C,river=急水溪; established=; basin_code=1590
+WRA water level station,1670H002,大庄,已廢,179648.01,2521010.42,120.314797,22.788356,False,17.36,C,river=岡山溪; established=; basin_code=1670
+WRA water level station,1670H004,聖森橋,現存,179447.61,2521000.54,120.312845,22.788258,False,17.38,C,river=阿公店溪; established=2013-10-28; basin_code=1670
+WRA water level station,1590H004,新營,已廢,181033.8,2577390.5,120.325764,23.297529,False,17.44,C,river=急水溪; established=; basin_code=1590
+WRA water level station,1590H003,山子腳,已廢,188009.8,2575508.82,120.394037,23.280816,False,17.65,C,river=龜重溪; established=; basin_code=1590
+WRA water level station,1590H016,忠義橋,現存,186908.95,2576529.8,120.383234,23.289993,False,18.08,C,river=龜重溪; established=2010-11-08; basin_code=1590
+WRA water level station,1590H011,吉貝耍,已廢,185180.66,2577415.33,120.366302,23.297922,False,18.29,C,river=龜重溪; established=; basin_code=1590
+WRA water level station,1590H015,重溪橋,現存,185160.27,2577422.06,120.366102,23.297982,False,18.29,C,river=急水溪; established=2009-10-01; basin_code=1590
+WRA water level station,1630H004,照興(1),已廢,198421.51,2568010.47,120.496064,23.213465,False,19.61,C,river=大埔溪; established=; basin_code=1630
+WRA water level station,1630H003,照興(2),已廢,198156.41,2568645.28,120.493452,23.219189,False,19.71,C,river=大埔溪; established=; basin_code=1630
+WRA water level station,1580H010,竿子寮,已廢,166240.48,2578137.22,120.181108,23.303583,False,20.31,D,river=八掌溪; established=; basin_code=1580
+WRA water level station,1590H018,五王大橋,現存,162483.0,2576865.1,120.144449,23.2919,False,20.85,D,river=急水溪; established=2016-04-26; basin_code=1590
+WRA water level station,1630H002,照興(3),已廢,199425.94,2569893.81,120.505815,23.230503,False,21.44,D,river=大埔溪; established=; basin_code=1630
+WRA water level station,1590H014,南鯤鯓,已廢,159913.87,2577231.66,120.119314,23.295071,False,22.53,D,river=急水溪; established=; basin_code=1590
+WRA water level station,1580H022,嘉南大橋,現存,163390.0,2579253.0,120.153179,23.31351,False,22.56,D,river=八掌溪; established=2015-09-30; basin_code=1580
+WRA water level station,1590H008,六溪,已廢,194193.41,2578946.41,120.454354,23.312079,False,23.93,D,river=六重溪; established=; basin_code=1590
+WRA water level station,1590H010,六重,已廢,196364.44,2578169.11,120.475608,23.305133,False,24.73,D,river=六重溪; established=; basin_code=1590

@@ -1,8 +1,10 @@
-# Where the genuine Yanshui River research data lives.
-# "~" means your home folder. If you move the data, change it here only.
+# Where the Yanshui River research data lives.
+# The shared copy is inside this project. To use another folder on your own
+# computer, create config/local.toml with one line:
+#     research_data = "~/path/to/your/research_data"
 
 [paths]
-research_data = "~/Downloads/hydrodynamic of wave/river yenshui raw data/research_data"
+research_data = "data/yanshui"
 
 # These are inside the research_data folder.
 database        = "processed/yanshui.sqlite"

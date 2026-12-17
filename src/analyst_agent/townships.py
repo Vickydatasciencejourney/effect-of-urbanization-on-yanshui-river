@@ -6,7 +6,7 @@ and its residents. Only the part INSIDE the basin is counted, so these are not
 figures for whole townships.
 
 Run it after clean_datasets. Running it again gives the same table:
-    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.townships
+    PYTHONPATH=src python -m analyst_agent.townships
 """
 
 import re

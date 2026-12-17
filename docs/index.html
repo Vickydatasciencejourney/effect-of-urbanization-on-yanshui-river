@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yanshui watershed dashboard</title>
+<title>Effect of Urbanization on Yanshui River</title>
 <meta name="claude:search" content="Light, rounded environmental dashboard for the Yanshui River basin in Tainan: an icon rail, score cards with bar gauges, a 3D relief map with coloured station pins, a dot-matrix chart of readings against targets, a trend chart, a station watchlist, plus pages for water quality, rainfall and flow, and data status. Driven by a config file and CSV data files.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,7 @@ try { var t = localStorage.getItem("yanshui-theme"); if (t === "light" || t === 
   <main class="main">
     <header class="top">
       <div>
+        <p id="projectTitle" class="project-title"></p>
         <h1 id="pageTitle">Overview</h1>
         <p id="pageSub" class="top-sub"></p>
       </div>

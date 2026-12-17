@@ -1,7 +1,7 @@
 """Add river discharge and built-up area to the database, then analyse them.
 
 Run after research_db, from the project folder:
-    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.river_analysis
+    PYTHONPATH=src python -m analyst_agent.river_analysis
 
 Loading happens once. Running it again only refreshes the calculations.
 None of these results prove that one thing causes another.

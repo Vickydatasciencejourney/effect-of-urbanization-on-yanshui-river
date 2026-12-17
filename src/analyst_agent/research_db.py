@@ -9,7 +9,7 @@ What it does, in order:
 Raw files are only ever read. The practice database (db.py) is separate.
 
 Run from the project folder:
-    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.research_db
+    PYTHONPATH=src python -m analyst_agent.research_db
 """
 
 import csv
@@ -37,7 +37,12 @@ def load_config(config_path=CONFIG_PATH):
     with open(config_path, "rb") as file:
         config = tomllib.load(file)
     paths = dict(config["paths"])
-    root = Path(paths.pop("research_data")).expanduser()
+    root = paths.pop("research_data")
+    local = config_path.with_name("local.toml")      # each person's own folder, not in Git
+    if local.is_file():
+        with open(local, "rb") as file:
+            root = tomllib.load(file)["research_data"]
+    root = PROJECT_ROOT / Path(root).expanduser()     # a full path stays as it is
     resolved = {name: root / relative for name, relative in paths.items()}
     resolved["root"] = root
     resolved["port"] = config["dashboard"]["port"]

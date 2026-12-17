@@ -38,3 +38,14 @@ htmlcov/
 
 # --- Claude Code local-only settings ---
 .claude/settings.local.json
+
+# --- This computer only ---
+config/local.toml
+# Earlier versions of the dashboard, kept on the owner's computer
+dashboard/backup_*
+dashboard/extended_version.html
+
+# --- Yanshui data: the shared database IS in Git, the large raw files are not ---
+!data/yanshui/processed/yanshui.sqlite
+data/yanshui/raw/
+data/yanshui/processed/workspace.sqlite

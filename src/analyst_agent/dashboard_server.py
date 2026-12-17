@@ -16,7 +16,7 @@ Addresses:
     POST /api/hide       hide a note or a saved comparison
 
 Run from the project folder, then open http://localhost:8765
-    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.dashboard_server
+    PYTHONPATH=src python -m analyst_agent.dashboard_server
 """
 
 import json

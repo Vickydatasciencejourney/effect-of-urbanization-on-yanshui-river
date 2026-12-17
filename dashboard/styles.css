@@ -266,3 +266,5 @@ tbody tr:hover { background: var(--accent-soft); }
 .t-name.water { transform: translate(-50%, -100%); color: #00616b; background: rgba(255, 255, 255, .88); border-radius: 6px; padding: 1px 6px; text-shadow: none; }
 .t-wrap { position: relative; }
 @media (max-width: 760px) { .t-legend { position: static; width: auto; margin-top: 10px; grid-template-columns: 1fr 1fr; } .t-legend strong, .t-legend .t-ramp, .t-legend .t-ramp-labels { grid-column: 1 / -1; } }
+
+.project-title { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }

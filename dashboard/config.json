@@ -1,9 +1,10 @@
 {
   "app": {
-    "title": "Yanshui River",
+    "title": "Effect of Urbanization on Yanshui River",
     "subtitle": "Urbanisation and the water environment, Tainan, 2000 to 2025",
     "dataMode": "live",
-    "pageTitleSerif": true
+    "pageTitleSerif": true,
+    "repository": "https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river"
   },
   "files": {
     "stations": "data/stations.csv",

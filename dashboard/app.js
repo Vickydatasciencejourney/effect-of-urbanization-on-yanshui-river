@@ -162,7 +162,7 @@
 
   /* ---------- shell: navigation ---------- */
   function buildNav() {
-    $("#brandTitle").textContent = cfg.app.title;
+    $("#brandTitle").textContent = $("#projectTitle").textContent = cfg.app.title;
     var nav = $("#nav"), h = "", soon = false;
     cfg.pages.forEach(function (p) {
       if (p.enabled) {
@@ -176,7 +176,7 @@
     $("#sideFoot").textContent = "";
     var pill = $("#modePill");
     if (cfg.app.dataMode === "demo") { pill.textContent = "Demo data"; pill.title = cfg.app.demoNotice; }
-    else { pill.textContent = "Live data"; pill.className = "mode-pill live"; }
+    else { pill.textContent = cfg.app.snapshot ? "Data of " + cfg.app.snapshot : "Live data"; pill.className = "mode-pill live"; }
   }
   function setActive(id) {
     Array.prototype.forEach.call(document.querySelectorAll("#nav a"), function (a) {
@@ -616,7 +616,8 @@
       "<li>Raw government files stay in <code>research_data/raw</code>. Their fingerprints are checked before every load.</li>" +
       "<li>The cleaning scripts keep missing values missing and flag doubtful ones. See <code>reports/cleaning_report.md</code>.</li>" +
       "<li>Cleaned records and results are stored in <code>processed/yanshui.sqlite</code>.</li>" +
-      "<li>This page reads that database each time it opens. Nothing is typed in.</li></ol></div>" +
+      "<li>" + (cfg.app.snapshot ? "This website is a copy made from that database on " + esc(cfg.app.snapshot) + "." : "This page reads that database each time it opens.") + " Nothing is typed in.</li>" +
+      '<li>You can <a href="' + esc(cfg.app.repository) + '">download the cleaned data and the code</a> and use them in your own research.</li></ol></div>' +
       '<div class="card"><div class="card-head"><h2>Cleaning summary</h2><p>Before and after</p></div><div id="sClean"></div></div>' +
       '<div class="card"><div class="card-head"><h2>Station list</h2><p>All are inside the official basin outline</p></div><div id="sStations"></div></div>';
     view.innerHTML = h;

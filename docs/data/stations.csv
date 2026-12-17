@@ -1,0 +1,29 @@
+station_id,station_name,reach,district,lat,lon,elevation_m,land_use,built_up_pct,in_basin,is_placeholder
+1650H006,新市 river gauge,Midstream,Yongkang 永康區,23.0583,120.276876,6,Buildings 42% and agriculture 17%,11,yes,0
+RG-01,Xinhua grid point,Upstream,Xinhua 新化區,23.05,120.35,75,Agriculture 40% and forest 27%,1,yes,0
+RG-02,Xinhua grid point,Upstream,Xinhua 新化區,23.0,120.35,70,Agriculture 40% and forest 27%,0,yes,0
+RG-03,Xinshi grid point,Upstream,Xinshi 新市區,23.1,120.3,10,Agriculture 53% and buildings 18%,11,yes,0
+RG-04,Xinhua grid point,Upstream,Xinhua 新化區,23.05,120.3,11,Agriculture 40% and forest 27%,12,yes,0
+RG-05,Guanmiao grid point,Upstream,Guanmiao 關廟區,23.0,120.3,19,Agriculture 47% and forest 23%,16,yes,0
+RG-06,Xinshi grid point,Midstream,Xinshi 新市區,23.1,120.25,5,Agriculture 53% and buildings 18%,12,yes,0
+RG-07,Yongkang grid point,Midstream,Yongkang 永康區,23.05,120.25,5,Buildings 42% and agriculture 17%,20,yes,0
+RG-08,Annan grid point,Downstream,Annan 安南區,23.05,120.2,4,Agriculture 38% and other 18%,26,yes,0
+RG-09,West Central grid point,Downstream,West Central 中西區,23.0,120.2,10,Buildings 47% and transport 24%,41,yes,0
+RG-10,South grid point,Downstream,South 南區,22.95,120.2,9,Buildings 29% and transport 28%,7,yes,0
+RG-11,Annan grid point,Downstream,Annan 安南區,23.05,120.15,6,Agriculture 38% and other 18%,11,yes,0
+RG-12,Anping grid point,Downstream,Anping 安平區,23.0,120.15,4,Transport 25% and buildings 22%,9,yes,0
+GW-01,那菝 wells,Upstream,Xinhua 新化區,23.069424666666666,120.34845266666666,44,Agriculture 40% and forest 27%,10,yes,0
+GW-02,五甲 wells,Upstream,Guanmiao 關廟區,22.959217,120.3354485,49,Agriculture 47% and forest 23%,26,yes,0
+GW-03,小新 wells,Upstream,Shanhua 善化區,23.124207,120.310573,19,Agriculture 61% and buildings 17%,20,yes,0
+GW-04,新化 wells,Upstream,Xinhua 新化區,23.03846425,120.30956175,18,Agriculture 40% and forest 27%,29,yes,0
+GW-05,新市 wells,Upstream,Xinshi 新市區,23.079195666666667,120.29672733333332,13,Agriculture 53% and buildings 18%,27,yes,0
+GW-06,善化 wells,Midstream,Shanhua 善化區,23.13662775,120.28632125,16,Agriculture 61% and buildings 17%,20,yes,0
+GW-07,南科 wells,Midstream,Xinshi 新市區,23.10456775,120.28001275,11,Agriculture 53% and buildings 18%,23,yes,0
+GW-08,龍昌 wells,Midstream,Yongkang 永康區,23.034058,120.2675255,12,Buildings 42% and agriculture 17%,35,yes,0
+GW-09,永康 wells,Midstream,Yongkang 永康區,23.026941,120.25519399999999,21,Buildings 42% and agriculture 17%,38,yes,0
+GW-10,南興 wells,Downstream,Anding 安定區,23.08123775,120.2180175,5,Agriculture 53% and buildings 21%,22,yes,0
+GW-11,安慶 wells,Downstream,Annan 安南區,23.0393395,120.1925845,7,Agriculture 38% and other 18%,33,yes,0
+GW-12,省躬 wells,Downstream,South 南區,22.9317895,120.179424,5,Buildings 29% and transport 28%,15,yes,0
+GW-13,安平 wells,Downstream,Anping 安平區,23.0007145,120.1658295,6,Transport 25% and buildings 22%,19,yes,0
+GW-14,台南 wells,Downstream,Annan 安南區,23.03018675,120.13508275000001,4,Agriculture 38% and other 18%,9,yes,0
+GW-15,土城 wells,Downstream,Annan 安南區,23.066166000000003,120.129222,6,Agriculture 38% and other 18%,13,yes,0

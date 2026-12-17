@@ -1,0 +1,17 @@
+﻿param_code,name_zh,name_en,unit,valid_min,valid_max,description
+DO,溶氧量,Dissolved oxygen,mg/L,0.0,20.0,
+BOD5,生化需氧量,Biochemical oxygen demand,mg/L,0.0,,
+COD,化學需氧量,Chemical oxygen demand,mg/L,0.0,,
+SS,懸浮固體,Suspended solids,mg/L,0.0,,
+NH3N,氨氮,Ammonia nitrogen,mg/L,0.0,,
+NO3N,硝酸鹽氮,Nitrate nitrogen,mg/L,0.0,,
+TP,總磷,Total phosphorus,mg/L,0.0,,
+PH,氫離子濃度指數,pH,-,0.0,14.0,
+WT,水溫,Water temperature,degC,0.0,45.0,
+EC,導電度,Electrical conductivity,uS/cm,0.0,,
+RPI,河川污染指數,River Pollution Index,-,1.0,10.0,
+RAIN,降雨量,Monthly rainfall total,mm,0.0,,"5 km grid, interpolated from gauges"
+Q,日平均流量,"River discharge, daily mean",m3/s,0.0,,WRA Hydrological Yearbook
+AT,氣溫,Air temperature,degC,-5.0,45.0,"Monthly mean, 5 km grid"
+WL,河川水位,"River water level, daily mean",m,,,WRA Hydrological Yearbook
+GWL,地下水位,Groundwater level,m,,,datum to confirm from raw file

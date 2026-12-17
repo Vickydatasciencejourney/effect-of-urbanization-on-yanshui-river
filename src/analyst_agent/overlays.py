@@ -3,7 +3,7 @@ water-level stations and built-up land.
 
 Everything comes from the raw files, which are only read. The result is one
 small file, processed/map_overlays.json, that can be rebuilt at any time:
-    PYTHONPATH=src "../../Downloads/hydrodynamic of wave/river yenshui raw data/research_data/.venv/bin/python" -m analyst_agent.overlays
+    PYTHONPATH=src python -m analyst_agent.overlays
 """
 
 import base64

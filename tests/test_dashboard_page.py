@@ -126,6 +126,5 @@ def test_the_3d_earth_is_set_up_and_sends_no_research_data():
         assert set(re.findall(r"\{(\w+)\}", address)) == {"x", "y", "z"}     # only the map position is sent
 
 
-def test_the_old_home_page_is_kept_but_not_served(page):
-    assert (PAGE_FOLDER / "backup_before_3d_earth" / "app.js").is_file()
+def test_earlier_versions_are_never_served(page):
     assert make_file(page, "backup_before_3d_earth/app.js") is None

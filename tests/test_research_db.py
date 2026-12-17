@@ -5,8 +5,9 @@ import sqlite3
 
 import pytest
 
-from analyst_agent.db import DatabaseError, connect
+from analyst_agent.db import PROJECT_ROOT, DatabaseError, connect
 from analyst_agent.research_db import (
+    CONFIG_PATH,
     build_research_database,
     load_config,
     save_result,
@@ -195,6 +196,14 @@ def test_save_result_rejects_incomplete_results(config, bad):
     with pytest.raises(ValueError):
         save_result(conn, **details)
     conn.close()
+
+
+def test_a_local_file_can_point_to_another_folder(tmp_path):
+    (tmp_path / "research.toml").write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    shared = load_config(tmp_path / "research.toml")
+    assert shared["root"] == PROJECT_ROOT / "data" / "yanshui"
+    (tmp_path / "local.toml").write_text(f'research_data = "{tmp_path.as_posix()}"')
+    assert load_config(tmp_path / "research.toml")["root"] == tmp_path
 
 
 def test_real_config_file_can_be_read():
