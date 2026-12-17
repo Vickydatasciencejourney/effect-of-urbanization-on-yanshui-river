@@ -23,7 +23,7 @@
       "label": "3D terrain",
       "icon": "mountain",
       "enabled": true,
-      "blurb": "Relief, contours, the river and stations from the foothills to the estuary."
+      "blurb": "Relief, the river and stations, with sub-basins, townships, water-level stations and built-up land as extra layers."
     },
     {
       "id": "quality",
@@ -412,7 +412,16 @@
       ]
     ],
     "terrainNote": "Copernicus GLO-30 elevation, averaged to about 200 m. It measures the surface, so buildings and trees are included.",
-    "seaColor": "#cfe3ec"
+    "seaColor": "#cfe3ec",
+    "overlays": "data/overlays.json",
+    "builtFullAt": 60,
+    "layerColors": {
+      "subbasin": "#a3197f",
+      "township": "#5b4636",
+      "waterActive": "#00a3b4",
+      "waterClosed": "#7d8783",
+      "built": "#5a189a"
+    }
   },
   "earth": {
     "library": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js",

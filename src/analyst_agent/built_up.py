@@ -38,6 +38,14 @@ def to_mollweide(lon, lat):
     return x, math.sqrt(2) * EARTH_RADIUS * math.sin(theta)
 
 
+def from_mollweide(x, y):
+    """Convert Mollweide x, y (metres, arrays) back to longitude and latitude (degrees)."""
+    theta = np.arcsin(y / (math.sqrt(2) * EARTH_RADIUS))
+    lat = np.arcsin((2 * theta + np.sin(2 * theta)) / math.pi)
+    lon = math.pi * x / (2 * math.sqrt(2) * EARTH_RADIUS * np.cos(theta))
+    return np.degrees(lon), np.degrees(lat)
+
+
 def inside_polygon(xs, ys, ring):
     """Which points are inside the outline? (Even-odd rule, vectorised.)"""
     inside = np.zeros(np.shape(xs), dtype=bool)
@@ -83,9 +91,9 @@ def _values_inside(cells, box, ring, left, top, size):
     return cells[inside], grid_x[inside], grid_y[inside]
 
 
-def built_up_squares(zip_path, boundary_path):
-    """Every square in the basin: (built-up m2, centre x, centre y, square width in m)."""
-    ring, data = _read_outline(boundary_path), _read_map(zip_path)
+def read_built_up(zip_path, ring):
+    """The block of squares around an outline: (values, box, left, top, square width in m)."""
+    data = _read_map(zip_path)
     limit, Image.MAX_IMAGE_PIXELS = Image.MAX_IMAGE_PIXELS, None  # the maps are large
     try:
         with Image.open(io.BytesIO(data)) as image:
@@ -95,7 +103,13 @@ def built_up_squares(zip_path, boundary_path):
             cells = np.asarray(image.crop(box)).astype(np.int64)
     finally:
         Image.MAX_IMAGE_PIXELS = limit
+    return cells, box, left, top, size
 
+
+def built_up_squares(zip_path, boundary_path):
+    """Every square in the basin: (built-up m2, centre x, centre y, square width in m)."""
+    ring = _read_outline(boundary_path)
+    cells, box, left, top, size = read_built_up(zip_path, ring)
     values, x, y = _values_inside(cells, box, ring, left, top, size)
     if (values == NO_DATA).any():
         raise DatabaseError(f"{zip_path.name}: part of the basin has no data.")

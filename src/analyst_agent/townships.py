@@ -52,7 +52,7 @@ def assign(x, y, townships):
     return owner
 
 
-def _maps(config, pattern):
+def find_maps(config, pattern):
     """{year: map file}, each checked against its recorded fingerprint."""
     found = {int(re.search(r"_E(\d{4})_", p.name).group(1)): p for p in config["built_up_folder"].glob(pattern)}
     for path in found.values():
@@ -64,7 +64,7 @@ def measure_townships(config):
     """Rows of (Chinese name, English name, year, area km2, built-up km2, residents)."""
     verify_fingerprint(config, config["districts"])
     townships = read_townships(config["districts"])
-    built_maps, people_maps = _maps(config, "GHS_BUILT_S_E*.zip"), _maps(config, "GHS_POP_E*.zip")
+    built_maps, people_maps = find_maps(config, "GHS_BUILT_S_E*.zip"), find_maps(config, "GHS_POP_E*.zip")
     if not built_maps or built_maps.keys() != people_maps.keys():
         raise DatabaseError("The built-up and population maps do not cover the same years.")
     names, rows, first = [*townships, OUTSIDE], [], None

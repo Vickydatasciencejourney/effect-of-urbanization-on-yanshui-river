@@ -170,6 +170,10 @@ def make_file(config, name):
         return (PAGE_FOLDER / name).read_bytes(), f"{kind}; charset=utf-8"
     if name == "data/stations.csv":
         return stations_csv(config).encode("utf-8"), "text/csv; charset=utf-8"
+    if name == "data/overlays.json":
+        # Not built yet: the page then says so instead of failing.
+        ready = config["map_overlays"].is_file()
+        return config["map_overlays"].read_bytes() if ready else b"{}", "application/json; charset=utf-8"
     if name == "data/basin_outline.json":
         return config["basin_boundary"].read_bytes(), "application/json; charset=utf-8"
     makers = {"data/terrain_grid.json": lambda conn: terrain_grid(config),
