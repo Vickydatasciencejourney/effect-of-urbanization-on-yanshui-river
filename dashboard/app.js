@@ -257,7 +257,7 @@
       "</div>";
 
     h += '<div class="row2">' +
-      '<div class="card"><div class="card-head"><h2>Tainan terrain map</h2><a href="#/terrain">Open full 3D view →</a></div><div id="miniMap"></div><div class="chips" id="mapChips" style="margin-top:12px"></div></div>' +
+      '<div class="card"><div class="card-head"><h2>Where is the Yanshui River?</h2><a href="#/terrain">Open terrain map →</a></div><div id="earth"></div><div class="chips" id="mapChips" style="margin-top:12px"></div></div>' +
       '<div class="card"><div class="card-head"><h2>Readings against targets</h2><p>Latest 12 per station</p></div><div id="dots"></div><div class="chips" style="margin-top:10px"><span class="chip" style="--c:var(--good)"><i></i>Within</span><span class="chip" style="--c:var(--caution)"><i></i>Caution</span><span class="chip" style="--c:var(--alert)"><i></i>Outside</span><span class="chip"><i></i>None</span></div></div>' +
       '<div class="card"><div class="card-head"><h2>Basin trend</h2><div class="field" style="min-width:130px"><label for="ovParam" class="sr">Parameter</label><select id="ovParam">' + Object.keys(cfg.parameters).map(function (p) { return '<option value="' + p + '">' + esc(cfg.parameters[p].label) + "</option>"; }).join("") + '</select></div></div><div class="chart-box"><canvas id="ovTrend" role="img" aria-label="Mean of the selected parameter across stations over time"></canvas></div><div class="insight" id="ovInsight"></div></div></div>';
 
@@ -269,8 +269,7 @@
       '<div class="card"><div class="card-head"><h2>Basin facts</h2><p>From the cleaned data</p></div><div id="facts"></div></div></div>';
     view.innerHTML = h;
 
-    /* terrain preview */
-    pageTerrain($("#miniMap"), true);
+    drawEarth($("#earth"));
     $("#mapChips").innerHTML = cfg.reaches.map(function (r) {
       return '<span class="chip" style="--c:' + r.color + '"><i></i>' + esc(r.label) + ", " + stations.filter(function (s) { return s.reach === r.id; }).length + " stations</span>";
     }).join("");
@@ -638,12 +637,92 @@
     ], stations.map(function (s) { return Object.assign({}, s, { elevation_m: +s.elevation_m, built_up_pct: +s.built_up_pct }); }), { sortKey: "elevation_m" });
   }
 
+  /* ----- live 3D Earth on the Overview page ----- */
+  var earthView = null;        /* where the reader left the camera, so a theme change does not lose it */
+  var earthLibrary = null;     /* the map library is large, so it is fetched only when first needed */
+  function loadEarthLibrary() {
+    if (!earthLibrary) earthLibrary = new Promise(function (done, failed) {
+      document.head.appendChild(el("link", { rel: "stylesheet", href: cfg.earth.style }));
+      var s = el("script", { src: cfg.earth.library });
+      s.onload = done;
+      s.onerror = function () { earthLibrary = null; s.remove(); failed(new Error("no internet")); };
+      document.head.appendChild(s);
+    });
+    return earthLibrary;
+  }
+  function earthStyle() {
+    var E = cfg.earth, src = {
+      world: { type: "raster", tiles: [E.world.tiles], tileSize: 256, maxzoom: E.world.maxZoom, attribution: E.world.credit },
+      photos: { type: "raster", tiles: [E.photos.tiles], tileSize: 256, minzoom: 7, maxzoom: E.photos.maxZoom, bounds: E.photos.bounds, attribution: E.photos.credit },
+      heights: { type: "raster-dem", tiles: [E.heights.tiles], tileSize: 256, maxzoom: E.heights.maxZoom, encoding: "terrarium", attribution: E.heights.credit },
+      basin: { type: "geojson", data: basinLine },
+      rivers: { type: "geojson", data: riverLine },
+      stations: { type: "geojson", data: { type: "FeatureCollection", features: stations.map(function (s) {
+        return { type: "Feature", properties: { id: s.station_id, color: reachColor(s.reach) }, geometry: { type: "Point", coordinates: [+s.lon, +s.lat] } };
+      }) } }
+    };
+    return {
+      version: 8, projection: { type: "globe" }, sources: src,
+      terrain: { source: "heights", exaggeration: E.exaggeration },
+      sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 8, 0] },
+      layers: [
+        { id: "sea", type: "background", paint: { "background-color": "#0b1a33" } },
+        { id: "world", type: "raster", source: "world" },
+        { id: "photos", type: "raster", source: "photos", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 7.5, 0, 8.5, 1] } },
+        { id: "basin-fill", type: "fill", source: "basin", paint: { "fill-color": "#ffe066", "fill-opacity": 0.08 } },
+        { id: "rivers", type: "line", source: "rivers", minzoom: 8, paint: { "line-color": "#4fc3f7", "line-width": 2 } },
+        { id: "basin-line", type: "line", source: "basin", paint: { "line-color": "#ffe066", "line-width": 3 } },
+        { id: "stations", type: "circle", source: "stations", minzoom: 8, paint: { "circle-radius": 7, "circle-color": ["get", "color"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } }
+      ]
+    };
+  }
+  function drawEarth(box) {
+    var E = cfg.earth, map = null, left = false;
+    box.innerHTML = '<div class="t-toolbar earth-bar">' + E.views.map(function (v, i) { return '<button class="btn" type="button" data-i="' + i + '">' + esc(v.label) + "</button>"; }).join("") + "</div>" +
+      '<div class="earth-stage"><div class="earth-map" role="region" aria-label="3D Earth showing Tainan and the Yanshui basin"></div><p class="t-fallback">Loading the 3D Earth…</p></div>' +
+      '<p class="small" style="margin-top:8px">' + esc(E.note) + "</p>";
+    var buttons = box.querySelectorAll("button"), message = $(".t-fallback", box);
+    Array.prototype.forEach.call(buttons, function (b) { b.disabled = true; });
+    cleanup = function () {
+      left = true;
+      if (map) { var c = map.getCenter(); earthView = { center: [c.lng, c.lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() }; map.remove(); }
+    };
+    loadEarthLibrary().then(function () {
+      if (left) return;                                    /* the reader already went to another page */
+      var start = E.views[0].camera, first = !earthView;
+      var camera = earthView || Object.assign({}, start, { center: [start.center[0] - 100, start.center[1]] });
+      map = new maplibregl.Map(Object.assign({ container: $(".earth-map", box), style: earthStyle(), maxPitch: 75, cooperativeGestures: true, attributionControl: { compact: false } }, camera));
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+      message.style.display = "none";
+      /* Turn the Earth until Taiwan faces us, unless the reader has already taken over. */
+      var touched = false;
+      map.once("style.load", function () { if (first && !touched) map.easeTo(Object.assign({ duration: 5000 }, start)); });
+      new maplibregl.Marker({ element: el("div", { class: "earth-tag" }, esc(E.marker.label)), anchor: "bottom" }).setLngLat(E.marker.at).addTo(map);
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.disabled = false;
+        b.addEventListener("click", function () { touched = true; map.flyTo(Object.assign({ duration: 4000 }, E.views[+b.getAttribute("data-i")].camera)); });
+      });
+      map.on("click", "stations", function (e) {
+        var s = stationById(e.features[0].properties.id), w = stationWorst(s);
+        new maplibregl.Popup({ maxWidth: "260px" }).setLngLat([+s.lon, +s.lat])
+          .setHTML("<strong>" + esc(s.station_id + " " + s.station_name) + "</strong><br>" + esc(s.reach + " · " + s.district) + "<br>" + esc(w.text) + (w.when ? "<br>" + esc("Latest: " + w.when) : "")).addTo(map);
+      });
+      map.on("mouseenter", "stations", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "stations", function () { map.getCanvas().style.cursor = ""; });
+    }).catch(function (err) {
+      if (left) return;
+      if (map) { map.remove(); map = null; }
+      message.style.display = "";
+      message.textContent = err.message === "no internet" ? "The 3D Earth needs an internet connection. The rest of the dashboard works without it. Connect and reload the page to try again." : "This browser could not draw the 3D Earth. The rest of the dashboard still works.";
+    });
+  }
+
   /* ----- 3D terrain ----- */
-  function pageTerrain(view, compact) {
+  function pageTerrain(view) {
     var T = cfg.terrain;
     var params = Object.keys(cfg.parameters);
-    var h = (compact ? "" : noticeHTML()) +
-      '<div class="t-layout' + (compact ? " compact" : "") + '"><div class="card"><div class="t-toolbar">' +
+    var h = noticeHTML() +
+      '<div class="t-layout"><div class="card"><div class="t-toolbar">' +
       '<button class="btn" id="tbColors" aria-pressed="true">Elevation colours</button>' +
       '<button class="btn" id="tbContours" aria-pressed="true">Contours</button>' +
       '<button class="btn" id="tbRiver" aria-pressed="true">River</button>' +
@@ -653,7 +732,7 @@
       '<button class="btn" id="tbRot">Rotate 45°</button><button class="btn" id="tbReset">Reset view</button></div>' +
       '<div class="t-stage" id="stage"><div class="t-canvas" id="glHost"></div><div class="t-labels" id="labels"></div>' +
       '<div class="t-legend"><strong>Elevation (m)</strong><div class="t-ramp" id="ramp"></div><div class="t-ramp-labels"><span>0</span><span>50</span><span>100+</span></div></div>' +
-      '<div class="t-readout"><span id="readout">Move the pointer over the terrain</span><span>Drag to rotate · ' + (compact ? "Ctrl + scroll" : "scroll") + ' to zoom · right-drag to pan</span></div></div>' +
+      '<div class="t-readout"><span id="readout">Move the pointer over the terrain</span><span>Drag to rotate · scroll to zoom · right-drag to pan</span></div></div>' +
       '<p class="small t-note" style="margin-top:8px">' + esc(T.terrainNote) + " Contours every " + T.minorContour + " m, heavier every " + T.majorContour + " m.</p></div>" +
       '<div class="card t-side"><div class="card-head"><h2>Stations</h2></div><div class="field" style="margin-bottom:10px"><label for="pinBy">Colour pins by</label><select id="pinBy"><option value="reach">Reach</option><option value="station">Each station</option>' +
       params.filter(function (p) { return cfg.parameters[p].rule && stationsWith(p).length; }).map(function (p) { return '<option value="' + p + '">Latest ' + esc(cfg.parameters[p].label) + " against target</option>"; }).join("") + '</select></div><div class="dir" id="dir"></div></div></div>';
@@ -815,7 +894,7 @@
         pinMeshes[s.station_id] = ball;
         var l = el("div", { class: "t-pin" + (state.sel === s.station_id ? " sel" : "") }, esc(s.station_id));
         l.style.background = colr; labelEls[s.station_id] = l;
-        if (!compact || s.station_id.indexOf("RG-") !== 0) lab.appendChild(l);   /* the small map has no room for every name */
+        lab.appendChild(l);
       });
       pinGroup.visible = state.stations; lab.style.display = state.stations ? "" : "none";
     }
@@ -877,7 +956,7 @@
       }
       dirty = true;
     });
-    canvas.addEventListener("wheel", function (e) { if (compact && !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); cam.dist = Math.max(3, Math.min(90, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
+    canvas.addEventListener("wheel", function (e) { e.preventDefault(); cam.dist = Math.max(3, Math.min(90, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hoverBusy = false;
     function hover(e) {
       if (hoverBusy) return; hoverBusy = true;

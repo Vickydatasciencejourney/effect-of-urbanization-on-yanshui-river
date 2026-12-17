@@ -114,3 +114,18 @@ def test_both_themes_define_the_same_colours():
     assert system == chosen and len(system) > 15
     fonts_and_shape = {"--font-body", "--font-head", "--radius"}
     assert set(tokens(":root {")) - set(system) == fonts_and_shape
+
+
+def test_the_3d_earth_is_set_up_and_sends_no_research_data():
+    earth = json.loads((PAGE_FOLDER / "config.json").read_text(encoding="utf-8"))["earth"]
+    assert [v["label"] for v in earth["views"]] == ["Earth", "Taiwan", "Tainan", "Yanshui basin"]
+    assert "@5.24.2/" in earth["library"] and "@5.24.2/" in earth["style"]   # a fixed, tested version
+    for source in ("world", "photos", "heights"):
+        address = earth[source]["tiles"]
+        assert address.startswith("https://") and "key" not in address.lower() and earth[source]["credit"]
+        assert set(re.findall(r"\{(\w+)\}", address)) == {"x", "y", "z"}     # only the map position is sent
+
+
+def test_the_old_home_page_is_kept_but_not_served(page):
+    assert (PAGE_FOLDER / "backup_before_3d_earth" / "app.js").is_file()
+    assert make_file(page, "backup_before_3d_earth/app.js") is None
