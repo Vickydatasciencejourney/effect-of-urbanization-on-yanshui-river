@@ -34,8 +34,9 @@ TABLES = ["observations", "stations", "parameters", "sources", "basin_monthly_ra
           "sediment_samples", "groundwater_quality", "built_up_area", "basin_population",
           "township_urbanisation", "district_population_2020", "land_use", "flood_reports",
           "analysis_results"]
-PAGE_FILES = ["index.html", "styles.css", "app.js", "config.json", "data/stations.csv",
-              "data/observations.csv", "data/terrain_grid.json", "data/river_line.json",
+PAGE_FILES = ["index.html", "dashboard.html", "styles.css", "app.js", "story.css", "story.js",
+              "scrollcraft.css", "scrollcraft.js", "robots.txt", "sitemap.xml", "og.png", "config.json",
+              "data/stations.csv", "data/observations.csv", "data/terrain_grid.json", "data/river_line.json",
               "data/basin_outline.json", "data/basin.json", "data/overlays.json"]
 
 

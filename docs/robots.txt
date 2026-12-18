@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/sitemap.xml

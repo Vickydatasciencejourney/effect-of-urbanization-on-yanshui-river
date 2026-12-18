@@ -128,3 +128,11 @@ def test_the_3d_earth_is_set_up_and_sends_no_research_data():
 
 def test_earlier_versions_are_never_served(page):
     assert make_file(page, "backup_before_3d_earth/app.js") is None
+
+
+def test_every_website_file_is_served_as_saved(page):
+    from analyst_agent.dashboard_files import STATIC_FILES
+    for name in STATIC_FILES:
+        content, kind = make_file(page, name)
+        assert content == (PAGE_FOLDER / name).read_bytes() and kind
+    assert make_file(page, "og.png")[1] == "image/png"

@@ -2,46 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Effect of Urbanization on Yanshui River</title>
-<meta name="claude:search" content="Light, rounded environmental dashboard for the Yanshui River basin in Tainan: an icon rail, score cards with bar gauges, a 3D relief map with coloured station pins, a dot-matrix chart of readings against targets, a trend chart, a station watchlist, plus pages for water quality, rainfall and flow, and data status. Driven by a config file and CSV data files.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urbanisation and the Yanshui River, Tainan: a data story (1975 to 2025)</title>
+<meta name="description" content="How Tainan's built-up area doubled across the Yanshui River basin from 1975 to 2020, and what rainfall, river flow and flood records show. Open data and an interactive dashboard.">
+<link rel="canonical" href="https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1513">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yanshui River data">
+<meta property="og:title" content="Tainan's city doubled. What did the Yanshui River do?">
+<meta property="og:description" content="45 years of satellite maps, 65 years of rainfall and 23 years of river flow for the Yanshui River basin in Tainan, Taiwan.">
+<meta property="og:url" content="https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/">
+<meta property="og:image" content="https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of built-up land spreading across the Yanshui River basin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1513'/><path d='M5 20c4-1 5-6 9-6s5 6 9 6 3-2 4-3' fill='none' stroke='%235ccba0' stroke-width='3' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>
-/* Use the saved theme before anything is drawn, so the page never flashes. */
-try { var t = localStorage.getItem("yanshui-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="story.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Effect of Urbanization on Yanshui River",
+  "description": "Cleaned open data on built-up area, population, rainfall, river discharge, water level, groundwater and flood reports for the Yanshui River basin (鹽水溪) in Tainan, Taiwan.",
+  "url": "https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/",
+  "sameAs": "https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river",
+  "keywords": ["Yanshui River", "鹽水溪", "Tainan", "urbanisation", "river discharge", "rainfall", "flooding", "Taiwan"],
+  "license": "https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river/blob/main/LICENSE",
+  "temporalCoverage": "1960/2025",
+  "spatialCoverage": {"@type": "Place", "name": "Yanshui River basin, Tainan, Taiwan",
+    "geo": {"@type": "GeoShape", "box": "22.88 120.06 23.18 120.46"}},
+  "isAccessibleForFree": true
+}
 </script>
 </head>
 <body>
-<div class="shell">
-  <aside class="side" id="side" aria-label="Dashboard navigation">
-    <div class="brand" title="Yanshui River">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 22c4-1 5-6 9-6s5 6 9 6 5-4 8-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 14c4-1 5-6 9-6s5 6 9 6 5-4 8-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".5"/></svg>
-      <span id="brandTitle" class="sr">Yanshui River</span>
+
+<a class="skip" href="dashboard.html">Skip to the dashboard</a>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<nav class="folio" aria-label="Chapters">
+  <p class="folio-now" aria-hidden="true"><span id="folioNum"></span> <span id="folioName">Yanshui River</span></p>
+  <ol>
+    <li><a href="#basin" data-ch="basin"><span>1</span> The basin</a></li>
+    <li><a href="#city" data-ch="city"><span>2</span> The city</a></li>
+    <li><a href="#rain" data-ch="rain"><span>3</span> The rain</a></li>
+    <li><a href="#river" data-ch="river"><span>4</span> The river</a></li>
+    <li><a href="#limits" data-ch="limits"><span>5</span> The limits</a></li>
+  </ol>
+  <a class="folio-cta" href="dashboard.html">Open the dashboard</a>
+</nav>
+
+<main id="top">
+
+  <!-- Title page: type on paper, no media above the fold. -->
+  <header class="title-page ground-paper" data-chapter="title">
+    <div class="title-inner sc-stack" data-sc-in data-sc-stagger="70">
+      <p class="sc-label">Tainan, Taiwan · 1975 to 2025</p>
+      <h1 class="sc-display title-h1">Tainan's city doubled. What did the <em>Yanshui River</em> do?</h1>
+      <p class="sc-lede">A field report on 404 km² of river basin, built from open government and satellite data.</p>
+      <p class="title-links"><a class="run-link" href="dashboard.html">Open the dashboard</a> <span class="soft">or read the five short chapters below.</span></p>
     </div>
-    <nav id="nav" class="nav"></nav>
-    <div class="side-foot" id="sideFoot"></div>
-  </aside>
-  <main class="main">
-    <header class="top">
-      <div>
-        <p id="projectTitle" class="project-title"></p>
-        <h1 id="pageTitle">Overview</h1>
-        <p id="pageSub" class="top-sub"></p>
+  </header>
+
+  <!-- 1. The basin: calm. The outline draws itself as you arrive. -->
+  <section id="basin" class="chapter ground-mist" data-chapter="basin" data-sc-act="flow">
+    <div class="spread spread--basin sc-wrap">
+      <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
+        <p class="chap-no">Chapter 1</p>
+        <h2 class="sc-display sc-display--md">One river, a flat delta, a million people</h2>
+        <p class="sc-body">The Yanshui River (鹽水溪) drains <strong><span data-sc-count="0 404.5" data-sc-count-at="0.04 0.28">404.5</span> km²</strong> of Tainan, from the hills of Xinhua and Zuozhen down to the sea at Anping. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m.</p>
+        <p class="sc-body">About <strong><span data-sc-count="0 989" data-sc-count-at="0.04 0.28">989</span> thousand people</strong> lived in the basin in 2020, up from 708 thousand in 1975. Most of that growth came before 1985.</p>
       </div>
-      <div class="top-tools">
-        <span id="modePill" class="mode-pill"></span>
-        <button id="themeBtn" class="theme-btn" type="button"></button>
+      <figure class="col-fig fig-basin">
+        <div class="basin-art" data-sc-reveal="up" data-sc-reveal-at="0.12 0.48">
+          <svg id="basinSvg" viewBox="0 0 600 450" role="img" aria-labelledby="basinTitle">
+            <title id="basinTitle">Outline of the Yanshui River basin with its river network</title>
+          </svg>
+        </div>
+        <figcaption>The basin outline (WRA) and its streams. The main river is drawn darker.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. The city: the peak. The stage holds while scroll moves through 45 years. -->
+  <section id="city" class="chapter ground-night" data-chapter="city" data-sc-act="pin" data-sc-span="3.6">
+    <div data-sc-stage class="city-stage">
+      <div class="city-copy">
+        <p class="chap-no">Chapter 2</p>
+        <h2 class="sc-display sc-display--md">The city came to the river</h2>
+        <p class="city-year" aria-live="off"><span id="cityYear">1975</span></p>
+        <p class="city-figure"><strong id="cityKm">28.6</strong> km² built up <span class="soft">· <span id="cityPct">7.0</span>% of the basin</span></p>
+        <p class="sc-body city-body">Each frame is a satellite map of built-up land. Between 1975 and 2020 the built area inside the basin grew from 28.6 to 59.0 km², from 7.0% to 14.5% of the land. Annan and Yongkang gained the most.</p>
+        <ol class="year-rail" id="yearRail" aria-label="Jump to a year"></ol>
       </div>
-    </header>
-    <div id="view" class="view" aria-live="polite"><p class="loading">Loading data…</p></div>
-  </main>
-</div>
-<noscript><p style="padding:24px">This dashboard needs JavaScript.</p></noscript>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="app.js"></script>
+      <figure class="city-map">
+        <canvas id="cityCanvas" width="804" height="604" role="img" aria-label="Map of the basin coloured by the share of built-up land, changing from 1975 to 2020"></canvas>
+        <figcaption>Built-up share of each 200 m square, from the GHSL satellite maps (JRC), every five years. Between two maps the colours are blended, so in-between years are an estimate.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. The rain: steady, then tension. A wipe, then one figure lands. -->
+  <section id="rain" class="chapter ground-paper" data-chapter="rain" data-sc-act="flow">
+    <div class="spread spread--rain sc-wrap">
+      <figure class="col-fig fig-rain">
+        <div data-sc-reveal="right" data-sc-reveal-at="0.16 0.5">
+          <svg id="rainSvg" viewBox="0 0 640 320" role="img" aria-labelledby="rainTitle">
+            <title id="rainTitle">Average rainfall in the basin for each month, 1960 to 2024</title>
+          </svg>
+        </div>
+        <figcaption>Average rainfall for each month, 1960 to 2024, from the TCCIP 5 km rainfall grid.</figcaption>
+      </figure>
+      <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
+        <p class="chap-no">Chapter 3</p>
+        <h2 class="sc-display sc-display--md">Two thirds of the year's rain falls in three months</h2>
+        <p class="sc-body">A typical year brings <strong><span data-sc-count="0 1,517" data-sc-count-at="0.04 0.28">1,517</span> mm</strong> of rain to the basin. June, July and August alone bring 1,036 mm of it. From October to April the land is close to dry.</p>
+        <p class="sc-body">Yearly rain has risen by about 101 mm per decade since 1960. That trend is fragile: start the count in 1970 instead and it is no longer clear (p = 0.16). Air temperature rose 0.14 °C per decade, and that trend holds either way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The river: unease. Bars rise; the flood counts are shown with their caveat. -->
+  <section id="river" class="chapter ground-night" data-chapter="river" data-sc-act="flow">
+    <div class="sc-wrap river-wrap">
+      <div class="river-head sc-stack" data-sc-in data-sc-stagger="60">
+        <p class="chap-no">Chapter 4</p>
+        <h2 class="sc-display sc-display--md">The river answers in the same month</h2>
+        <p class="sc-body">At the 新市 gauge, months that are wetter than usual are also months of higher flow (Spearman 0.77). One month later the link is gone (0.05). On half of all days the river carries less than 2.1 m³/s. On its worst day it carried <strong><span data-sc-count="0 694" data-sc-count-at="0.04 0.28">694</span> m³/s</strong>.</p>
+      </div>
+      <div class="river-figs">
+        <figure class="fig-pair">
+          <svg id="pairSvg" viewBox="0 0 640 300" role="img" aria-labelledby="pairTitle">
+            <title id="pairTitle">Rainfall and river discharge by month, each scaled to its own wettest month</title>
+          </svg>
+          <figcaption><span class="key key--rain"></span>Rain <span class="key key--flow"></span>River flow at 新市, 2001 to 2023. Each is scaled to its own highest month: August, with 388 mm of rain and 23.7 m³/s of flow.</figcaption>
+        </figure>
+        <figure class="fig-flood">
+          <svg id="floodSvg" viewBox="0 0 320 300" role="img" aria-labelledby="floodTitle">
+            <title id="floodTitle">Places reported as flooded in the basin, 2021 to 2025</title>
+          </svg>
+          <figcaption>Places reported as flooded. The reports come from several systems (EMIC, water sensors, news, image recognition) that were added over these years, so the rise is not yet a trend.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The limits: resolve. Plain statements, no motion beyond legibility. -->
+  <section id="limits" class="chapter ground-mist" data-chapter="limits">
+    <div class="sc-wrap limits-wrap">
+      <div class="sc-stack" data-sc-in>
+        <p class="chap-no">Chapter 5</p>
+        <h2 class="sc-display sc-display--md">What the data cannot say yet</h2>
+        <p class="sc-lede">These records show the city and the river side by side. They do not yet prove that one changed the other.</p>
+      </div>
+      <ol class="limits" data-sc-in data-sc-stagger="70">
+        <li><strong>The only long flow record is upstream.</strong> The 新市 gauge sits above most of the city, so it sees little of the new built-up land.</li>
+        <li><strong>Fourteen complete years are too few.</strong> With gaps and a possible gauge change in 2006, a trend in river flow cannot be judged yet.</li>
+        <li><strong>Some years do not add up.</strong> In some years the river carried more water than the rain supplied, and the cause is unknown.</li>
+        <li><strong>The water level dropped suddenly in 2006.</strong> The gauge's history is needed to know whether the channel or the gauge changed.</li>
+      </ol>
+      <p class="sc-body limits-after">The dashboard marks these results as paused rather than guessing.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Colophon: small type, the dashboard link set as running text. -->
+<footer class="colophon ground-night" data-chapter="colophon">
+  <div class="sc-wrap colophon-grid">
+    <p class="colophon-lead">Every number on this page, with its formula, its sources and its limits, is one click away: <a class="run-link" href="dashboard.html">Open the dashboard</a>. The cleaned data and the code are free to reuse on <a href="https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river">GitHub</a>.</p>
+    <div>
+      <h2 class="sc-label">Sources</h2>
+      <ul class="sources" id="sources">
+        <li>Water Resources Agency (WRA): basin outline, rivers, discharge, water level, groundwater</li>
+        <li>NSTC TCCIP / NCDR: gridded monthly rainfall and temperature, flood reports</li>
+        <li>European Commission JRC (GHSL): built-up surface and population grids</li>
+        <li>NLSC / Ministry of the Interior: land use and township borders</li>
+        <li>DGBAS: 2020 census; ESA Copernicus: elevation</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sc-label">Method</h2>
+      <p class="small">Raw files are downloaded from the official sources, checked, cleaned and stored in one SQLite database. Every result keeps its formula and limits. Design built with the scroll-craft engine (MIT).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="scrollcraft.js"></script>
+<script src="story.js"></script>
 </body>
 </html>

@@ -20,6 +20,13 @@ GROUNDWATER = {"ammonia": "GW_AMMONIA", "arsenic": "GW_ARSENIC", "nitrate": "GW_
                "ph": "GW_PH", "conductivity": "GW_CONDUCTIVITY"}
 TERRAIN_STEP = 0.002                                  # degrees, about 200 m
 TERRAIN_AREA = (120.06, 120.46, 22.88, 23.18)         # west, east, south, north
+# Files of the website that are served exactly as they are saved in the dashboard folder.
+# index.html is the story page; dashboard.html is the dashboard itself.
+STATIC_FILES = ("index.html", "dashboard.html", "styles.css", "app.js", "story.css", "story.js",
+                "scrollcraft.css", "scrollcraft.js", "robots.txt", "sitemap.xml", "og.png")
+STATIC_KINDS = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8",
+                "js": "text/javascript; charset=utf-8", "txt": "text/plain; charset=utf-8",
+                "xml": "application/xml; charset=utf-8", "png": "image/png"}
 
 
 def _csv(headings, rows):
@@ -165,9 +172,9 @@ def page_config(conn, config):
 
 def make_file(config, name):
     """Return (content, content type) for one file the page asks for, or None."""
-    if name in ("index.html", "styles.css", "app.js"):
-        kind = {"html": "text/html", "css": "text/css", "js": "text/javascript"}[name.rsplit(".")[-1]]
-        return (PAGE_FOLDER / name).read_bytes(), f"{kind}; charset=utf-8"
+    if name in STATIC_FILES:
+        kind = STATIC_KINDS[name.rsplit(".")[-1]]
+        return (PAGE_FOLDER / name).read_bytes(), kind
     if name == "data/stations.csv":
         return stations_csv(config).encode("utf-8"), "text/csv; charset=utf-8"
     if name == "data/overlays.json":

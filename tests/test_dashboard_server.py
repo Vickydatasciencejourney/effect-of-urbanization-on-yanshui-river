@@ -48,9 +48,15 @@ def ask(call, question):
 
 
 def test_page_is_served(call):
-    status, data = call("GET", "/")
+    status, data = call("GET", "/dashboard.html")
     assert status == 200
     assert data == PAGE_PATH.read_bytes()
+
+
+def test_story_page_is_the_front_page(call):
+    status, data = call("GET", "/")
+    assert status == 200
+    assert b"dashboard.html" in data and data == (PAGE_PATH.parent / "index.html").read_bytes()
 
 
 def test_dashboard_data_comes_from_the_database(call):

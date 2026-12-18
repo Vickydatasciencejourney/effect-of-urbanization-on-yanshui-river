@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yanshui River dashboard: rainfall, river flow, water quality and urbanisation in Tainan</title>
+<meta name="description" content="Interactive dashboard for the Yanshui River basin in Tainan, Taiwan: a 3D terrain map, rainfall, river discharge, groundwater quality, built-up area, population and flood reports, with every source and formula.">
+<link rel="canonical" href="https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/dashboard.html">
+<meta property="og:title" content="Yanshui River dashboard">
+<meta property="og:description" content="Rainfall, river flow, water quality and urbanisation in the Yanshui River basin, Tainan.">
+<meta property="og:image" content="https://vickydatasciencejourney.github.io/effect-of-urbanization-on-yanshui-river/og.png">
+<meta name="claude:search" content="Light, rounded environmental dashboard for the Yanshui River basin in Tainan: an icon rail, score cards with bar gauges, a 3D relief map with coloured station pins, a dot-matrix chart of readings against targets, a trend chart, a station watchlist, plus pages for water quality, rainfall and flow, and data status. Driven by a config file and CSV data files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Use the saved theme before anything is drawn, so the page never flashes. */
+try { var t = localStorage.getItem("yanshui-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Dashboard navigation">
+    <a class="brand" href="index.html" title="Back to the story">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 22c4-1 5-6 9-6s5 6 9 6 5-4 8-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 14c4-1 5-6 9-6s5 6 9 6 5-4 8-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".5"/></svg>
+      <span id="brandTitle" class="sr">Yanshui River: back to the story</span>
+    </a>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div>
+        <p id="projectTitle" class="project-title"></p>
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSub" class="top-sub"></p>
+      </div>
+      <div class="top-tools">
+        <a class="story-link" href="index.html">Read the story</a>
+        <span id="modePill" class="mode-pill"></span>
+        <button id="themeBtn" class="theme-btn" type="button"></button>
+      </div>
+    </header>
+    <div id="view" class="view" aria-live="polite"><p class="loading">Loading data…</p></div>
+  </main>
+</div>
+<noscript><p style="padding:24px">This dashboard needs JavaScript.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

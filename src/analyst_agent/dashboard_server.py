@@ -5,7 +5,7 @@ the middle. It only listens on this computer. It only reads the research
 database; your notes and saved comparisons go to a separate workspace file.
 
 Addresses:
-    GET  /               the dashboard page, and the files it reads (config.json, data/...)
+    GET  /               the story page; /dashboard.html is the dashboard, plus the files they read
     GET  /api/dashboard  rainfall, discharge, results, sources, basin outline
     GET  /api/map        real elevation and river lines for the map
     GET  /report         a printable report
@@ -32,7 +32,7 @@ from analyst_agent.report import build_report
 from analyst_agent.research_db import load_config
 from analyst_agent.text_to_sql import answer_question
 
-PAGE_PATH = PROJECT_ROOT / "dashboard" / "index.html"
+PAGE_PATH = PROJECT_ROOT / "dashboard" / "dashboard.html"
 MAX_REQUEST_BYTES = 20_000
 MAX_QUESTION_LENGTH = 500
 
