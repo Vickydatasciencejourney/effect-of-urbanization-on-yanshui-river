@@ -49,12 +49,17 @@
 <nav class="folio" aria-label="Chapters">
   <p class="folio-now" aria-hidden="true"><span id="folioNum"></span> <span id="folioName">Yanshui River</span></p>
   <ol>
-    <li><a href="#basin" data-ch="basin"><span>1</span> The basin</a></li>
-    <li><a href="#city" data-ch="city"><span>2</span> The city</a></li>
-    <li><a href="#rain" data-ch="rain"><span>3</span> The rain</a></li>
-    <li><a href="#river" data-ch="river"><span>4</span> The river</a></li>
-    <li><a href="#limits" data-ch="limits"><span>5</span> The limits</a></li>
+    <li><a href="#plan" data-ch="plan"><span>1</span> The plan</a></li>
+    <li><a href="#basin" data-ch="basin"><span>2</span> The basin</a></li>
+    <li><a href="#city" data-ch="city"><span>3</span> The city</a></li>
+    <li><a href="#rain" data-ch="rain"><span>4</span> The rain</a></li>
+    <li><a href="#river" data-ch="river"><span>5</span> The river</a></li>
+    <li><a href="#ground" data-ch="ground"><span>6</span> Groundwater</a></li>
+    <li><a href="#found" data-ch="found"><span>7</span> What we found</a></li>
+    <li><a href="#problems" data-ch="problems"><span>8</span> Problems</a></li>
+    <li><a href="#next" data-ch="next"><span>9</span> Next steps</a></li>
   </ol>
+  <p class="folio-keys">Presenting? Use ← → or a clicker to move one chapter at a time.</p>
   <a class="folio-cta" href="dashboard.html">Open the dashboard</a>
 </nav>
 
@@ -66,18 +71,49 @@
       <p class="sc-label">Tainan, Taiwan · 1975 to 2025</p>
       <h1 class="sc-display title-h1">Tainan's city doubled. What did the <em>Yanshui River</em> do?</h1>
       <p class="sc-lede">A field report on 404 km² of river basin, built from open government and satellite data.</p>
-      <p class="title-links"><a class="run-link" href="dashboard.html">Open the dashboard</a> <span class="soft">or read the five short chapters below.</span></p>
+      <p class="title-links"><a class="run-link" href="dashboard.html">Open the dashboard</a> <span class="soft">or read the nine short chapters below.</span></p>
     </div>
   </header>
 
-  <!-- 1. The basin: calm. The outline draws itself as you arrive. -->
+  <!-- 1. The plan: what the project asks, what we expected, how we worked. -->
+  <section id="plan" class="chapter ground-night" data-chapter="plan">
+    <div class="sc-wrap plan-wrap">
+      <div class="plan-head sc-stack" data-sc-in data-sc-stagger="60">
+        <p class="chap-no">Chapter 1</p>
+        <h2 class="sc-display sc-display--md">What we set out to do</h2>
+        <p class="sc-lede">For fifty years Tainan has built over farmland. We asked whether that changed how the Yanshui River, and the water under the ground, behave.</p>
+      </div>
+      <div class="plan-cols">
+        <div class="sc-stack" data-sc-in>
+          <h3 class="plan-h3">Our three hypotheses</h3>
+          <ol class="hyp">
+            <li><b>H1 · Faster floods.</b> Roofs and roads stop rain soaking in, so as the city grows the river should rise more sharply after rain.</li>
+            <li><b>H2 · Dirtier groundwater.</b> More people and incomplete sewers should add ammonia to the water under the city.</li>
+            <li><b>H3 · Saltier wells.</b> Pumping groundwater near the coast should pull seawater inland, so wells near the sea should get saltier.</li>
+          </ol>
+        </div>
+        <div class="sc-stack" data-sc-in>
+          <h3 class="plan-h3">How we tested them</h3>
+          <ol class="steps-list">
+            <li><b>Collect.</b> 71 official files: river flow and level (WRA), rain and temperature (TCCIP), satellite maps of buildings (JRC), land use, population and flood reports.</li>
+            <li><b>Clean.</b> Check every file, flag doubtful values, never fill in or invent a number.</li>
+            <li><b>Store.</b> Put everything in one SQLite database, with its source and licence.</li>
+            <li><b>Analyse.</b> Python and SQL, with the formula and the limits saved next to every result.</li>
+            <li><b>Share.</b> This story and an interactive dashboard, so anyone can check the numbers.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The basin: calm. The outline draws itself as you arrive. -->
   <section id="basin" class="chapter ground-mist" data-chapter="basin" data-sc-act="flow">
     <div class="spread spread--basin sc-wrap">
       <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
-        <p class="chap-no">Chapter 1</p>
+        <p class="chap-no">Chapter 2</p>
         <h2 class="sc-display sc-display--md">One river, a flat delta, a million people</h2>
-        <p class="sc-body">The Yanshui River (鹽水溪) drains <strong><span data-sc-count="0 404.5" data-sc-count-at="0.04 0.28">404.5</span> km²</strong> of Tainan, from the hills of Xinhua and Zuozhen down to the sea at Anping. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m.</p>
-        <p class="sc-body">About <strong><span data-sc-count="0 989" data-sc-count-at="0.04 0.28">989</span> thousand people</strong> lived in the basin in 2020, up from 708 thousand in 1975. Most of that growth came before 1985.</p>
+        <p class="sc-body">The Yanshui River (鹽水溪) drains <strong>404.5 km²</strong> of Tainan, from the hills of Xinhua and Zuozhen down to the sea at Anping. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m.</p>
+        <p class="sc-body">About <strong>989 thousand people</strong> lived in the basin in 2020, up from 708 thousand in 1975. Most of that growth came before 1985.</p>
       </div>
       <figure class="col-fig fig-basin">
         <div class="basin-art" data-sc-reveal="up" data-sc-reveal-at="0.12 0.48">
@@ -94,7 +130,7 @@
   <section id="city" class="chapter ground-night" data-chapter="city" data-sc-act="pin" data-sc-span="3.6">
     <div data-sc-stage class="city-stage">
       <div class="city-copy">
-        <p class="chap-no">Chapter 2</p>
+        <p class="chap-no">Chapter 3</p>
         <h2 class="sc-display sc-display--md">The city came to the river</h2>
         <p class="city-year" aria-live="off"><span id="cityYear">1975</span></p>
         <p class="city-figure"><strong id="cityKm">28.6</strong> km² built up <span class="soft">· <span id="cityPct">7.0</span>% of the basin</span></p>
@@ -120,9 +156,9 @@
         <figcaption>Average rainfall for each month, 1960 to 2024, from the TCCIP 5 km rainfall grid.</figcaption>
       </figure>
       <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
-        <p class="chap-no">Chapter 3</p>
+        <p class="chap-no">Chapter 4</p>
         <h2 class="sc-display sc-display--md">Two thirds of the year's rain falls in three months</h2>
-        <p class="sc-body">A typical year brings <strong><span data-sc-count="0 1,517" data-sc-count-at="0.04 0.28">1,517</span> mm</strong> of rain to the basin. June, July and August alone bring 1,036 mm of it. From October to April the land is close to dry.</p>
+        <p class="sc-body">A typical year brings <strong>1,517 mm</strong> of rain to the basin. June, July and August alone bring 1,036 mm of it. From October to April the land is close to dry.</p>
         <p class="sc-body">Yearly rain has risen by about 101 mm per decade since 1960. That trend is fragile: start the count in 1970 instead and it is no longer clear (p = 0.16). Air temperature rose 0.14 °C per decade, and that trend holds either way.</p>
       </div>
     </div>
@@ -132,9 +168,9 @@
   <section id="river" class="chapter ground-night" data-chapter="river" data-sc-act="flow">
     <div class="sc-wrap river-wrap">
       <div class="river-head sc-stack" data-sc-in data-sc-stagger="60">
-        <p class="chap-no">Chapter 4</p>
+        <p class="chap-no">Chapter 5</p>
         <h2 class="sc-display sc-display--md">The river answers in the same month</h2>
-        <p class="sc-body">At the 新市 gauge, months that are wetter than usual are also months of higher flow (Spearman 0.77). One month later the link is gone (0.05). On half of all days the river carries less than 2.1 m³/s. On its worst day it carried <strong><span data-sc-count="0 694" data-sc-count-at="0.04 0.28">694</span> m³/s</strong>.</p>
+        <p class="sc-body">At the 新市 gauge, months that are wetter than usual are also months of higher flow (Spearman 0.77). One month later the link is gone (0.05). On half of all days the river carries less than 2.1 m³/s. On its worst day it carried <strong>694 m³/s</strong>.</p>
       </div>
       <div class="river-figs">
         <figure class="fig-pair">
@@ -153,21 +189,88 @@
     </div>
   </section>
 
-  <!-- 5. The limits: resolve. Plain statements, no motion beyond legibility. -->
-  <section id="limits" class="chapter ground-mist" data-chapter="limits">
-    <div class="sc-wrap limits-wrap">
+  <!-- 6. Groundwater: the water under the city. -->
+  <section id="ground" class="chapter ground-mist" data-chapter="ground">
+    <div class="sc-wrap ground-wrap">
+      <div class="ground-head sc-stack" data-sc-in data-sc-stagger="60">
+        <p class="chap-no">Chapter 6</p>
+        <h2 class="sc-display sc-display--md">Under the city, the groundwater is high in ammonia</h2>
+        <p class="sc-body">Ammonia comes from sewage, manure and fertiliser, and can also occur naturally in old coastal sediments. Taiwan's groundwater monitoring standard is <strong>0.25 mg/L</strong>. Of 401 checked samples from 44 wells in the basin, <strong>370 were above it</strong>.</p>
+        <p class="sc-body">We compared each well with itself: before 2010 against after 2016. In 34 of the 37 wells ammonia is still above the limit, and most changed little. So the water is polluted, but we see no basin-wide rise as the city grew.</p>
+      </div>
+      <figure class="fig-ammonia">
+        <svg id="ammoniaSvg" viewBox="0 0 640 520" role="img" aria-labelledby="ammoniaTitle">
+          <title id="ammoniaTitle">Ammonia in each well, median before 2010 and after 2016, on a log scale</title>
+        </svg>
+        <figcaption><span class="key key--early"></span>Before 2010 <span class="key key--late"></span>After 2016. Each row is one well, named by place and depth. The scale is logarithmic: each grid line is ten times the one before. Source: WRA groundwater quality records.</figcaption>
+      </figure>
+      <div class="ground-salt">
+        <figure class="fig-salt">
+          <svg id="saltSvg" viewBox="0 0 640 300" role="img" aria-labelledby="saltTitle">
+            <title id="saltTitle">Yearly median chloride of the wells sampled that year, with the number of wells</title>
+          </svg>
+          <figcaption>Median chloride (salt) of the wells sampled each year. The number under each year is how many wells were sampled.</figcaption>
+        </figure>
+        <div class="sc-stack" data-sc-in>
+          <h3 class="plan-h3">A trap we nearly fell into</h3>
+          <p class="sc-body">The yearly salt figure jumps from 128 mg/L in 2013 to 22,700 mg/L in 2015. The water did not change: in 2015 only 3 wells were sampled, and all three were salty wells from the start. Compared well by well, most wells stayed about the same. The clearest rise is a shallow 12 m well at Anping, from 836 to 3,530 mg/L.</p>
+          <p class="sc-body"><strong>What about BOD and dissolved oxygen?</strong> They are the usual measures of river pollution. Our database has room for them, but the river monitoring records are not loaded yet. That is the first item on our list of next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. What we found: each hypothesis against the evidence. -->
+  <section id="found" class="chapter ground-paper" data-chapter="found">
+    <div class="sc-wrap">
+      <div class="sc-stack found-head" data-sc-in>
+        <p class="chap-no">Chapter 7</p>
+        <h2 class="sc-display sc-display--md">What we found, hypothesis by hypothesis</h2>
+        <p class="sc-lede">The city clearly grew. Whether it changed the water, the records cannot yet say.</p>
+      </div>
+      <dl class="verdicts" data-sc-in data-sc-stagger="80">
+        <div><dt><span class="hyp-tag">H1</span> Faster floods</dt><dd class="verdict verdict--open">Cannot test yet</dd><dd>River flow follows rain in the same month (0.77), but the only long flow record is upstream of most of the city, with just 14 complete years and a possible gauge change in 2006.</dd></div>
+        <div><dt><span class="hyp-tag">H2</span> Dirtier groundwater</dt><dd class="verdict verdict--part">Polluted, but no clear rise</dd><dd>Ammonia is above the limit in almost every well, but it was already high around 2000 and most wells changed little. Natural ammonia from the plain's old sediments is possible, and we have no sewer data to separate the two.</dd></div>
+        <div><dt><span class="hyp-tag">H3</span> Saltier wells</dt><dd class="verdict verdict--part">Possible near the coast only</dd><dd>Coastal wells are very salty, and one shallow Anping well became four times saltier. Most other wells stayed at similar levels.</dd></div>
+        <div><dt><span class="hyp-tag">Also</span> Climate</dt><dd class="verdict verdict--yes">Warmer; rain uncertain</dd><dd>Air temperature rose 0.14 °C per decade, and that holds. Rain rose about 101 mm per decade, but only if the count starts in 1960.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 8. Problems we faced. -->
+  <section id="problems" class="chapter ground-night" data-chapter="problems">
+    <div class="sc-wrap problems-wrap">
       <div class="sc-stack" data-sc-in>
-        <p class="chap-no">Chapter 5</p>
-        <h2 class="sc-display sc-display--md">What the data cannot say yet</h2>
-        <p class="sc-lede">These records show the city and the river side by side. They do not yet prove that one changed the other.</p>
+        <p class="chap-no">Chapter 8</p>
+        <h2 class="sc-display sc-display--md">Problems we faced</h2>
+        <p class="sc-lede">Most of the work was not analysis. It was finding out what the data really meant.</p>
       </div>
       <ol class="limits" data-sc-in data-sc-stagger="70">
-        <li><strong>The only long flow record is upstream.</strong> The 新市 gauge sits above most of the city, so it sees little of the new built-up land.</li>
-        <li><strong>Fourteen complete years are too few.</strong> With gaps and a possible gauge change in 2006, a trend in river flow cannot be judged yet.</li>
-        <li><strong>Some years do not add up.</strong> In some years the river carried more water than the rain supplied, and the cause is unknown.</li>
-        <li><strong>The water level dropped suddenly in 2006.</strong> The gauge's history is needed to know whether the channel or the gauge changed.</li>
+        <li><strong>One river gauge, in the wrong place.</strong> 新市 is the only long flow record. It measures 146 km² upstream, not the 404 km² basin or the city downstream.</li>
+        <li><strong>Numbers locked in PDFs.</strong> The river yearbooks are PDF tables that come out jumbled, and the 2011 page may be a scanned image. We checked 1,047 printed water-level totals against ours, and all matched.</li>
+        <li><strong>Names and places that mislead.</strong> 鹽水區 (Yanshui District) is not in the Yanshui basin. Two stations in the official list had wrong coordinates. The official outline (404.5 km²) also covers a drainage plain, so it is larger than the natural catchment many reports quote.</li>
+        <li><strong>Messy groundwater files.</strong> −999999 used for "not measured" (222 times), conductivity in two different units, sodium and potassium swapped in the 2024 samples, and 202 values in a unit we could not prove.</li>
+        <li><strong>A different sample every year.</strong> Wells were not sampled the same way each year, so a simple yearly average misleads, as the salt chart shows.</li>
+        <li><strong>Missing pieces.</strong> No river BOD or dissolved oxygen yet, no typhoon list, no sewer connection rates, and no record of river works that could explain the sudden 2006 drop in water level.</li>
       </ol>
-      <p class="sc-body limits-after">The dashboard marks these results as paused rather than guessing.</p>
+    </div>
+  </section>
+
+  <!-- 9. What we would do better. -->
+  <section id="next" class="chapter ground-mist" data-chapter="next">
+    <div class="sc-wrap problems-wrap">
+      <div class="sc-stack" data-sc-in>
+        <p class="chap-no">Chapter 9</p>
+        <h2 class="sc-display sc-display--md">What we would do better next</h2>
+        <p class="sc-lede">Each step answers one of the problems, and each one makes a hypothesis testable.</p>
+      </div>
+      <ol class="limits" data-sc-in data-sc-stagger="70">
+        <li><strong>Load river water quality.</strong> BOD, dissolved oxygen, ammonia and the River Pollution Index from the Ministry of Environment's river stations, to test pollution in the river and not only underground.</li>
+        <li><strong>Study storm by storm.</strong> Peak flow for each millimetre of rain, for every big storm, set against the built-up area of that year. This is a fairer test of H1 than monthly averages.</li>
+        <li><strong>Find a downstream gauge.</strong> Add the newer water-level stations near the city, and ask the WRA what changed at 新市 in 2006.</li>
+        <li><strong>Compare like with like.</strong> Use the same wells in the same season, and add sewer connection rates by district to separate city sewage from natural ammonia (H2).</li>
+        <li><strong>Add the other causes.</strong> Typhoon events, detention ponds and river engineering works, so a change is not blamed on the city by mistake.</li>
+      </ol>
     </div>
   </section>
 
@@ -176,7 +279,7 @@
 <!-- Colophon: small type, the dashboard link set as running text. -->
 <footer class="colophon ground-night" data-chapter="colophon">
   <div class="sc-wrap colophon-grid">
-    <p class="colophon-lead">Every number on this page, with its formula, its sources and its limits, is one click away: <a class="run-link" href="dashboard.html">Open the dashboard</a>. The cleaned data and the code are free to reuse on <a href="https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river">GitHub</a>.</p>
+    <p class="colophon-lead">Thank you for listening. Every number on this page, with its formula, its sources and its limits, is one click away: <a class="run-link" href="dashboard.html">Open the dashboard</a>. The cleaned data and the code are free to reuse on <a href="https://github.com/Vickydatasciencejourney/effect-of-urbanization-on-yanshui-river">GitHub</a>.</p>
     <div>
       <h2 class="sc-label">Sources</h2>
       <ul class="sources" id="sources">

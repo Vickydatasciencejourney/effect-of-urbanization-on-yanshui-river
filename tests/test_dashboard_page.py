@@ -136,3 +136,10 @@ def test_every_website_file_is_served_as_saved(page):
         content, kind = make_file(page, name)
         assert content == (PAGE_FOLDER / name).read_bytes() and kind
     assert make_file(page, "og.png")[1] == "image/png"
+
+
+def test_groundwater_file_compares_the_same_wells(page):
+    data = json.loads(make_file(page, "data/groundwater.json")[0])
+    assert set(data) == {"periods", "ammonia", "chloride", "chloride_by_year"}
+    for well in data["ammonia"] + data["chloride"]:
+        assert well["early"] is not None and well["late"] is not None

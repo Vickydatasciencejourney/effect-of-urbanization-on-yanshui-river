@@ -172,6 +172,57 @@ svg text { font-family: var(--sc-font-text); }
 .colophon h2 { margin: 0 0 var(--sc-3); }
 .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
 
+
+/* chapter 1: the plan */
+.plan-wrap { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.plan-head { max-width: 48rem; }
+.plan-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.plan-h3 { margin: 0; font-family: var(--sc-font-display); font-weight: 500; font-size: var(--sc-t-xl); line-height: 1.15; letter-spacing: var(--sc-track-snug); }
+.hyp, .steps-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sc-4); }
+.hyp li, .steps-list li { color: var(--sc-ink-soft); max-width: 52ch; padding-top: var(--sc-3); border-top: 1px solid var(--sc-hairline); }
+.hyp b, .steps-list b { color: var(--sc-ink); font-weight: 600; }
+.steps-list { counter-reset: st; }
+.steps-list li { counter-increment: st; }
+.steps-list li::before { content: counter(st) ". "; color: var(--sc-accent); font-weight: 700; }
+.folio-keys { margin: 0; font-size: .78rem; line-height: 1.4; margin-top: auto; }
+.folio-keys + .folio-cta { margin-top: 0; }
+
+/* chapter 6: groundwater */
+.ground-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.ground-salt { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: var(--sc-6); }
+.fig-ammonia svg, .fig-salt svg { width: 100%; height: auto; overflow: visible; }
+.dumb-line { stroke: color-mix(in oklab, var(--ink-light) 30%, transparent); stroke-width: 1.5; }
+.dot-early { fill: #8a9b94; }
+.dot-late { fill: var(--built-light); }
+.limit-line { stroke: var(--built-light); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.limit-label { font-size: 12px; fill: var(--built-light); font-weight: 600; }
+.row-label { font-size: 12.5px; fill: var(--ink-soft-light); }
+.bar-salt { fill: #5c7f8f; }
+.bar-salt.few { fill: var(--built-light); }
+.key--early { background: #8a9b94; border-radius: 50%; }
+.key--late { background: var(--built-light); border-radius: 50%; margin-left: .8em; }
+
+/* chapter 7: verdicts */
+.found-head { max-width: 48rem; }
+.verdicts { margin: var(--sc-7) 0 0; display: grid; gap: 0; }
+.verdicts > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: var(--sc-5); padding: var(--sc-5) 0; border-top: 1px solid var(--sc-hairline-strong); align-items: baseline; }
+.verdicts dt { font-family: var(--sc-font-display); font-size: var(--sc-t-lg); }
+.verdicts dd { margin: 0; color: var(--sc-ink-soft); max-width: 60ch; }
+.hyp-tag { font-family: var(--sc-font-text); font-size: var(--sc-t-sm); font-weight: 700; color: var(--sc-accent); margin-right: .4rem; }
+.verdict { font-weight: 700; }
+.verdict--open { color: #8a5a00 !important; }
+.verdict--part { color: var(--built-light) !important; }
+.verdict--yes { color: var(--accent-light) !important; }
+
+/* chapters 8 and 9 */
+.problems-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+
+@media (max-width: 1000px) {
+  .plan-cols, .ground-wrap, .ground-salt, .problems-wrap { grid-template-columns: minmax(0, 1fr); }
+  .verdicts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sc-2); }
+  .folio-keys { display: none; }
+}
+
 /* ----------------------------------------------------------------- phones */
 @media (max-width: 1000px) {
   :root { --folio-w: 0px; }

@@ -37,7 +37,7 @@ TABLES = ["observations", "stations", "parameters", "sources", "basin_monthly_ra
 PAGE_FILES = ["index.html", "dashboard.html", "styles.css", "app.js", "story.css", "story.js",
               "scrollcraft.css", "scrollcraft.js", "robots.txt", "sitemap.xml", "og.png", "config.json",
               "data/stations.csv", "data/observations.csv", "data/terrain_grid.json", "data/river_line.json",
-              "data/basin_outline.json", "data/basin.json", "data/overlays.json"]
+              "data/basin_outline.json", "data/basin.json", "data/overlays.json", "data/groundwater.json"]
 
 
 def share_database(config, target):

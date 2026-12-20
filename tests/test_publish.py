@@ -62,7 +62,7 @@ def test_nothing_private_is_in_the_shared_files():
     private = re.compile(r"/Users/|@gs\.|Downloads/|(?:api_key|token|password)=(?!…|\*)[A-Za-z0-9]", re.I)
     for folder in (SHARED, PROJECT_ROOT / "docs"):
         for path in folder.rglob("*"):
-            if path.is_file() and "raw" not in path.parts and path.suffix not in (".sqlite", ""):
+            if path.is_file() and "raw" not in path.parts and path.suffix not in (".sqlite", ".png", ""):
                 found = private.search(path.read_text(encoding="utf-8-sig"))
                 assert not found, f"{path.name}: {found and found.group()}"
 

@@ -152,6 +152,45 @@ def basin_json(conn, config):
     }
 
 
+EARLY, LATE = (1999, 2010), (2016, 2025)               # the two periods the story page compares
+
+
+def groundwater_json(conn):
+    """Groundwater for the story page: the same wells early and late, and the yearly trap.
+
+    A yearly median mixes whichever wells were sampled that year. Later years sampled fewer,
+    mostly coastal wells, so the median jumps although single wells hardly changed. The page
+    shows both, which is why it gets them side by side.
+    """
+    def median(values):
+        return float(np.median(values)) if values else None
+
+    rows = conn.execute("SELECT well_id, site, well_depth_m, CAST(substr(sample_date, 1, 4) AS INTEGER), substance,"
+                        " value FROM groundwater_quality WHERE qc_flag = 'ok' AND value IS NOT NULL"
+                        " AND substance IN ('ammonia', 'chloride') ORDER BY well_id").fetchall()
+    wells, yearly = {}, {}
+    for well, site, depth, year, substance, value in rows:
+        entry = wells.setdefault((substance, well), {"well": well, "site": site, "depth_m": depth,
+                                                      "early": [], "late": [], "years": []})
+        entry["years"].append(year)
+        for name, (first, last) in (("early", EARLY), ("late", LATE)):
+            if first <= year <= last:
+                entry[name].append(value)
+        if substance == "chloride":
+            yearly.setdefault(year, {}).setdefault(well, []).append(value)
+    out = {"periods": {"early": list(EARLY), "late": list(LATE)}, "ammonia": [], "chloride": [],
+           "chloride_by_year": []}
+    for (substance, _), entry in sorted(wells.items(), key=lambda item: (item[0][0], item[1]["site"], item[1]["well"])):
+        if entry["early"] and entry["late"]:
+            out[substance].append({"well": entry["well"], "site": entry["site"], "depth_m": entry["depth_m"],
+                                   "early": median(entry["early"]), "late": median(entry["late"]),
+                                   "first_year": min(entry["years"]), "last_year": max(entry["years"])})
+    for year in sorted(yearly):
+        per_well = [median(values) for values in yearly[year].values()]
+        out["chloride_by_year"].append({"year": year, "median": median(per_well), "wells": len(per_well)})
+    return out
+
+
 def page_config(conn, config):
     """The design's config.json, with the basin facts filled in from the database."""
     page = json.loads((PAGE_FOLDER / "config.json").read_text(encoding="utf-8"))
@@ -186,6 +225,7 @@ def make_file(config, name):
     makers = {"data/terrain_grid.json": lambda conn: terrain_grid(config),
               "data/river_line.json": lambda conn: _layers(config)["rivers"],
               "data/basin.json": lambda conn: basin_json(conn, config),
+              "data/groundwater.json": lambda conn: groundwater_json(conn),
               "config.json": lambda conn: page_config(conn, config)}
     if name not in makers and name != "data/observations.csv":
         return None

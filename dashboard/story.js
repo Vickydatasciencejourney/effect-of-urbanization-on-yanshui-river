@@ -117,7 +117,8 @@
     text(svg, sea[0] + 4, sea[1], "Taiwan Strait", "sea", "start");
   }
 
-  /* ------------------------------------------------- chapter 2: the city */
+  /* ------------------------------------------------- chapter 3: the city */
+  var cityStep = function () { return false; };
   function drawCity(outline, overlays, built) {
     var canvas = $("cityCanvas"), ctx = canvas.getContext("2d");
     var years = Object.keys((overlays && overlays.built_up) || {}).map(Number).sort();
@@ -178,14 +179,24 @@
       return [B[i][1] + (B[i + 1][1] - B[i][1]) * t, B[i][2] + (B[i + 1][2] - B[i][2]) * t];
     }
     var section = $("city"), P0 = 0.06, P1 = 0.9;
+    function goYear(i) {
+      var p = P0 + (P1 - P0) * i / (years.length - 1);
+      var top = section.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + p * (section.offsetHeight - innerHeight), behavior: reduce ? "auto" : "smooth" });
+    }
+    // For presenting: inside this chapter the arrow keys step through the ten maps first.
+    cityStep = function (dir) {
+      var r = section.getBoundingClientRect();
+      if (r.top > 2 || r.bottom < innerHeight - 2 || last < 0) return false;
+      var next = dir > 0 ? Math.floor(last + 0.01) + 1 : Math.ceil(last - 0.01) - 1;
+      if (next < 0 || next > years.length - 1) return false;
+      goYear(next);
+      return true;
+    };
     years.forEach(function (y, i) {
       var li = document.createElement("li"), btn = document.createElement("button");
       btn.type = "button"; btn.textContent = y;
-      btn.addEventListener("click", function () {
-        var p = P0 + (P1 - P0) * i / (years.length - 1);
-        var top = section.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: top + p * (section.offsetHeight - innerHeight), behavior: reduce ? "auto" : "smooth" });
-      });
+      btn.addEventListener("click", function () { goYear(i); });
       li.appendChild(btn); rail.appendChild(li); buttons.push(btn);
     });
 
@@ -260,7 +271,63 @@
     rising(svg);
   }
 
-  Promise.all([load("data/basin_outline.json"), load("data/river_line.json"), load("data/overlays.json"), load("data/basin.json")])
+  /* ---------------------------------------------- chapter 6: groundwater */
+  function logScale(min, max, from, to) {
+    var a = Math.log10(min), b = Math.log10(max);
+    return function (v) { return from + (to - from) * (Math.log10(Math.max(v, min)) - a) / (b - a); };
+  }
+  function drawAmmonia(wells, limit) {
+    var svg = $("ammoniaSvg"), W = 640, left = 150, right = 630, top = 26, rowH = 15;
+    wells = wells.slice().sort(function (a, b) { return b.late - a.late; });
+    var H = top + wells.length * rowH + 30;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var x = logScale(0.05, 100, left, right), bottom = top + wells.length * rowH;
+    [0.1, 1, 10, 100].forEach(function (v) {
+      el("line", { x1: x(v), x2: x(v), y1: top - 6, y2: bottom, "class": "gridline" }, svg);
+      text(svg, x(v), bottom + 18, v + " mg/L", "axis-label");
+    });
+    el("line", { x1: x(limit), x2: x(limit), y1: top - 14, y2: bottom, "class": "limit-line" }, svg);
+    text(svg, x(limit) + 6, top - 8, "Limit " + limit + " mg/L", "limit-label", "start");
+    wells.forEach(function (w, i) {
+      var y = top + i * rowH + rowH / 2;
+      text(svg, left - 10, y + 4, w.site + " " + Math.round(w.depth_m) + " m", "row-label", "end");
+      el("line", { x1: x(w.early), x2: x(w.late), y1: y, y2: y, "class": "dumb-line" }, svg);
+      el("circle", { cx: x(w.early), cy: y, r: 3.6, "class": "dot-early" }, svg);
+      el("circle", { cx: x(w.late), cy: y, r: 4.2, "class": "dot-late" }, svg);
+    });
+  }
+  function drawSalt(byYear) {
+    var svg = $("saltSvg"), W = 640, bottom = 240, top = 20, bw = W / byYear.length;
+    var y = logScale(10, 50000, bottom, top);
+    [10, 100, 1000, 10000].forEach(function (v) {
+      el("line", { x1: 0, x2: W, y1: y(v), y2: y(v), "class": "gridline" }, svg);
+      text(svg, 0, y(v) - 4, v.toLocaleString("en") + " mg/L", "axis-label", "start");
+    });
+    byYear.forEach(function (d, i) {
+      var h = bottom - y(d.median), x = i * bw + bw * 0.18;
+      el("rect", { x: x, y: bottom - h, width: bw * 0.64, height: h, rx: 2, "class": "bar-salt" + (d.wells < 10 ? " few" : "") }, svg);
+      text(svg, x + bw * 0.32, bottom + 18, "'" + String(d.year).slice(2), "axis-label");
+      text(svg, x + bw * 0.32, bottom + 36, d.wells, "row-label");
+    });
+    text(svg, 0, bottom + 56, "Wells sampled: under 10 shown in red", "row-label", "start");
+  }
+
+  /* ------------------------------------------------- presenting with keys */
+  var KEYS = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+  addEventListener("keydown", function (e) {
+    var dir = KEYS[e.key];
+    if (!dir || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    e.preventDefault();
+    if (cityStep(dir)) return;
+    var tops = parts.map(function (p) { return p.getBoundingClientRect().top; });
+    var target = null;
+    if (dir > 0) { for (var i = 0; i < tops.length; i++) if (tops[i] > 4) { target = parts[i]; break; } }
+    else { for (var j = tops.length - 1; j >= 0; j--) if (tops[j] < -4) { target = parts[j]; break; } }
+    if (target) scrollTo({ top: target.getBoundingClientRect().top + scrollY, behavior: reduce ? "auto" : "smooth" });
+  });
+
+  Promise.all([load("data/basin_outline.json"), load("data/river_line.json"), load("data/overlays.json"), load("data/basin.json"), load("data/groundwater.json")])
     .then(function (got) {
       var outline = got[0], rivers = got[1], overlays = got[2], basin = got[3], results = basin && basin.results;
       var rain = series(results, "rain_mean_by_calendar_month"), flow = series(results, "q_by_calendar_month");
@@ -268,6 +335,9 @@
       drawRain(rain ? rain.values : FALLBACK.rain);
       drawPair(rain ? rain.values : FALLBACK.rain, flow ? flow.values : FALLBACK.flow);
       drawFloods(floods || FALLBACK.floods);
+      var ground = got[4];
+      if (ground) { drawAmmonia(ground.ammonia, 0.25); drawSalt(ground.chloride_by_year); }
+      else $("ammoniaSvg").closest("figure").querySelector("figcaption").textContent = "The groundwater chart could not be loaded. Open the dashboard to see the readings.";
       if (outline) drawBasin(outline, rivers);
       if (outline && overlays && overlays.built_up) drawCity(outline, overlays, basin && basin.built_up);
       else $("cityCanvas").closest("figure").querySelector("figcaption").textContent = "The map could not be loaded. Open the dashboard to see it.";
