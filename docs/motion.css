@@ -1,0 +1,151 @@
+/* Motion and photo layer for the presentation.
+   Real photos of the Yanshui River and Tainan (Wikimedia Commons, credited under each one),
+   plus animation: a moving hero, photos that open as they arrive, flowing water, falling rain,
+   numbers that count up, and a progress bar. Everything calms down under prefers-reduced-motion. */
+
+/* ------------------------------------------------------------ progress bar */
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 80; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(var(--prog, 0));
+  background: linear-gradient(90deg, var(--accent-dark), var(--rain-dark) 55%, var(--built)); }
+
+/* -------------------------------------------------------------- the hero */
+.title-page.has-photo { position: relative; overflow: hidden; isolation: isolate; color: var(--ink-dark); }
+.hero-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 55%;
+  animation: kenburns 26s ease-in-out infinite alternate; }
+.hero-photo::after { content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgb(11 21 19 / .35) 0%, rgb(11 21 19 / .15) 35%, rgb(11 21 19 / .78) 78%, var(--night) 100%),
+    linear-gradient(90deg, rgb(11 21 19 / .55) 0%, transparent 60%); }
+@keyframes kenburns { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.18) translate3d(-2%, -1.5%, 0); } }
+
+.title-page.has-photo .title-h1 { color: #fff; text-shadow: 0 2px 30px rgb(0 0 0 / .35); }
+.title-page.has-photo .title-h1 em { color: var(--accent-dark); }
+.title-page.has-photo .sc-lede, .title-page.has-photo .soft { color: #d6e2dd; }
+.title-page.has-photo .sc-label { color: var(--accent-dark); }
+
+/* the headline arrives word by word */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .w > span { display: inline-block; transform: translate3d(0, 105%, 0); transition: transform 900ms cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 55ms); }
+.split.go .w > span { transform: none; }
+
+/* animated water at the foot of the hero */
+.hero-waves { position: absolute; left: 0; right: 0; bottom: -2px; height: clamp(70px, 12vh, 130px); z-index: -1; pointer-events: none; }
+.hero-waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
+.hero-waves .wv1 { animation: drift 14s linear infinite; opacity: .55; }
+.hero-waves .wv2 { animation: drift 22s linear infinite reverse; opacity: .35; }
+.hero-waves .wv3 { animation: drift 9s linear infinite; opacity: .9; }
+@keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* the four numbers under the title */
+.hero-stats { list-style: none; margin: var(--sc-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); max-width: 58rem; }
+.hero-stats li { padding: .9rem 1rem; border-radius: 12px; background: rgb(11 21 19 / .42); border: 1px solid rgb(230 238 234 / .16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform 220ms var(--sc-ease-out), border-color 220ms var(--sc-ease-out); }
+@media (hover: hover) and (pointer: fine) { .hero-stats li:hover { transform: translateY(-3px); border-color: rgb(103 211 169 / .55); } }
+.hero-stats b { display: block; font-family: var(--sc-font-display); font-weight: 500; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); line-height: 1.05; color: #fff; font-variant-numeric: tabular-nums; }
+.hero-stats span { font-size: var(--sc-t-xs); color: #c3d3cc; }
+.hero-credit { position: absolute; right: 1rem; bottom: .6rem; z-index: 2; margin: 0; font-size: .7rem; color: rgb(230 238 234 / .7); }
+.hero-credit a { color: inherit; }
+.scroll-cue { display: inline-flex; align-items: center; gap: .5rem; margin-top: var(--sc-5); font-size: var(--sc-t-xs); color: #c3d3cc; }
+.scroll-cue i { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; position: relative; }
+.scroll-cue i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: currentColor; animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+
+/* --------------------------------------------------------- photo bands */
+.photo-band { margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
+.photo-frame { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 21 / 8; background: #1a2622;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45);
+  clip-path: inset(12% 8% 12% 8% round 16px); transition: clip-path 1200ms cubic-bezier(.2, .8, .2, 1); }
+.photo-band.open .photo-frame { clip-path: inset(0 0 0 0 round 16px); }
+.photo-frame img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover;
+  transform: translate3d(0, calc(var(--py, 0) * 1px), 0) scale(1.12); transition: scale 1400ms cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.photo-band.open .photo-frame img { scale: .9; }
+.photo-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / .45)); pointer-events: none; }
+.photo-tag { position: absolute; left: 1rem; bottom: .9rem; z-index: 3; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .4rem .75rem; border-radius: 999px; font-size: var(--sc-t-xs); font-weight: 600; color: #fff;
+  background: rgb(11 21 19 / .55); border: 1px solid rgb(255 255 255 / .2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(10px); transition: opacity 600ms 700ms var(--sc-ease-out), transform 600ms 700ms var(--sc-ease-out); }
+.photo-band.open .photo-tag { opacity: 1; transform: none; }
+.photo-tag svg { width: 14px; height: 14px; fill: var(--accent-dark); }
+.photo-band figcaption .credit { opacity: .8; }
+.photo-band figcaption a { color: inherit; }
+.photo-frame--tall { aspect-ratio: 16 / 9; }
+
+/* rain falling over the dry-river photo */
+.rainfall { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.rainfall i { position: absolute; top: -20%; width: 1.5px; height: 18%; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgb(200 225 255 / .85));
+  animation: fall linear infinite; animation-duration: var(--d); animation-delay: var(--dl); left: var(--x); opacity: var(--o); }
+@keyframes fall { to { transform: translate3d(-40px, 700%, 0); } }
+
+/* shimmering current over the river photo */
+.current { position: absolute; inset: auto 0 0 0; height: 40%; z-index: 2; pointer-events: none; }
+.current svg { width: 200%; height: 100%; animation: drift 7s linear infinite; }
+
+/* --------------------------------------------- city interlude (full-bleed) */
+.interlude { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; isolation: isolate; color: #fff; }
+.interlude .hero-photo img { animation-duration: 30s; }
+.interlude .hero-photo::after { background: linear-gradient(90deg, rgb(11 21 19 / .85) 0%, rgb(11 21 19 / .45) 55%, rgb(11 21 19 / .2) 100%), linear-gradient(0deg, var(--night), transparent 30%); }
+.interlude-inner { padding: 0 var(--sc-gutter); max-width: 60rem; }
+.interlude .big-years { font-family: var(--sc-font-display); font-size: clamp(3.5rem, 2rem + 8vw, 9rem); line-height: .9; letter-spacing: -0.04em; margin: 0; font-variant-numeric: tabular-nums; }
+.interlude .big-years .arrow { color: var(--built); display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(.12em); } }
+.interlude .sc-lede { color: #d6e2dd; max-width: 40ch; }
+.interlude .double { color: var(--built); }
+
+/* ------------------------------------------------ livelier existing parts */
+.chapter h2.split { max-width: 20ch; }
+.chap-no { display: inline-flex; align-items: center; gap: .6rem; }
+.chap-no::after { content: ""; height: 2px; width: 0; background: currentColor; transition: width 900ms 200ms cubic-bezier(.2, .8, .2, 1); }
+.sc-in .chap-no::after, .chap-no.sc-in::after, .go-line .chap-no::after { width: 3.5rem; }
+
+.hyp li, .steps-list li, .limits li { transition: transform 260ms var(--sc-ease-out), background-color 260ms var(--sc-ease-out); border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .hyp li:hover, .steps-list li:hover, .limits li:hover { transform: translateX(6px); background: color-mix(in oklab, var(--sc-accent) 7%, transparent); }
+}
+.verdicts > div { position: relative; padding-left: 1.1rem; }
+.verdicts > div::before { content: ""; position: absolute; left: 0; top: var(--sc-5); bottom: var(--sc-5); width: 4px; border-radius: 4px;
+  background: var(--vc, var(--accent-light)); transform: scaleY(0); transform-origin: top; transition: transform 800ms 250ms cubic-bezier(.2, .8, .2, 1); }
+.verdicts > div.sc-in::before { transform: none; }
+.verdicts > div:nth-child(1) { --vc: #8a5a00; }
+.verdicts > div:nth-child(2), .verdicts > div:nth-child(3) { --vc: var(--built-light); }
+.verdicts > div:nth-child(4) { --vc: var(--accent-light); }
+.verdicts > div.sc-in .verdict { animation: pop 700ms 350ms cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.verdict { display: inline-block; transform-origin: left center; }
+
+/* basin outline: the river glows along its course */
+.basin-art .main-flow { fill: none; stroke: #bfe0ff; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 14; animation: flowdash 1.4s linear infinite; }
+@keyframes flowdash { to { stroke-dashoffset: -32; } }
+
+@media (max-width: 1000px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-frame { aspect-ratio: 16 / 9; }
+}
+
+/* ------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img, .hero-waves svg, .scroll-cue i::after, .rainfall, .current svg, .interlude .big-years .arrow, .basin-art .main-flow { animation: none !important; }
+  .rainfall { display: none; }
+  .split .w > span { transform: none; transition: none; }
+  .photo-frame { clip-path: none; transition: none; }
+  .photo-frame img { transform: none; scale: 1; transition: none; }
+  .photo-tag { opacity: 1; transform: none; transition: none; }
+  .progress { display: none; }
+  .verdicts > div::before { transform: none; transition: none; }
+  .verdicts > div.sc-in .verdict { animation: none; }
+  .chap-no::after { width: 3.5rem; transition: none; }
+}
+
+/* layout fixes: photos sit under each chapter's heading, so every slide opens with its title */
+.photo-band { margin: clamp(1.25rem, 3vw, 2rem) 0 0; }
+.photo-frame { aspect-ratio: 21 / 7; }
+.photo-band--side .photo-frame { aspect-ratio: 16 / 10; }
+.photo-band--side { max-width: 36rem; }
+.found-head + .photo-band, .river-head + .photo-band { margin-bottom: clamp(1rem, 3vw, 2rem); }
+.interlude { padding-left: var(--folio-w); }
+@media (max-width: 760px) {
+  .title-page.has-photo .title-inner { padding-top: 5rem; }
+  .photo-frame { aspect-ratio: 16 / 9; }
+  .hero-credit { position: static; padding: 0 var(--sc-gutter) 1rem; }
+}

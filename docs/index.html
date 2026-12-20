@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="motion.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,23 +67,46 @@
 <main id="top">
 
   <!-- Title page: type on paper, no media above the fold. -->
-  <header class="title-page ground-paper" data-chapter="title">
+  <header class="title-page ground-night has-photo" data-chapter="title">
+    <div class="hero-photo" aria-hidden="true"><img src="photos/hero-river-mouth.jpg" alt="" fetchpriority="high"></div>
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wv1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1600 100 1800 60 S2200 20 2400 60 V120 H0Z" fill="#1d5f4c"/></svg>
+      <svg class="wv2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70 C300 40 500 110 800 70 S1300 40 1600 70 S2100 110 2400 70 V120 H0Z" fill="#2f7fb8"/></svg>
+      <svg class="wv3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 90 C200 70 400 110 600 90 S1000 70 1200 90 S1600 110 1800 90 S2200 70 2400 90 V120 H0Z" fill="#0b1513"/></svg>
+    </div>
     <div class="title-inner sc-stack" data-sc-in data-sc-stagger="70">
       <p class="sc-label">Tainan, Taiwan · 1975 to 2025</p>
       <h1 class="sc-display title-h1">Tainan's city doubled. What did the <em>Yanshui River</em> do?</h1>
       <p class="sc-lede">A field report on 404 km² of river basin, built from open government and satellite data.</p>
       <p class="title-links"><a class="run-link" href="dashboard.html">Open the dashboard</a> <span class="soft">or read the nine short chapters below.</span></p>
+      <ul class="hero-stats">
+        <li><b data-count="404.5">404.5</b><span>km² of river basin</span></li>
+        <li><b data-count="989" data-post="k">989k</b><span>people in the basin, 2020</span></li>
+        <li><b data-count="2.1" data-post="×">2.1×</b><span>built-up land, 1975 to 2020</span></li>
+        <li><b data-count="694">694</b><span>m³/s on the river's worst day</span></li>
+      </ul>
+      <p class="scroll-cue" aria-hidden="true"><i></i> Scroll, or press →</p>
     </div>
+    <p class="hero-credit">Photo: the Yanshui River mouth at Sicao Bridge. Guanting Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E8%8D%89%E5%A4%A7%E6%A9%8B%E3%80%81%E5%8F%B0%E6%B1%9F%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E3%80%81%E9%B9%BD%E6%B0%B4%E6%BA%AA.jpg">Wikimedia Commons</a>.</p>
   </header>
 
   <!-- 1. The plan: what the project asks, what we expected, how we worked. -->
   <section id="plan" class="chapter ground-night" data-chapter="plan">
     <div class="sc-wrap plan-wrap">
+
       <div class="plan-head sc-stack" data-sc-in data-sc-stagger="60">
         <p class="chap-no">Chapter 1</p>
         <h2 class="sc-display sc-display--md">What we set out to do</h2>
         <p class="sc-lede">For fifty years Tainan has built over farmland. We asked whether that changed how the Yanshui River, and the water under the ground, behave.</p>
       </div>
+      <figure class="photo-band">
+        <div class="photo-frame">
+          <img src="photos/plan-anping.jpg" alt="The Yanshui River at Anping, with Tainan's high-rises on the far bank" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Anping, near the river mouth</span>
+        </div>
+        <figcaption>The Yanshui River at Anping, near the sea. The city's towers already line the far bank. <span class="credit">Photo: Tze Chiang Hao, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yanshuei_River_from_Anping_Tree_House_01.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       <div class="plan-cols">
         <div class="sc-stack" data-sc-in>
           <h3 class="plan-h3">Our three hypotheses</h3>
@@ -109,11 +133,20 @@
   <!-- 2. The basin: calm. The outline draws itself as you arrive. -->
   <section id="basin" class="chapter ground-mist" data-chapter="basin" data-sc-act="flow">
     <div class="spread spread--basin sc-wrap">
+
       <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
         <p class="chap-no">Chapter 2</p>
         <h2 class="sc-display sc-display--md">One river, a flat delta, a million people</h2>
         <p class="sc-body">The Yanshui River (鹽水溪) drains <strong>404.5 km²</strong> of Tainan, from the hills of Xinhua and Zuozhen down to the sea at Anping. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m.</p>
         <p class="sc-body">About <strong>989 thousand people</strong> lived in the basin in 2020, up from 708 thousand in 1975. Most of that growth came before 1985.</p>
+      <figure class="photo-band photo-band--side">
+        <div class="photo-frame">
+          <img src="photos/basin-xinshi.jpg" alt="Aerial view at sunset of the Yanshui River winding through farmland in Xinshi District" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Xinshi · home of the 新市 river gauge</span>
+        </div>
+        <figcaption>The river in Xinshi, upstream. This is where our only long flow record is measured. <span class="credit">Photo: Guanting Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E6%B5%81%E7%B6%93%E5%8F%B0%E5%8D%97%E5%B8%82%E6%96%B0%E5%B8%82%E5%8D%80%E7%9A%84%E9%B9%BD%E6%B0%B4%E6%BA%AA.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       </div>
       <figure class="col-fig fig-basin">
         <div class="basin-art" data-sc-reveal="up" data-sc-reveal-at="0.12 0.48">
@@ -124,6 +157,17 @@
         <figcaption>The basin outline (WRA) and its streams. The main river is drawn darker.</figcaption>
       </figure>
     </div>
+  </section>
+
+  <!-- City interlude: a real skyline before the satellite maps. -->
+  <section class="interlude ground-night" data-chapter="city" aria-label="The city grows">
+    <div class="hero-photo" aria-hidden="true"><img src="photos/city-skyline.jpg" alt="" loading="lazy"></div>
+    <div class="interlude-inner sc-stack" data-sc-in data-sc-stagger="90">
+      <p class="chap-no">Chapter 3 · The city</p>
+      <p class="big-years">1975 <span class="arrow">→</span> 2020</p>
+      <p class="sc-lede">Built-up land in the basin went from <strong data-count="28.6">28.6</strong> km² to <strong data-count="59.0">59.0</strong> km². The city <span class="double">doubled</span>. Scroll on to watch it happen on the satellite maps.</p>
+    </div>
+    <p class="hero-credit">Photo: Tainan skyline, 2011. Coben Liao, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tainan_skyline_2011.jpg">Wikimedia Commons</a>.</p>
   </section>
 
   <!-- 2. The city: the peak. The stage holds while scroll moves through 45 years. -->
@@ -147,6 +191,7 @@
   <!-- 3. The rain: steady, then tension. A wipe, then one figure lands. -->
   <section id="rain" class="chapter ground-paper" data-chapter="rain" data-sc-act="flow">
     <div class="spread spread--rain sc-wrap">
+
       <figure class="col-fig fig-rain">
         <div data-sc-reveal="right" data-sc-reveal-at="0.16 0.5">
           <svg id="rainSvg" viewBox="0 0 640 320" role="img" aria-labelledby="rainTitle">
@@ -160,6 +205,15 @@
         <h2 class="sc-display sc-display--md">Two thirds of the year's rain falls in three months</h2>
         <p class="sc-body">A typical year brings <strong>1,517 mm</strong> of rain to the basin. June, July and August alone bring 1,036 mm of it. From October to April the land is close to dry.</p>
         <p class="sc-body">Yearly rain has risen by about 101 mm per decade since 1960. That trend is fragile: start the count in 1970 instead and it is no longer clear (p = 0.16). Air temperature rose 0.14 °C per decade, and that trend holds either way.</p>
+      <figure class="photo-band photo-band--side">
+        <div class="photo-frame">
+          <img src="photos/rain-sandbar.jpg" alt="Mudflats and sandbars exposed in the Yanshui River under a grey sky" loading="lazy" decoding="async">
+          <div class="rainfall" aria-hidden="true"></div>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Yanshui River at low water</span>
+        </div>
+        <figcaption>When little rain falls the river runs low and its mudflats show. Then three summer months bring two thirds of the year's rain. <span class="credit">Photo: 338km, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%B2%B3%E7%81%98%E6%B2%99%E6%B4%B2_-_panoramio.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       </div>
     </div>
   </section>
@@ -167,11 +221,21 @@
   <!-- 4. The river: unease. Bars rise; the flood counts are shown with their caveat. -->
   <section id="river" class="chapter ground-night" data-chapter="river" data-sc-act="flow">
     <div class="sc-wrap river-wrap">
+
       <div class="river-head sc-stack" data-sc-in data-sc-stagger="60">
         <p class="chap-no">Chapter 5</p>
         <h2 class="sc-display sc-display--md">The river answers in the same month</h2>
         <p class="sc-body">At the 新市 gauge, months that are wetter than usual are also months of higher flow (Spearman 0.77). One month later the link is gone (0.05). On half of all days the river carries less than 2.1 m³/s. On its worst day it carried <strong>694 m³/s</strong>.</p>
       </div>
+      <figure class="photo-band">
+        <div class="photo-frame">
+          <img src="photos/river-mouth.jpg" alt="Choppy water and concrete wave breakers at the Yanshui River mouth, with Sicao Bridge behind" loading="lazy" decoding="async">
+          <div class="current" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q75 24 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30" fill="none" stroke="rgba(220,240,255,.28)" stroke-width="1.2"/><path d="M0 45 Q100 40 200 45 T400 45 T600 45 T800 45 T1000 45 T1200 45" fill="none" stroke="rgba(220,240,255,.18)" stroke-width="1"/></svg></div>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>The river mouth at Anping</span>
+        </div>
+        <figcaption>Everything the basin drains leaves here, at the mouth near Anping. <span class="credit">Photo: 338km, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%BA%AA%E5%87%BA%E6%B5%B7%E5%8F%A3_-_panoramio.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       <div class="river-figs">
         <figure class="fig-pair">
           <svg id="pairSvg" viewBox="0 0 640 300" role="img" aria-labelledby="pairTitle">
@@ -192,11 +256,20 @@
   <!-- 6. Groundwater: the water under the city. -->
   <section id="ground" class="chapter ground-mist" data-chapter="ground">
     <div class="sc-wrap ground-wrap">
+
       <div class="ground-head sc-stack" data-sc-in data-sc-stagger="60">
         <p class="chap-no">Chapter 6</p>
         <h2 class="sc-display sc-display--md">Under the city, the groundwater is high in ammonia</h2>
         <p class="sc-body">Ammonia comes from sewage, manure and fertiliser, and can also occur naturally in old coastal sediments. Taiwan's groundwater monitoring standard is <strong>0.25 mg/L</strong>. Of 401 checked samples from 44 wells in the basin, <strong>370 were above it</strong>.</p>
         <p class="sc-body">We compared each well with itself: before 2010 against after 2016. In 34 of the 37 wells ammonia is still above the limit, and most changed little. So the water is polluted, but we see no basin-wide rise as the city grew.</p>
+      <figure class="photo-band photo-band--side">
+        <div class="photo-frame">
+          <img src="photos/ground-taijiang.jpg" alt="Mangroves of Taijiang National Park across the Yanshui River, seen from an Anping embankment" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Taijiang wetlands · near the coast</span>
+        </div>
+        <figcaption>Mangroves and wetlands of Taijiang National Park, across the river from Anping. Wells this close to the sea are the saltiest in our records. <span class="credit">Photo: Koika, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Taijiang_National_Park_from_Anping.JPG">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       </div>
       <figure class="fig-ammonia">
         <svg id="ammoniaSvg" viewBox="0 0 640 520" role="img" aria-labelledby="ammoniaTitle">
@@ -223,11 +296,20 @@
   <!-- 7. What we found: each hypothesis against the evidence. -->
   <section id="found" class="chapter ground-paper" data-chapter="found">
     <div class="sc-wrap">
+
       <div class="sc-stack found-head" data-sc-in>
         <p class="chap-no">Chapter 7</p>
         <h2 class="sc-display sc-display--md">What we found, hypothesis by hypothesis</h2>
         <p class="sc-lede">The city clearly grew. Whether it changed the water, the records cannot yet say.</p>
       </div>
+      <figure class="photo-band">
+        <div class="photo-frame">
+          <img src="photos/found-anping.jpg" alt="Aerial view of Anping's waterfront park and high-rise buildings at sunrise" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Anping · the city at the water’s edge</span>
+        </div>
+        <figcaption>Tainan now reaches the coast at Anping. Whether the growing city changed the river is what this chapter answers. <span class="credit">Photo: Guanting17, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tainan_Anping_Skyline_2017.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       <dl class="verdicts" data-sc-in data-sc-stagger="80">
         <div><dt><span class="hyp-tag">H1</span> Faster floods</dt><dd class="verdict verdict--open">Cannot test yet</dd><dd>River flow follows rain in the same month (0.77), but the only long flow record is upstream of most of the city, with just 14 complete years and a possible gauge change in 2006.</dd></div>
         <div><dt><span class="hyp-tag">H2</span> Dirtier groundwater</dt><dd class="verdict verdict--part">Polluted, but no clear rise</dd><dd>Ammonia is above the limit in almost every well, but it was already high around 2000 and most wells changed little. Natural ammonia from the plain's old sediments is possible, and we have no sewer data to separate the two.</dd></div>
@@ -240,10 +322,19 @@
   <!-- 8. Problems we faced. -->
   <section id="problems" class="chapter ground-night" data-chapter="problems">
     <div class="sc-wrap problems-wrap">
+
       <div class="sc-stack" data-sc-in>
         <p class="chap-no">Chapter 8</p>
         <h2 class="sc-display sc-display--md">Problems we faced</h2>
         <p class="sc-lede">Most of the work was not analysis. It was finding out what the data really meant.</p>
+      <figure class="photo-band photo-band--side">
+        <div class="photo-frame">
+          <img src="photos/problems-bridge.jpg" alt="A new elevated railway beside the old tracks during the rebuilding of the Yanshui River rail bridge" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Rebuilding the Yanshui railway bridge</span>
+        </div>
+        <figcaption>River works like this change the river too, and we have no record of them yet. <span class="credit">Photo: 338km, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%A9%8B%E6%94%B9%E5%BB%BA%E5%B7%A5%E7%A8%8B-%E5%9C%9F%E5%BB%BA%E9%83%A8%E4%BB%BD_-_panoramio.jpg">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       </div>
       <ol class="limits" data-sc-in data-sc-stagger="70">
         <li><strong>One river gauge, in the wrong place.</strong> 新市 is the only long flow record. It measures 146 km² upstream, not the 404 km² basin or the city downstream.</li>
@@ -259,10 +350,19 @@
   <!-- 9. What we would do better. -->
   <section id="next" class="chapter ground-mist" data-chapter="next">
     <div class="sc-wrap problems-wrap">
+
       <div class="sc-stack" data-sc-in>
         <p class="chap-no">Chapter 9</p>
         <h2 class="sc-display sc-display--md">What we would do better next</h2>
         <p class="sc-lede">Each step answers one of the problems, and each one makes a hypothesis testable.</p>
+      <figure class="photo-band photo-band--side">
+        <div class="photo-frame">
+          <img src="photos/next-greenway.jpg" alt="A riverside greenway with terraced planting along the Yanshui River" loading="lazy" decoding="async">
+          <span class="photo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Shanhaizhun greenway along the river</span>
+        </div>
+        <figcaption>The river as a place people use. Better data helps keep it that way. <span class="credit">Photo: Outlookxp, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E6%B5%B7%E5%9C%B3%E7%B6%A0%E9%81%93%E4%B8%80%E6%99%AF%EF%BC%8C%E9%B9%BD%E6%B0%B4%E6%BA%AA%E8%88%87%E5%8F%B0%E6%B1%9F%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92.JPG">Wikimedia Commons</a>.</span></figcaption>
+      </figure>
+
       </div>
       <ol class="limits" data-sc-in data-sc-stagger="70">
         <li><strong>Load river water quality.</strong> BOD, dissolved oxygen, ammonia and the River Pollution Index from the Ministry of Environment's river stations, to test pollution in the river and not only underground.</li>
@@ -288,6 +388,7 @@
         <li>European Commission JRC (GHSL): built-up surface and population grids</li>
         <li>NLSC / Ministry of the Interior: land use and township borders</li>
         <li>DGBAS: 2020 census; ESA Copernicus: elevation</li>
+        <li>Photos: Wikimedia Commons contributors, credited under each photo (CC BY and CC BY-SA)</li>
       </ul>
     </div>
     <div>
@@ -299,5 +400,6 @@
 
 <script src="scrollcraft.js"></script>
 <script src="story.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
