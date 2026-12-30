@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="stylesheet" href="proposals.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +43,7 @@
   "isAccessibleForFree": true
 }
 </script>
+<link rel="stylesheet" href="human.css">
 </head>
 <body>
 
@@ -68,27 +71,31 @@
 
   <!-- Title page: type on paper, no media above the fold. -->
   <header class="title-page ground-night has-photo" data-chapter="title">
-    <div class="hero-photo" aria-hidden="true"><img src="photos/hero-river-mouth.jpg" alt="" fetchpriority="high"></div>
-    <div class="hero-waves" aria-hidden="true">
-      <svg class="wv1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1600 100 1800 60 S2200 20 2400 60 V120 H0Z" fill="#1d5f4c"/></svg>
-      <svg class="wv2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70 C300 40 500 110 800 70 S1300 40 1600 70 S2100 110 2400 70 V120 H0Z" fill="#2f7fb8"/></svg>
-      <svg class="wv3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 90 C200 70 400 110 600 90 S1000 70 1200 90 S1600 110 1800 90 S2200 70 2400 90 V120 H0Z" fill="#0b1513"/></svg>
-    </div>
+    <div class="hero-photo" aria-hidden="true"><img src="photos/people-sicao-boat.jpg" alt="" fetchpriority="high"></div>
     <div class="title-inner sc-stack" data-sc-in data-sc-stagger="70">
-      <p class="sc-label">Tainan, Taiwan · 1975 to 2025</p>
       <h1 class="sc-display title-h1">Tainan's city doubled. What did the <em>Yanshui River</em> do?</h1>
-      <p class="sc-lede">A field report on 404 km² of river basin, built from open government and satellite data.</p>
+      <p class="sc-lede">In 2020 about 989,000 people lived in the area we studied. This is what public records say about the water they share.</p>
       <p class="title-links"><a class="run-link" href="dashboard.html">Open the dashboard</a> <span class="soft">or read the nine short chapters below.</span></p>
-      <ul class="hero-stats">
-        <li><b data-count="404.5">404.5</b><span>km² of river basin</span></li>
-        <li><b data-count="989" data-post="k">989k</b><span>people in the basin, 2020</span></li>
-        <li><b data-count="2.1" data-post="×">2.1×</b><span>built-up land, 1975 to 2020</span></li>
-        <li><b data-count="694">694</b><span>m³/s on the river's worst day</span></li>
-      </ul>
       <p class="scroll-cue" aria-hidden="true"><i></i> Scroll, or press →</p>
     </div>
-    <p class="hero-credit">Photo: the Yanshui River mouth at Sicao Bridge. Guanting Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E8%8D%89%E5%A4%A7%E6%A9%8B%E3%80%81%E5%8F%B0%E6%B1%9F%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E3%80%81%E9%B9%BD%E6%B0%B4%E6%BA%AA.jpg">Wikimedia Commons</a>.</p>
+    <p class="hero-credit">Visitors in bamboo hats on a boat at Sicao, near the river mouth, 2016. Photo: LiCheng Shih, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Taiwan_(27399842121).jpg">Wikimedia Commons</a>.</p>
   </header>
+
+  <!-- People first: who lives around this water. -->
+  <section class="chapter lives ground-paper" data-chapter="title" id="people">
+    <div class="sc-wrap">
+      <div class="lives-head sc-stack" data-sc-in>
+        <h2 class="sc-display sc-display--md">Before the numbers, the people</h2>
+        <p class="sc-lede">The basin is home, workplace and road for nearly a million people. These photographs were taken in Anping and Sicao, where the river meets the sea.</p>
+      </div>
+      <div class="lives-wall">
+        <figure><img src="photos/people-oysters.jpg" alt="Workers sit on low stools around a pile of oysters, opening them by hand" width="1024" height="768" loading="lazy" decoding="async"><figcaption><b>Opening oysters by hand</b>Workers on Anping Road, 2017. Food from this coast depends on clean water. <span class="credit">Photo: David Stanley, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Oyster_Shucking_(40950199821).jpg">Wikimedia Commons</a>.</span></figcaption></figure>
+        <figure><img src="photos/people-bridge.jpg" alt="A temple procession and riders on scooters share a crowded bridge with cars" width="1600" height="1067" loading="lazy" decoding="async"><figcaption><b>Sharing the bridge</b>A temple procession meets the traffic on its way to the coast, 2025. <span class="credit">Photo: Sin-siōng, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:S%C3%AC-li%C3%A2n-k%C3%ADng_Ph%C3%B3o-ts%C3%A8-ti%C4%81n_%C3%94ng-s%C3%BBn-tsi%C3%B2-36.jpg">Wikimedia Commons</a>.</span></figcaption></figure>
+        <figure><img src="photos/people-kingboat.jpg" alt="A tall wooden ship with paper sails burns on a beach under a blue sky" width="1600" height="1067" loading="lazy" decoding="async"><figcaption><b>Sending off the king boat</b>Puji Temple (普濟殿) burns its boat on the beach of Yuguang Island, 2025. <span class="credit">Photo: Sin-siōng, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:S%C3%AC-li%C3%A2n-k%C3%ADng_Ph%C3%B3o-ts%C3%A8-ti%C4%81n_%C3%94ng-s%C3%BBn-tsi%C3%B2-81.jpg">Wikimedia Commons</a>.</span></figcaption></figure>
+        <figure><img src="photos/people-ponds.jpg" alt="Fish ponds on both sides of a wide road beside the sea, seen from the air" width="1600" height="900" loading="lazy" decoding="async"><figcaption><b>Fish ponds beside the highway</b>Ponds and houses along Sicao Boulevard. The ground here is low and flat. <span class="credit">Photo: Guanting Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E8%8D%89%E5%A4%A7%E9%81%93_(_%E4%BA%8C_).jpg">Wikimedia Commons</a>.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <!-- 1. The plan: what the project asks, what we expected, how we worked. -->
   <section id="plan" class="chapter ground-night" data-chapter="plan">
@@ -106,6 +113,13 @@
         </div>
         <figcaption>The Yanshui River at Anping, near the sea. The city's towers already line the far bank. <span class="credit">Photo: Tze Chiang Hao, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yanshuei_River_from_Anping_Tree_House_01.jpg">Wikimedia Commons</a>.</span></figcaption>
       </figure>
+
+      <!-- NEW 1A -->
+      <div class="add" id="add-1a" data-sc-in>
+        <p class="add-no">1A</p><h3 class="add-h">The question and the main hypothesis</h3>
+        <blockquote class="add-q"><p>Urbanisation and increasing impervious surfaces within the Yanshui River basin may alter rainfall-runoff responses, increase surface runoff and peak discharge, influence river water levels and potentially increase flood risk.</p><p>However, the strength and direction of these relationships may vary depending on rainfall characteristics, drainage infrastructure, land-use patterns, river engineering and other environmental factors.</p></blockquote>
+        <p class="add-note"><strong>This is a hypothesis, not a result.</strong> An impervious surface is ground that rain cannot soak into, such as a roof or a road. H1 below tests the water-quantity part. H2 and H3 ask what the same growth does to groundwater.</p>
+      </div>
 
       <div class="plan-cols">
         <div class="sc-stack" data-sc-in>
@@ -130,6 +144,21 @@
     </div>
   </section>
 
+
+  <!-- NEW 1B -->
+  <section class="chapter ground-night add-sec" data-chapter="plan" id="add-1b">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">1B</p><h3 class="add-h">How we judge the evidence</h3><p class="add-lede">A number is only as good as the way it was made. So the new sections use four labels.</p></div>
+      <ul class="add-labels" data-sc-in>
+        <li><span class="ev ev--m">Measured</span> Read from an instrument, such as the 新市 river gauge.</li>
+        <li><span class="ev ev--s">Modelled</span> Calculated by a computer model, such as a simulated flood.</li>
+        <li><span class="ev ev--t">Official claim</span> A target or statement from an agency, not independently checked.</li>
+        <li><span class="ev ev--a">Our assumption</span> Something we chose, such as a future scenario.</li>
+      </ul>
+      <p class="add-note"><strong>Correlation is not cause.</strong> To blame the city, three things must hold: storms of equal rain give higher peaks as the city grows, a similar rural river does not change, and no dam, pump or levee explains it.</p>
+      
+    </div>
+  </section>
   <!-- 2. The basin: calm. The outline draws itself as you arrive. -->
   <section id="basin" class="chapter ground-mist" data-chapter="basin" data-sc-act="flow">
     <div class="spread spread--basin sc-wrap">
@@ -137,7 +166,7 @@
       <div class="col-text sc-stack" data-sc-in data-sc-stagger="60">
         <p class="chap-no">Chapter 2</p>
         <h2 class="sc-display sc-display--md">One river, a flat delta, a million people</h2>
-        <p class="sc-body">The Yanshui River (鹽水溪) drains <strong>404.5 km²</strong> of Tainan, from the hills of Xinhua and Zuozhen down to the sea at Anping. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m.</p>
+        <p class="sc-body">The Yanshui River (鹽水溪) runs from the hills of Xinhua and Zuozhen down to the sea at Anping. Our study area is <strong>404.5 km²</strong>: the Yanshui sub-basin (290.5 km²) and Luermen Creek beside it (114.1 km²). We call it “the basin” for short. Most of it is low and flat: a quarter of the basin lies <strong>less than 5 m above sea level</strong>, and half of it below 12 m, about the height of a four-storey building.</p>
         <p class="sc-body">About <strong>989 thousand people</strong> lived in the basin in 2020, up from 708 thousand in 1975. Most of that growth came before 1985.</p>
       <figure class="photo-band photo-band--side">
         <div class="photo-frame">
@@ -159,13 +188,28 @@
     </div>
   </section>
 
+
+  <!-- NEW 2A -->
+  <section class="chapter ground-mist add-sec" data-chapter="basin" id="add-2a">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">2A</p><h3 class="add-h">What already protects the river</h3><p class="add-lede">The Yanshui is not a natural river any more. Levees, ponds and pumps shape how it answers rain, so we must count them before we count the city.</p></div>
+      <ul class="add-facts" data-sc-in>
+        <li><b>55.7 km</b> of levees on the main river <span class="ev ev--t">Official</span></li>
+        <li><b>1,500 m³/s</b> is the design flood at Xinshi, a flood with a 1% chance in any year <span class="ev ev--s">Modelled</span></li>
+        <li><b>+0.49 m</b> average rise of the riverbed over the whole river, 1998 to 2016 <span class="ev ev--m">Surveyed</span></li>
+        <li><b>1.4 million t</b> of water fits in the linked Science Park ponds <span class="ev ev--t">Official</span></li>
+      </ul>
+      <p class="add-note">Almost all of the riverbed rise is upstream of our Xinshi gauge: about 1.1 to 2.4 m, against 0.05 m or less downstream. Parts were dredged between 2011 and 2016. A higher bed can raise the water level even when the flow stays the same. <strong>We found no published measurement of how well the flood works perform.</strong></p>
+      <p class="add-src">Sources: <a href="https://www.cjcu-river.org/wp-content/uploads/2020/10/%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%B0%B4%E7%B3%BB%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0.pdf">WRA risk assessment, 2019</a>; <a href="https://ec.ltn.com.tw/article/breakingnews/4393566">news report on the Science Park ponds, 2023</a></p>
+    </div>
+  </section>
   <!-- City interlude: a real skyline before the satellite maps. -->
   <section class="interlude ground-night" data-chapter="city" aria-label="The city grows">
     <div class="hero-photo" aria-hidden="true"><img src="photos/city-skyline.jpg" alt="" loading="lazy"></div>
     <div class="interlude-inner sc-stack" data-sc-in data-sc-stagger="90">
       <p class="chap-no">Chapter 3 · The city</p>
       <p class="big-years">1975 <span class="arrow">→</span> 2020</p>
-      <p class="sc-lede">Built-up land in the basin went from <strong data-count="28.6">28.6</strong> km² to <strong data-count="59.0">59.0</strong> km². The city <span class="double">doubled</span>. Scroll on to watch it happen on the satellite maps.</p>
+      <p class="sc-lede">Built-up land in the basin went from <strong data-count="28.6">28.6</strong> km² to <strong data-count="59.0">59.0</strong> km². The city <span class="double">doubled</span>. That is about four basketball courts of new built-up land every day, for 45 years.</p>
     </div>
     <p class="hero-credit">Photo: Tainan skyline, 2011. Coben Liao, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tainan_skyline_2011.jpg">Wikimedia Commons</a>.</p>
   </section>
@@ -186,6 +230,25 @@
         <figcaption>Built-up share of each 200 m square, from the GHSL satellite maps (JRC), every five years. Between two maps the colours are blended, so in-between years are an estimate.</figcaption>
       </figure>
     </div>
+  </section>
+
+
+  <!-- NEW 3A -->
+  <section class="chapter ground-night add-sec" data-chapter="city" id="add-3a">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">3A</p><h3 class="add-h">How the land changed</h3><p class="add-lede">Satellites count buildings only. Land surveys also count roads, parks and public sites, and by that measure about a third of the basin is urban.</p></div>
+      <div class="add-two">
+        <figure><svg viewBox="0 0 640 280" role="img" aria-label="Urban land rose from 33.0 to 36.5 percent of the basin while farmland fell from 37.9 to 35.3 percent, over five land surveys"><line class="gridline" x1="50" x2="475" y1="230" y2="230"/><text class="axis-label" x="42" y="234" text-anchor="end">32%</text><line class="gridline" x1="50" x2="475" y1="170" y2="170"/><text class="axis-label" x="42" y="174" text-anchor="end">34%</text><line class="gridline" x1="50" x2="475" y1="110" y2="110"/><text class="axis-label" x="42" y="114" text-anchor="end">36%</text><line class="gridline" x1="50" x2="475" y1="50" y2="50"/><text class="axis-label" x="42" y="54" text-anchor="end">38%</text><polyline class="l-farm" points="75,53.0 170,74.0 265,80.0 360,119.0 455,131.0"/><circle class="l-farm-d" cx="75" cy="53.0" r="4.5"/><circle class="l-farm-d" cx="170" cy="74.0" r="4.5"/><circle class="l-farm-d" cx="265" cy="80.0" r="4.5"/><circle class="l-farm-d" cx="360" cy="119.0" r="4.5"/><circle class="l-farm-d" cx="455" cy="131.0" r="4.5"/><polyline class="l-urb" points="75,200.0 170,170.0 265,149.0 360,116.0 455,95.0"/><circle class="l-urb-d" cx="75" cy="200.0" r="4.5"/><circle class="l-urb-d" cx="170" cy="170.0" r="4.5"/><circle class="l-urb-d" cx="265" cy="149.0" r="4.5"/><circle class="l-urb-d" cx="360" cy="116.0" r="4.5"/><circle class="l-urb-d" cx="455" cy="95.0" r="4.5"/><text class="axis-label" x="75" y="262" text-anchor="middle">2006–15</text><text class="axis-label mid" x="170" y="262" text-anchor="middle">2016–17</text><text class="axis-label" x="265" y="262" text-anchor="middle">2017–19</text><text class="axis-label mid" x="360" y="262" text-anchor="middle">2022–23</text><text class="axis-label" x="455" y="262" text-anchor="middle">2024–25</text><text class="value-label" x="468" y="96">Urban 36.5%</text><text class="value-label" x="468" y="139">Farmland 35.3%</text></svg><figcaption>Share of the basin in each national land survey. The axis starts at 32%. Estimated from whole districts, so the small lead of urban land at the end is not certain.</figcaption></figure>
+        <figure><ul class="add-bars"><li><span>Annan 安南</span><i style="--w:100%"></i><b>+7.0 km²</b></li><li><span>Yongkang 永康</span><i style="--w:73%"></i><b>+5.1 km²</b></li><li><span>Xinshi 新市</span><i style="--w:63%"></i><b>+4.4 km²</b></li><li><span>Shanhua 善化</span><i style="--w:42%"></i><b>+2.9 km²</b></li><li><span>Xinhua 新化</span><i style="--w:36%"></i><b>+2.5 km²</b></li></ul><figcaption>New built-up land inside the basin, 1975 to 2020, five largest districts.</figcaption></figure>
+      </div>
+      <p class="add-note"><strong>Why this matters for H1.</strong> Rain runs off roads as well as roofs. Xinshi, where our river gauge stands, more than tripled its built-up land. Upstream of the gauge, built-up land grew only from about 7.4% to 9.2% between 2000 and 2020, so its effect on the flow may be hard to see. That is our own estimate, because we traced the upstream area from terrain maps.</p>
+      <p class="add-src">Sources: land surveys (NLSC) and GHSL satellite maps (JRC), from our database.</p>
+    </div>
+  </section>
+  <section class="moment ground-night" data-chapter="city">
+    <img src="photos/people-market.jpg" alt="People in winter coats fill a narrow lane of food stalls on Anping Old Street" loading="lazy" decoding="async">
+    <div class="moment-text" data-sc-in><p class="moment-say">In 1975 there were 40 m² of built-up land for each person here. By 2020 there were 60.</p><p class="moment-more">The city did not only gain people. Each person also came to need more roofs and floors.</p></div>
+    <p class="hero-credit">Anping Old Street, 2011. Photo: Cmglee, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tainan_Anping_night_market.jpg">Wikimedia Commons</a>.</p>
   </section>
 
   <!-- 3. The rain: steady, then tension. A wipe, then one figure lands. -->
@@ -216,6 +279,31 @@
 
       </div>
     </div>
+  </section>
+
+  <section class="chapter ground-paper rain-depth" data-chapter="rain">
+    <div class="sc-wrap depth">
+      <div class="sc-stack" data-sc-in>
+        <p class="depth-say">If a year of rain stayed where it fell, it would reach an adult’s nose.</p>
+        <p class="sc-body">The rain of June, July and August alone would come up to a small child’s chin. In real life it soaks in, evaporates or runs to the river. Roofs and roads leave it fewer places to go.</p>
+      </div>
+      <figure>
+        <svg viewBox="55 30 610 360" role="img" aria-label="An adult 1.65 metres tall and a child 1.2 metres tall standing in water. Summer rain reaches 1.04 metres and a full year reaches 1.52 metres.">
+          <g class="body" transform="translate(225 380) scale(1)"><circle cx="0" cy="-303" r="27"/><path d="M-13 -280h26v14c24 3 40 14 43 38l10 88c2 15-17 18-20 4l-12-72-3 60 -4 140c-1 13-24 13-25 0l-2-128-2 128c-1 13-24 13-25 0l-4-140-3-60-12 72c-3 14-22 11-20-4l10-88c3-24 19-35 43-38z"/></g><g class="body" transform="translate(345 380) scale(0.7273)"><circle cx="0" cy="-303" r="27"/><path d="M-13 -280h26v14c24 3 40 14 43 38l10 88c2 15-17 18-20 4l-12-72-3 60 -4 140c-1 13-24 13-25 0l-2-128-2 128c-1 13-24 13-25 0l-4-140-3-60-12 72c-3 14-22 11-20-4l10-88c3-24 19-35 43-38z"/></g>
+          <rect class="w-year" x="90" y="76.6" width="390" height="303.4"/><rect class="w-summer" x="90" y="172.8" width="390" height="207.2"/>
+          <path class="w-line" d="M90 76.6H490M90 172.8H490"/><path class="floor" d="M60 380H510"/>
+          <text class="w-label" x="502" y="74">1,517 mm</text><text class="w-sub" x="502" y="96">a typical year</text>
+          <text class="w-label" x="502" y="170">1,036 mm</text><text class="w-sub" x="502" y="192">June to August</text>
+        </svg>
+        <figcaption>Drawn to scale: an adult of 1.65 m and a child of 1.2 m. Average rain in the basin, 1960 to 2024.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="moment ground-night" data-chapter="river">
+    <img src="photos/hero-river-mouth.jpg" alt="The mouth of the Yanshui River at dusk, with Sicao Bridge crossing it" loading="lazy" decoding="async">
+    <div class="moment-text" data-sc-in><p class="moment-say">On its worst day the river could have filled an Olympic pool every four seconds.</p><p class="moment-more">That was measured upstream, at 新市. On half of all days, filling the same pool would take 20 minutes or more. It is the same river.</p></div>
+    <p class="hero-credit">The river mouth at Sicao Bridge. Photo: Guanting Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E8%8D%89%E5%A4%A7%E6%A9%8B%E3%80%81%E5%8F%B0%E6%B1%9F%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E3%80%81%E9%B9%BD%E6%B0%B4%E6%BA%AA.jpg">Wikimedia Commons</a>.</p>
   </section>
 
   <!-- 4. The river: unease. Bars rise; the flood counts are shown with their caveat. -->
@@ -261,7 +349,7 @@
         <p class="chap-no">Chapter 6</p>
         <h2 class="sc-display sc-display--md">Under the city, the groundwater is high in ammonia</h2>
         <p class="sc-body">Ammonia comes from sewage, manure and fertiliser, and can also occur naturally in old coastal sediments. Taiwan's groundwater monitoring standard is <strong>0.25 mg/L</strong>. Of 401 checked samples from 44 wells in the basin, <strong>370 were above it</strong>.</p>
-        <p class="sc-body">We compared each well with itself: before 2010 against after 2016. In 34 of the 37 wells ammonia is still above the limit, and most changed little. So the water is polluted, but we see no basin-wide rise as the city grew.</p>
+        <p class="sc-body">We compared each well with itself: before 2010 against after 2016. In 34 of the 37 wells ammonia is still above the limit, and about half (18) changed by less than a quarter. So ammonia is above the monitoring limit, but that alone does not prove pollution, and we see no basin-wide rise as the city grew.</p>
       <figure class="photo-band photo-band--side">
         <div class="photo-frame">
           <img src="photos/ground-taijiang.jpg" alt="Mangroves of Taijiang National Park across the Yanshui River, seen from an Anping embankment" loading="lazy" decoding="async">
@@ -286,7 +374,7 @@
         </figure>
         <div class="sc-stack" data-sc-in>
           <h3 class="plan-h3">A trap we nearly fell into</h3>
-          <p class="sc-body">The yearly salt figure jumps from 128 mg/L in 2013 to 22,700 mg/L in 2015. The water did not change: in 2015 only 3 wells were sampled, and all three were salty wells from the start. Compared well by well, most wells stayed about the same. The clearest rise is a shallow 12 m well at Anping, from 836 to 3,530 mg/L.</p>
+          <p class="sc-body">The yearly salt figure jumps from 128 mg/L in 2013 to 22,700 mg/L in 2015. The water did not change: in 2015 only 3 wells were sampled, and all three were salty wells from the start. Compared well by well, about half (17 of 32) stayed about the same. The clearest rise is a shallow 12 m well at Anping, from 836 to 3,530 mg/L.</p>
           <p class="sc-body"><strong>What about BOD and dissolved oxygen?</strong> They are the usual measures of river pollution. Our database has room for them, but the river monitoring records are not loaded yet. That is the first item on our list of next steps.</p>
         </div>
       </div>
@@ -312,13 +400,22 @@
 
       <dl class="verdicts" data-sc-in data-sc-stagger="80">
         <div><dt><span class="hyp-tag">H1</span> Faster floods</dt><dd class="verdict verdict--open">Cannot test yet</dd><dd>River flow follows rain in the same month (0.77), but the only long flow record is upstream of most of the city, with just 14 complete years and a possible gauge change in 2006.</dd></div>
-        <div><dt><span class="hyp-tag">H2</span> Dirtier groundwater</dt><dd class="verdict verdict--part">Polluted, but no clear rise</dd><dd>Ammonia is above the limit in almost every well, but it was already high around 2000 and most wells changed little. Natural ammonia from the plain's old sediments is possible, and we have no sewer data to separate the two.</dd></div>
-        <div><dt><span class="hyp-tag">H3</span> Saltier wells</dt><dd class="verdict verdict--part">Possible near the coast only</dd><dd>Coastal wells are very salty, and one shallow Anping well became four times saltier. Most other wells stayed at similar levels.</dd></div>
+        <div><dt><span class="hyp-tag">H2</span> Dirtier groundwater</dt><dd class="verdict verdict--part">Above the limit, but no clear rise</dd><dd>Ammonia is above the limit in almost every well, but it was already high around 2000 and about half the wells changed little. Natural ammonia from the plain's old sediments is possible, and we have no sewer data to separate the two.</dd></div>
+        <div><dt><span class="hyp-tag">H3</span> Saltier wells</dt><dd class="verdict verdict--part">Possible near the coast only</dd><dd>Coastal wells are very salty, and one shallow Anping well became four times saltier. About half of all compared wells stayed at similar levels.</dd></div>
         <div><dt><span class="hyp-tag">Also</span> Climate</dt><dd class="verdict verdict--yes">Warmer; rain uncertain</dd><dd>Air temperature rose 0.14 °C per decade, and that holds. Rain rose about 101 mm per decade, but only if the count starts in 1960.</dd></div>
       </dl>
     </div>
   </section>
 
+
+  <!-- NEW 7A -->
+  <section class="chapter ground-paper add-sec" data-chapter="found" id="add-7a">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">7A</p><h3 class="add-h">Evidence for and against</h3><p class="add-lede">A fair test shows both sides. None of the hypotheses is proven, and none is ruled out.</p></div>
+      <div class="add-ev" data-sc-in><article><h4><span class="hyp-tag">H1</span> Main hypothesis: runoff and floods</h4><dl><div><dt>For</dt><dd>Built-up land doubled. For a river in northern Taiwan, a model study found that a flood once expected every 100 years now comes about every 33.</dd></div><div><dt>Against</dt><dd>Nothing we hold shows a change at 新市. Flow following rain (0.77) shows that rain drives the river, not that the city does.</dd></div><div><dt>Limits</dt><dd>Monthly rain, one upstream gauge, and only 14 years without a missing day. Dredging and a rising bed also change the river.</dd></div><div><dt>Confidence</dt><dd><strong>Not testable yet</strong></dd></div><div><dt>What would settle it</dt><dd>Daily rain, and a similar rural river to compare with.</dd></div></dl></article><article><h4><span class="hyp-tag">H2</span> Dirtier groundwater</h4><dl><div><dt>For</dt><dd>370 of 401 checked samples are above the ammonia limit.</dd></div><div><dt>Against</dt><dd>We compared 37 wells up to 2010 and from 2016. Ammonia changed by less than a quarter in 18, fell in 11 and rose in 8. Old clay can also release ammonia naturally.</dd></div><div><dt>Limits</dt><dd>Different wells each year. No sewer data by district yet.</dd></div><div><dt>Confidence</dt><dd><strong>Low</strong></dd></div><div><dt>What would settle it</dt><dd>Nitrogen isotopes, which show the source, and yearly sewer connection by district.</dd></div></dl></article><article><h4><span class="hyp-tag">H3</span> Saltier wells</h4><dl><div><dt>For</dt><dd>A 12 m deep well at Anping rose from 836 to 3,530 mg/L of chloride.</dd></div><div><dt>Against</dt><dd>Of 32 wells compared, 17 changed by less than a quarter, 8 fell and 7 rose. In a Chinese coastal plain, salt also came from saline river water and hot water deep underground.</dd></div><div><dt>Limits</dt><dd>The Anping rise rests on 10 samples. No record of how much water is pumped.</dd></div><div><dt>Confidence</dt><dd><strong>Low</strong></dd></div><div><dt>What would settle it</dt><dd>Pumping volumes, and tracers that show the age of the water, as used in Bangkok.</dd></div></dl></article></div>
+      <p class="add-src">Sources: our database; <a href="https://doi.org/10.1016/j.jhydrol.2008.09.002">Huang 2008</a> (northern Taiwan, abstract only); <a href="https://doi.org/10.1021/es1021697">Jiao 2010</a> (natural ammonia, abstract only); <a href="https://doi.org/10.5194/hess-22-3473-2018">Han and Currell 2018</a> (salt sources, China); <a href="https://doi.org/10.1080/10256016.2023.2261613">Kamdee 2023</a> (water age, Bangkok, abstract only).</p>
+    </div>
+  </section>
   <!-- 8. Problems we faced. -->
   <section id="problems" class="chapter ground-night" data-chapter="problems">
     <div class="sc-wrap problems-wrap">
@@ -342,11 +439,27 @@
         <li><strong>Names and places that mislead.</strong> 鹽水區 (Yanshui District) is not in the Yanshui basin. Two stations in the official list had wrong coordinates. The official outline (404.5 km²) also covers a drainage plain, so it is larger than the natural catchment many reports quote.</li>
         <li><strong>Messy groundwater files.</strong> −999999 used for "not measured" (222 times), conductivity in two different units, sodium and potassium swapped in the 2024 samples, and 202 values in a unit we could not prove.</li>
         <li><strong>A different sample every year.</strong> Wells were not sampled the same way each year, so a simple yearly average misleads, as the salt chart shows.</li>
-        <li><strong>Missing pieces.</strong> No river BOD or dissolved oxygen yet, no typhoon list, no sewer connection rates, and no record of river works that could explain the sudden 2006 drop in water level.</li>
+        <li><strong>Missing pieces.</strong> No river BOD or dissolved oxygen yet, no typhoon list, no sewer connection rates, and no record in our database of levee, dredging or channel works that could explain the sudden 2006 drop in water level.</li>
       </ol>
     </div>
   </section>
 
+
+  <!-- NEW 8A -->
+  <section class="chapter ground-night add-sec" data-chapter="problems" id="add-8a">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">8A</p><h3 class="add-h">Gaps in the current approach</h3><p class="add-lede">Tainan is not standing still. It has levees, ponds and pumps, and since 2019 the law makes developers hold back the extra runoff they create. These are the gaps we could see from public documents.</p></div>
+      <ol class="add-gaps" data-sc-in>
+        <li><strong>Results are hard to find.</strong> Many projects report size and cost. We found no published before-and-after measurement.</li>
+        <li><strong>Basin-wide runoff sharing is slow.</strong> By June 2024 the Yanshui assessment had finished only its first review.</li>
+        <li><strong>Storms can exceed the design.</strong> In August 2026 Yongkang received 503 mm in 24 hours, above the 100-year standard.</li>
+        <li><strong>Sewers are still being built.</strong> Just over 30% of Tainan was connected by June 2026.</li>
+        <li><strong>The data sit apart.</strong> Rain, flow, land and water quality come from different agencies. We found no public set that joins them.</li>
+      </ol>
+      <p class="add-note">“We found none” is the result of a first search. It does not prove that none exists.</p>
+      <p class="add-src">Sources: <a href="https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/73196">Control Yuan report, 2024</a>; <a href="https://news.housefun.com.tw/news/article/139668488428.html">August 2026 storm</a> and <a href="https://n.yam.com/Article/20260716337735">sewer connection, July 2026</a> (news reports); <a href="https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=46494&pid=233309">Legislative Yuan, 2023</a>.</p>
+    </div>
+  </section>
   <!-- 9. What we would do better. -->
   <section id="next" class="chapter ground-mist" data-chapter="next">
     <div class="sc-wrap problems-wrap">
@@ -374,6 +487,77 @@
     </div>
   </section>
 
+
+  <!-- NEW 9A -->
+  <section class="chapter ground-mist add-sec" data-chapter="next" id="add-9a">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">9A</p><h3 class="add-h">What other countries did</h3><p class="add-lede">Six places that changed how a city handles its rivers and rain. The most useful question is not what they built, but how they know it worked.</p></div>
+      <ul class="add-cases" data-sc-in><li><h4>Japan · Tsurumi River</h4><p>A park that turns into a flood basin, plus about 3,300 small ponds.</p><p><span class="ev ev--t">Official estimate</span> In the 2019 typhoon it stored 940,000 m³ and kept the river about 0.3 m lower.</p><p class="les"><b>Closest match:</b> a city river (235 km²) that is also hit by typhoons.</p></li><li><h4>USA · Clarksburg</h4><p>Hundreds of small units that let rain soak in.</p><p><span class="ev ev--m">Measured</span> They cut peak flow and runoff in storms up to about 20 mm. In larger storms, one of the two suburbs did no better than an ordinary one.</p><p class="les"><b>Good for ordinary rain,</b> not for typhoons.</p></li><li><h4>China · Sponge City</h4><p>Permeable ground, wetlands and storage in 30 pilot cities.</p><p><span class="ev ev--t">Official claim</span> Pilots passed official checks, but a review found few monitoring data.</p><p class="les"><b>Combine</b> green measures with pipes and pumps.</p></li><li><h4>Netherlands · Room for the River</h4><p>Rivers given more room at 34 places for €2.3 billion.</p><p><span class="ev ev--s">Modelled</span> The design flood would now be about 0.3 m lower on average.</p><p class="les"><b>The idea transfers,</b> the scale does not.</p></li><li><h4>Singapore · ABC Waters</h4><p>Rain gardens and planted channels beside homes.</p><p><span class="ev ev--m">Measured</span> A rain garden removed about 89% of solids in test storms. In real storms the gain was unclear, because the inflow was already clean.</p><p class="les"><b>For water quality,</b> in a hot, wet climate.</p></li><li><h4>South Korea · Cheonggyecheon</h4><p>A covered city stream was opened again.</p><p><span class="ev ev--s">Calculated</span> Benefits reached only 0.75 of the costs, against 1.89 expected.</p><p class="les"><b>A warning:</b> check cost and natural flow first.</p></li></ul><p class="add-note"><strong>What we take from this.</strong> Small green units handle everyday rain. Extreme rain needs large storage. Whether either would work here is the next question, and it needs our own basin data.</p>
+      <p class="add-src">Sources: <a href="https://adaptation-platform.nies.go.jp/en/db/measures/report_043.html">Tsurumi</a> and <a href="https://www.ktr.mlit.go.jp/ktr_content/content/000047255.pdf">its ponds</a>; <a href="https://doi.org/10.1002/hyp.13593">Hopkins 2020</a>; <a href="https://doi.org/10.3390/w14101531">Yin 2022</a>; <a href="https://doi.org/10.3390/geosciences8060224">Klijn 2018</a> and <a href="https://www.rijkswaterstaat.nl/english/about-us/gems-of-rijkswaterstaat/room-for-the-river">Rijkswaterstaat</a>; <a href="https://doi.org/10.3390/w14030468">Neo 2022</a>; <a href="https://doi.org/10.1007/s12205-015-0633-4">Lee and Jung 2016</a> (abstract only).</p>
+    </div>
+  </section>
+
+  <!-- NEW 9B -->
+  <section class="chapter ground-mist add-sec" data-chapter="next" id="add-9b">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">9B</p><h3 class="add-h">What can we improve, and where?</h3><p class="add-lede">Floods are reported mostly in the lower city, but the river flow is measured upstream. We need to work in both places.</p></div>
+      <div class="prop-map">
+        <figure><img src="photos/proposal-map.png" width="1400" height="1356" loading="lazy" alt="Map of the basin. Fourteen flood-report clusters lie in the lower basin, mostly in Annan. The flow gauge at Fenghua Bridge is upstream and measures the eastern hills."><figcaption>Circles group places that reported floods in 2021 to 2025. They are not measured flood depths. The area that drains to the gauge is an estimate from terrain.</figcaption></figure>
+        <ul class="prop-list">
+          <li><strong>The low city: Annan 安南 and North 北區</strong> Annan has 48% of the flood reports on 21% of the basin. <span class="ev ev--m">Measured</span></li>
+          <li><strong>Farmland above Fenghua Bridge 豐化橋</strong> Water held here would lower the flow that reaches the gauge and the city below it.</li>
+          <li><strong>The Fenghua Bridge confluence</strong> Two streams and a drain meet here. The river agency already suggests it for flood storage. <span class="ev ev--t">Official claim</span></li>
+          <li><strong>Weak levees at Yanxing 鹽行 and Anshun 安順</strong> Rated high risk in 2019. We have no exact coordinates, so they are not on the map. <span class="ev ev--t">Official claim</span></li>
+        </ul>
+      </div>
+      <p class="add-note"><strong>What our data cannot say.</strong> Built-up land above the gauge grew by only about 1.7 percentage points between 2000 and 2020. With 19 usable years (at least 350 days of flow data each), only a change of about +270% in the year’s highest daily flow would stand out from the normal ups and downs. So we can neither prove nor reject the main hypothesis.</p>
+      <p class="add-src">Sources: our database (NCDR flood reports, GHSL, WRA flow); <a href="https://cjcu-river.org/wp-content/uploads/2020/10/%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%B0%B4%E7%B3%BB%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0.pdf">WRA risk assessment, 2019</a>.</p>
+    </div>
+  </section>
+
+  <!-- NEW 9C -->
+  <section class="chapter ground-night add-sec" data-chapter="next" id="add-9c">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">9C</p><h3 class="add-h">What Tainan already does</h3><p class="add-lede">Tainan is already working on many of these ideas. We list that work first, so it is clear which part is ours.</p></div>
+      <ul class="prop-rows" data-sc-in><li><strong>Water stored under a school playground</strong><span>Andian Elementary School 安佃國小: 2,196 m³, finished in 2023.</span><span><b>We would add:</b> sites chosen by flood-report clusters, and a size stated in millimetres of rain.</span></li><li><strong>Farmland that holds storm water</strong><span>A national programme in Yunlin and Meinong. We found no project in this basin.</span><span><b>We would add:</b> a pilot above Fenghua Bridge, sized to offset urban growth.</span></li><li><strong>Sensors</strong><span>110 water-level stations and 328 road flood sensors across the city, in the city’s own count from December 2025.</span><span><b>We would add:</b> storm flow measurement, a downstream gauge, and a before-and-after test.</span></li><li><strong>Storage at the Fenghua Bridge confluence</strong><span>Recommended by the river agency. We found no funded project.</span><span><b>We would add:</b> a wetland edge, a sediment plan and water-quality targets.</span></li><li><strong>Rules for new buildings</strong><span>Sites of 2 ha or more need outflow control. Smaller urban sites above 300 m² need a rain tank.</span><span><b>We would add:</b> an audit of whether the small tanks exist and work.</span></li><li><strong>Diversion from Sanye Creek 三爺溪</strong><span>The city is studying a channel that would cut the peak of Sanye Creek by 51 m³/s and send that water to the Yanshui River. <span class="ev ev--t">News report</span></span><span><b>We would add:</b> a no-harm test before any approval.</span></li></ul>
+      <p class="add-src">Sources: <a href="https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/73196">Control Yuan, 2024</a>; <a href="https://cjcu-river.org/wp-content/uploads/2020/10/%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%B0%B4%E7%B3%BB%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0.pdf">WRA, 2019</a>; <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070115">building rules, article 4-3</a>; <a href="https://news.housefun.com.tw/news/article/139668488428.html">diversion plan, news report, August 2026</a>; <a href="https://www.tainan.gov.tw/news_content.aspx?n=13370&amp;s=8784944">Tainan City Government, December 2025</a>.</p>
+    </div>
+  </section>
+
+  <!-- NEW 9D -->
+  <section class="chapter ground-paper add-sec" data-chapter="next" id="add-9d">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">9D</p><h3 class="add-h">My proposed solutions for the Yanshui River</h3><p class="add-lede">I would start with measurement and a safety rule, then add storage in the places that need it.</p></div>
+      <ul class="prop-cards"><li><h4>1. A no-harm test for new water</h4><p><b>Where.</b> Every reach below the planned Sanye Creek inflow.</p><p><b>Why.</b> If all 51 m³/s arrived at the flood peak, it would add about 3.4% to the design flood at Xinshi. Some levees on the lower river are already rated weak. <span class="ev ev--t">News report</span></p><p><b>How it works.</b> A model must show no higher peak at Yanxing and Anshun, or storage must offset it.</p><p><b>What it could do.</b> It could keep us from solving one flood by causing another.</p><p><b>Limit.</b> It may delay help for Rende and Yongkang, which also flood.</p></li><li><h4>2. Better measurement at Fenghua Bridge</h4><p><b>Where.</b> The present gauge, and one new site downstream.</p><p><b>Why.</b> In 10 of 19 years, the record shows more water leaving than fell as rain. Rain alone cannot explain that, so the measurement needs checking. <span class="ev ev--m">Measured</span></p><p><b>How it works.</b> Measure storm flow, then renew the curve that turns water level into flow.</p><p><b>What it could do.</b> We could then test whether the other projects work. Measuring does not reduce floods by itself.</p><p><b>Limit.</b> It takes several years to see a trend.</p></li><li><h4>3. Farmland that holds storm water</h4><p><b>Where.</b> A few hectares upstream first, then more if it works.</p><p><b>Why.</b> Farm banks already exist, and the change can be undone.</p><p><b>How it works.</b> Fields hold water for some hours, so the peak is lower and later. Farmers are paid.</p><p><b>What it could do.</b> About 0.09 to 0.25 million m³ could offset urban growth above the gauge since 2000. <span class="ev ev--a">Our estimate</span></p><p><b>Limit.</b> All candidate sugar-company land in the basin would hold only 1.6 to 3.2% of the largest recorded flow day. It cannot stop an extreme flood. <span class="ev ev--a">Our estimate</span></p></li><li><h4>4. Storage in schools and parks</h4><p><b>Where.</b> The two largest clusters in Annan first, then North District.</p><p><b>Why.</b> Local drains cannot empty when the river is high.</p><p><b>How it works.</b> Water waits under a playground until the drain has room.</p><p><b>What it could do.</b> It could reduce shallow street flooding close to each site.</p><p><b>Limit.</b> 5,500 m³ equals only 7 mm of rain over a circle of 500 m, so several linked sites are needed. <span class="ev ev--a">Our estimate</span></p></li></ul><div class="prop-rank" data-sc-in><div><h4>Physical works, score out of 5</h4><ul class="add-bars"><li><span>Farmland storage</span><i style="--w:68%"></i><b>3.40</b></li><li class="is-official"><span>Levees, dredging (official)</span><i style="--w:63%"></i><b>3.14</b></li><li><span>Confluence storage</span><i style="--w:60%"></i><b>2.99</b></li><li><span>Small-site audit</span><i style="--w:58%"></i><b>2.89</b></li><li><span>Schools and parks</span><i style="--w:57%"></i><b>2.85</b></li></ul><p>Farmland storage came first in 84% of 10,000 random weightings, but in 57% when the scores changed too. The order of the last three is not certain.</p></div><div><h4>Rules and tools, score out of 5</h4><ul class="add-bars"><li><span>No-harm test</span><i style="--w:77%"></i><b>3.84</b></li><li><span>Better measurement</span><i style="--w:69%"></i><b>3.47</b></li></ul><p>These score well because they are cheap and quick. They hold no water, so they are compared separately. All scores are our own judgement.</p></div></div><p class="add-note"><strong>Why not only the top score?</strong> At least 91% of the flood reports come from below the gauge, and storage on upstream farmland cannot fix the drains in Annan. The city still needs its levee works too.</p>
+      <p class="add-src">Sources: our own scoring. The weights are flood risk 16, evidence 13, water effect 13, land 11, cost 11, environment 8, technology 8, upkeep 7, public support 5, time 4 and responsibility 4. Storage land from <a href="https://doi.org/10.3390/w17132018">Lo 2025</a>; diversion from a <a href="https://news.housefun.com.tw/news/article/139668488428.html">news report, August 2026</a>.</p>
+    </div>
+  </section>
+
+  <!-- NEW 9E -->
+  <section class="chapter ground-mist add-sec" data-chapter="next" id="add-9e">
+    <div class="sc-wrap add">
+      <div class="add-head" data-sc-in><p class="add-no">9E</p><h3 class="add-h">How we would do it, and how we would know</h3><p class="add-lede">We would begin with small steps and check the result of each one before going further. The times are our own estimates.</p></div>
+      <ol class="prop-steps" data-sc-in>
+        <li><h4>Now: 0 to 2 years</h4><ul><li><strong>No-harm test</strong> before a decision on the diversion.</li><li><strong>Storm flow measurement</strong> at Fenghua Bridge.</li><li><strong>Farm pilot</strong> with water-level loggers and an unchanged field to compare.</li></ul></li>
+        <li><h4>Next: 2 to 5 years</h4><ul><li><strong>Schools and parks</strong> in the two largest Annan clusters.</li><li><strong>Audit</strong> of small rain tanks.</li><li><strong>More farmland</strong>, only if the pilot works.</li></ul></li>
+        <li><h4>Later: 5 to 10 years</h4><ul><li><strong>Confluence storage</strong> at Fenghua Bridge, after land checks, surveys and a hydraulic model.</li></ul></li>
+      </ol>
+      <ul class="add-facts" data-sc-in>
+        <li><b>0 years</b> with more runoff than rain. Today: 10 of 19.</li>
+        <li><b>No rise</b> in the modelled peak at the weak levees.</li>
+        <li><b>10 storms</b> with inflow and outflow recorded at the farm pilot.</li>
+        <li><b>Fewer places</b> flooded in Annan in storms of equal rain. Today: 57 places in the two largest clusters.</li>
+      </ul>
+      <p class="add-note"><strong>Before anything is built.</strong> This plan still needs more field measurements and a hydraulic model. Our storage numbers are simple volume calculations, and we have not discussed the plan with any agency.</p>
+      <p class="add-src">Sources: our own plan, based on the evidence in 9B to 9D.</p>
+    </div>
+  </section>
+  <section class="moment ground-night" data-chapter="next">
+    <img src="photos/people-shore.jpg" alt="A crowd with parasols and temple palanquins stands at the shore, looking out over the water" loading="lazy" decoding="async">
+    <div class="moment-text" data-sc-in><p class="moment-say">These people live with the answer, whatever it turns out to be.</p><p class="moment-more">We know the city doubled. We do not yet know what that did to the river. The next measurements can tell us.</p></div>
+    <p class="hero-credit">Yuguang Island beach, Anping, 2025. Photo: Sin-siōng, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:S%C3%AC-li%C3%A2n-k%C3%ADng_Ph%C3%B3o-ts%C3%A8-ti%C4%81n_%C3%94ng-s%C3%BBn-tsi%C3%B2-35.jpg">Wikimedia Commons</a>.</p>
+  </section>
+
 </main>
 
 <!-- Colophon: small type, the dashboard link set as running text. -->
@@ -395,13 +579,22 @@
         <li>European Commission JRC (GHSL): built-up surface and population grids</li>
         <li>NLSC / Ministry of the Interior: land use and township borders</li>
         <li>DGBAS: 2020 census; ESA Copernicus: elevation</li>
-        <li>Photos: Wikimedia Commons contributors, credited under each photo (CC BY and CC BY-SA)</li>
+        <li>Photos: Wikimedia Commons contributors, credited beside each photo (CC BY and CC BY-SA)</li>
       </ul>
     </div>
     <div>
       <h2 class="sc-label">Method</h2>
       <p class="small">Raw files are downloaded from the official sources, checked, cleaned and stored in one SQLite database. Every result keeps its formula and limits. Design built with the scroll-craft engine (MIT).</p>
     </div>
+  </div>
+  <!-- NEW credits: papers and citations -->
+  <div class="sc-wrap add-refs" id="add-credits">
+    <h2 class="add-h">Papers and citations</h2>
+    <section><h3>Papers cited in this story</h3><ul><li>Han and Currell (2018). <a href="https://doi.org/10.5194/hess-22-3473-2018">Delineating multiple salinization processes in a coastal plain aquifer, northern China: hydrochemical and isotopic evidence</a>. <i>Hydrology and Earth System Sciences</i> 22, 3473–3491.</li><li>Hopkins et al. (2020). <a href="https://doi.org/10.1002/hyp.13593">Changes in event‐based streamflow magnitude and timing after suburban development with infiltration‐based stormwater management</a>. <i>Hydrological Processes</i> 34, 387–403.</li><li>Huang et al. (2008). <a href="https://doi.org/10.1016/j.jhydrol.2008.09.002">Identifying peak-imperviousness-recurrence relationships on a growing-impervious watershed, Taiwan</a>. <i>Journal of Hydrology</i> 362, 320–336. <span>Abstract only</span></li><li>Jiao et al. (2010). <a href="https://doi.org/10.1021/es1021697">Abnormally High Ammonium of Natural Origin in a Coastal Aquifer-Aquitard System in the Pearl River Delta, China</a>. <i>Environmental Science &amp; Technology</i> 44, 7470–7475. <span>Abstract only</span></li><li>Kamdee et al. (2023). <a href="https://doi.org/10.1080/10256016.2023.2261613">Using ⁸¹Kr and isotopic tracers to characterise old groundwater in the Bangkok metropolitan and vicinity areas</a>. <i>Isotopes in Environmental and Health Studies</i> 59, 426–453. <span>Abstract only</span></li><li>Klijn et al. (2018). <a href="https://doi.org/10.3390/geosciences8060224">Room for Rivers: Risk Reduction by Enhancing the Flood Conveyance Capacity of The Netherlands’ Large Rivers</a>. <i>Geosciences</i> 8, 224.</li><li>Lee and Jung (2016). <a href="https://doi.org/10.1007/s12205-015-0633-4">Assessment of an urban stream restoration project by cost-benefit analysis: The case of Cheonggyecheon stream in Seoul, South Korea</a>. <i>KSCE Journal of Civil Engineering</i> 20, 152–162. <span>Abstract only</span></li><li>Neo et al. (2022). <a href="https://doi.org/10.3390/w14030468">Evaluation of Active, Beautiful, Clean Waters Design Features in Tropical Urban Cities: A Case Study in Singapore</a>. <i>Water</i> 14, 468.</li><li>Yin et al. (2022). <a href="https://doi.org/10.3390/w14101531">Sponge City Practices in China: From Pilot Exploration to Systemic Demonstration</a>. <i>Water</i> 14, 1531.</li></ul></section>
+    <section><h3>Background papers from our literature review</h3><ul><li>Bertrand et al. (2016). <a href="https://doi.org/10.1016/j.jconhyd.2016.07.008">Groundwater contamination in coastal urban areas: Anthropogenic pressure and natural attenuation processes. Example of Recife (PE State, NE Brazil)</a>. <i>Journal of Contaminant Hydrology</i> 192, 165–180. <span>Abstract only</span></li><li>Blum et al. (2020). <a href="https://doi.org/10.1029/2019GL086480">Causal Effect of Impervious Cover on Annual Flood Magnitude for the United States</a>. <i>Geophysical Research Letters</i> 47, e2019GL086480.</li><li>Chen and Liu (2007). <a href="https://doi.org/10.3319/TAO.2007.18.5.975%28TT%29">Major Factors Controlling Arsenic Occurrence in the Groundwater and Sediments of the Chianan Coastal Plain, SW Taiwan</a>. <i>Terrestrial, Atmospheric and Oceanic Sciences</i> 18, 975. <span>Abstract only</span></li><li>Chen et al. (2019). <a href="https://doi.org/10.3390/w11040777">A Study on the Recovery of Head and the Total Dissolved Solids (TDS) from Long-Term Pressure Depressions in Low Permeable Coastal Aquifers</a>. <i>Water</i> 11, 777.</li><li>Fang et al. (2018). <a href="https://doi.org/10.3390/w10081003">Assessing the Effects of Urbanization on Flood Events with Urban Agglomeration Polders Type of Flood Control Pattern Using the HEC-HMS Model in the Qinhuai River Basin, China</a>. <i>Water</i> 10, 1003.</li><li>Heydarizad et al. (2023). <a href="https://doi.org/10.1007/s10661-023-11023-0">The deterioration of groundwater quality by seawater intrusion in the Chao Phraya River Basin, Thailand</a>. <i>Environmental Monitoring and Assessment</i> 195, 424. <span>Abstract only</span></li><li>Lo et al. (2025). <a href="https://doi.org/10.3390/w17132018">Integrating Urban Planning and Hydraulic Engineering: Nature-Based Solutions for Flood Mitigation in Tainan City</a>. <i>Water</i> 17, 2018.</li><li>Lorphensri et al. (2011). <a href="https://doi.org/10.1007/978-4-431-53904-9_7">Review of Groundwater Management and Land Subsidence in Bangkok, Thailand</a>. <i>Groundwater and Subsurface Environments</i>, 127–142. <span>Abstract only</span></li><li>Mester et al. (2024). <a href="https://doi.org/10.1007/s11356-024-35280-9">Long-term spatiotemporal changes in nitrate contamination of municipal groundwater resources after sewerage network construction in the Hungarian Great Plain</a>. <i>Environmental Science and Pollution Research</i> 31, 61114–61137.</li><li>Miller et al. (2014). <a href="https://doi.org/10.1016/j.jhydrol.2014.04.011">Assessing the impact of urbanization on storm runoff in a peri-urban catchment using historical change in impervious cover</a>. <i>Journal of Hydrology</i> 515, 59–70.</li><li>Norrman et al. (2015). <a href="https://doi.org/10.1016/j.apgeochem.2015.06.009">Tracing sources of ammonium in reducing groundwater in a well field in Hanoi (Vietnam) by means of stable nitrogen isotope (δ15N) values</a>. <i>Applied Geochemistry</i> 61, 248–258. <span>Abstract only</span></li><li>Prosdocimi et al. (2015). <a href="https://doi.org/10.1002/2015WR017065">Detection and attribution of urbanization effect on flood extremes using nonstationary flood‐frequency models</a>. <i>Water Resources Research</i> 51, 4244–4262.</li><li>Reichard and Johnson (2005). <a href="https://doi.org/10.1061/%28ASCE%290733-9496%282005%29131:4%28280%29">Assessment of Regional Management Strategies for Controlling Seawater Intrusion</a>. <i>Journal of Water Resources Planning and Management</i> 131, 280–291. <span>Abstract only</span></li><li>Shao et al. (2020). <a href="https://doi.org/10.1016/j.jhydrol.2020.125154">Quantifying the effects of urbanization on floods in a changing environment to promote water security — A case study of two adjacent basins in Texas</a>. <i>Journal of Hydrology</i> 589, 125154.</li><li>Umezawa et al. (2008). <a href="https://doi.org/10.1016/j.scitotenv.2008.04.021">Sources of nitrate and ammonium contamination in groundwater under developing Asian megacities</a>. <i>Science of The Total Environment</i> 404, 361–376. <span>Abstract only</span></li><li>Walsh et al. (2022). <a href="https://doi.org/10.1029/2022WR032041">Dispersed Urban‐Stormwater Control Improved Stream Water Quality in a Catchment‐Scale Experiment</a>. <i>Water Resources Research</i> 58, e2022WR032041. <span>Abstract only</span></li><li>Walsh et al. (2022). <a href="https://doi.org/10.1371/journal.pwat.0000004">Linking stormwater control performance to stream ecosystem outcomes: Incorporating a performance metric into effective imperviousness</a>. <i>PLOS Water</i> 1, e0000004.</li><li>Wu et al. (2018). <a href="https://doi.org/10.5194/nhess-18-2525-2018">Effectiveness of low-impact development for urban inundation risk mitigation under different scenarios: a case study in Shenzhen, China</a>. <i>Natural Hazards and Earth System Sciences</i> 18, 2525–2536.</li><li>Yang et al. (2018). <a href="https://doi.org/10.3390/w10040473">The Damage Assessment of Flood Risk Transfer Effect on Surrounding Areas Arising from the Land Development in Tainan, Taiwan</a>. <i>Water</i> 10, 473.</li><li>Zhang et al. (2020). <a href="https://doi.org/10.1016/j.jhydrol.2019.124528">Distributions and origins of nitrate, nitrite, and ammonium in various aquifers in an urbanized coastal area, south China</a>. <i>Journal of Hydrology</i> 582, 124528. <span>Abstract only</span></li></ul></section>
+    <section><h3>Reports, official pages and news</h3><ul><li>Water Resources Agency, Taiwan (2019). <a href="https://www.cjcu-river.org/wp-content/uploads/2020/10/%E9%B9%BD%E6%B0%B4%E6%BA%AA%E6%B0%B4%E7%B3%BB%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0.pdf">鹽水溪水系風險評估 (Yanshui River system risk assessment)</a>.</li><li>Control Yuan, Taiwan (2024). <a href="https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/73196">調查報告：逕流分擔策略及在地滯洪 (investigation report on runoff sharing and on-site detention)</a>.</li><li>Legislative Yuan, Taiwan (2023). <a href="https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=46494&amp;pid=233309">逕流分擔與出流管制自108年2月起施行 (budget review section on runoff sharing and outflow control)</a>.</li><li>A-PLAT, NIES, Japan (2020). <a href="https://adaptation-platform.nies.go.jp/en/db/measures/report_043.html">Shin-Yokohama Park and the Tsurumi River Multi-Use Retarding Basin</a>.</li><li>Unno, MLIT, Japan (no date). <a href="https://www.ktr.mlit.go.jp/ktr_content/content/000047255.pdf">Comprehensive Water Management in Japan (taking the Tsurumi River as example)</a>.</li><li>MLIT, Japan (no date). <a href="https://www.mlit.go.jp/river/basic_info/english/pdf/conf_04-2.pdf">Outline of Tsurumi River</a>.</li><li>Rijkswaterstaat, Netherlands (no date). <a href="https://www.rijkswaterstaat.nl/english/about-us/gems-of-rijkswaterstaat/room-for-the-river">Room for the River</a>.</li><li>Ortuño et al. (2011). <a href="https://upcommons.upc.edu/entities/publication/917d94e1-1395-4b18-ad73-b4cad5486879">Seawater intrusion barrier in the deltaic Llobregat aquifer (Barcelona, Spain): performance and pilot phase results</a>. <span>Conference paper</span></li><li>Teijón et al. (2009). <a href="https://ressources.ciheam.org/ressources/om/pdf/a88/00801192.pdf">First phase of the Llobregat delta seawater barrier with treated wastewater (Options Méditerranéennes A 88, 171–177)</a>.</li><li>Babel et al. (2006). <a href="https://www.iges.or.jp/en/publication_documents/pub/peer/en/1203/IRES_Vol.6-2_307.pdf">Land Subsidence: A Consequence of Groundwater Over-Exploitation in Bangkok, Thailand</a>.</li><li>Johnson, Water Replenishment District of Southern California (no date). <a href="https://www.ioes.ucla.edu/wp-content/uploads/2017/02/tedjohnsonseawaterintrusion.pdf">Solving Seawater Intrusion in the Central and West Coast Basins of Coastal Los Angeles County….for Now</a>. <span>Slides</span></li><li>Liberty Times (2023). <a href="https://ec.ltn.com.tw/article/breakingnews/4393566">南科FG區段徵收工程進度逾7成 豪雨驗證滯洪池防汛效用</a>. <span>News</span></li><li>好房網News (2026). <a href="https://news.housefun.com.tw/news/article/139668488428.html">0821豪雨狂炸！永康雨量破百年紀錄　台南再爭取85億推進39項治水工程</a>. <span>News</span></li><li>蕃新聞 yam News (2026). <a href="https://n.yam.com/Article/20260716337735">每一戶都是挑戰！　臺南公共污水下水道普及率突破30%</a>. <span>News</span></li></ul></section>
+    <section><h3>Added for the improvement proposals</h3><ul><li>Lo et al. (2025). <a href="https://doi.org/10.3390/w17132018">Integrating Urban Planning and Hydraulic Engineering: Nature-Based Solutions for Flood Mitigation in Tainan City</a>.</li><li>Ministry of the Interior, Taiwan. <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070115">建築技術規則建築設計施工編 (building technical rules, article 4-3)</a>.</li><li>Tainan City Government (2025). <a href="https://www.tainan.gov.tw/news_content.aspx?n=13370&amp;s=8784944">臺南治水三箭齊發，防洪兼具活水，打造宜居城市 (city flood-control news release)</a>.</li></ul></section>
+    <p>“Abstract only” means that we could not read the full paper.</p>
   </div>
 </footer>
 

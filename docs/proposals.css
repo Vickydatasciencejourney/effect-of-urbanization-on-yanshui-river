@@ -1,0 +1,23 @@
+/* Sub-sections 9B to 9E (improvement proposals). Adds to additions.css; changes no existing rule. */
+.prop-map { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.prop-map figure { margin: 0; }
+.prop-map img { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.prop-map figcaption { margin-top: .7rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.prop-list > li { padding: 1rem 0; border-top: 1px solid var(--sc-hairline); color: var(--sc-ink-soft); }
+.prop-list strong { display: block; color: var(--sc-ink); }
+.prop-rows > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: .4rem 2rem; padding: 1rem 0; border-top: 1px solid var(--sc-hairline-strong); color: var(--sc-ink-soft); }
+.prop-rows strong, .prop-rows b { color: var(--sc-ink); font-weight: 600; }
+.prop-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem clamp(2rem, 5vw, 4rem); }
+.prop-cards > li { border-top: 1px solid var(--sc-hairline-strong); padding-top: 1rem; }
+.prop-cards p { margin: 0 0 .6rem; color: var(--sc-ink-soft); }
+.prop-cards b { color: var(--sc-ink); font-weight: 600; }
+.prop-rank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4rem); }
+.prop-rank .add-bars li { grid-template-columns: 11rem minmax(0, 1fr) 2.6rem; }
+.prop-rank .is-official i { background: transparent; border: 1px solid currentColor; }
+.prop-rank p { margin: .9rem 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.prop-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.75rem); }
+.prop-steps > li { border-top: 3px solid var(--sc-accent); padding-top: 1rem; color: var(--sc-ink-soft); }
+.prop-steps ul li { padding: .5rem 0; }
+.prop-steps strong { color: var(--sc-ink); }
+@media (max-width: 860px) { .prop-map, .prop-cards, .prop-rank, .prop-steps, .prop-rows > li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .prop-rank .add-bars li { grid-template-columns: 8.5rem minmax(0, 1fr) 2.4rem; } }

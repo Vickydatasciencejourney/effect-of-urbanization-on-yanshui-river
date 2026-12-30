@@ -1,0 +1,68 @@
+/* People layer: photographs of life around the river, and the numbers at human scale. */
+
+/* Opening: a boat on the water, one plain sentence, no stat cards. */
+.title-page.has-photo .hero-photo img { position: absolute; left: 0; top: -38%; width: 140%; height: 140%; max-width: none; object-position: 50% 60%; transform-origin: 45% 75%; animation-name: settle; }
+@keyframes settle { from { transform: scale(1); } to { transform: scale(1.05); } }
+.title-page.has-photo .title-inner .sc-lede { max-width: 30ch; }
+.title-page.has-photo .hero-photo::after { background:
+  linear-gradient(180deg, rgb(11 21 19 / .5) 0%, rgb(11 21 19 / .12) 38%, rgb(11 21 19 / .5) 72%, rgb(11 21 19 / .88) 100%),
+  linear-gradient(90deg, rgb(11 21 19 / .72) 0%, rgb(11 21 19 / .3) 52%, transparent 78%); }
+.title-page.has-photo .title-h1 em { color: inherit; font-style: normal; }
+.title-page .title-inner { padding-bottom: clamp(3.5rem, 9vh, 6rem); }
+
+/* Life around the river: an uneven wall of photographs. */
+.lives { padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 7vw, 6rem); }
+.lives-head { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.lives-head h2 { max-width: 16ch; }
+.lives-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.75rem); align-items: start; }
+.lives-wall figure:nth-child(1) { grid-column: 1 / 8; }
+.lives-wall figure:nth-child(2) { grid-column: 8 / 13; margin-top: clamp(2rem, 7vw, 6rem); }
+.lives-wall figure:nth-child(3) { grid-column: 1 / 6; }
+.lives-wall figure:nth-child(4) { grid-column: 6 / 13; }
+.lives-wall img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.lives-wall b { display: block; font-family: var(--sc-font-display); font-weight: 500; font-size: var(--sc-t-lg); line-height: 1.25; color: var(--sc-ink); margin-bottom: .25rem; }
+.credit a { color: inherit; }
+.lives-wall .credit { display: block; margin-top: .35rem; font-size: .8rem; }
+
+/* A pause between chapters: one photograph, one thought. */
+.moment { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; color: #fff; padding-left: var(--folio-w); }
+.moment > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.moment::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(180deg, rgb(11 21 19 / .1) 30%, rgb(11 21 19 / .86) 100%), linear-gradient(90deg, rgb(11 21 19 / .6), transparent 45%); }
+.moment-text { padding: 0 var(--sc-gutter) clamp(4rem, 10vh, 6.5rem); max-width: 58rem; }
+.moment-text p { margin: 0; }
+.moment-say { font-family: var(--sc-font-display); font-weight: 500; font-size: clamp(1.9rem, 1.1rem + 2.7vw, 3.6rem); line-height: 1.1; letter-spacing: -.015em; max-width: 21ch; text-wrap: balance; }
+.moment-more { margin-top: 1rem !important; max-width: 52ch; color: #dfe9e5; }
+
+/* Rain against a body. */
+.depth { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.rain-depth { padding-top: 0; }
+.depth svg { width: 100%; height: auto; }
+.depth .body { fill: #24372f; }
+.depth .w-year { fill: #3a78cf; opacity: .22; }
+.depth .w-summer { fill: #3a78cf; opacity: .34; }
+.depth .w-line { stroke: #1f58a8; stroke-width: 2; }
+.depth .w-label { font-size: 17px; font-weight: 600; fill: #1f4c8f; }
+.depth .w-sub { font-size: 15px; fill: var(--ink-soft-light); }
+.depth .floor { stroke: var(--ink-light); stroke-width: 2; }
+.depth-say { font-family: var(--sc-font-display); font-weight: 500; font-size: var(--sc-t-xl); line-height: 1.2; margin: 0; max-width: 20ch; }
+
+@media (max-width: 1000px) {
+  .depth { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .lives-wall { grid-template-columns: minmax(0, 1fr); }
+  .lives-wall figure:nth-child(n) { grid-column: 1; margin-top: 0; }
+  .moment { min-height: 78svh; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .moment-text { padding-bottom: 1.5rem; }
+  .title-page.has-photo .hero-photo img { inset: 0; top: 0; width: 100%; height: 100%; object-position: 47% 50%; }
+  .title-page.has-photo, .interlude { flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .title-page.has-photo { justify-content: space-between; }
+  .title-page.has-photo .title-inner { padding: 4.75rem var(--sc-gutter) 0; }
+  .title-page.has-photo .hero-photo img { object-position: 47% 0; height: 112%; top: 6%; }
+  .title-page.has-photo .hero-photo::after { background: linear-gradient(180deg, rgb(11 21 19 / .78) 0%, rgb(11 21 19 / .5) 48%, rgb(11 21 19 / .05) 62%, rgb(11 21 19 / .8) 100%); }
+  .title-page .scroll-cue { display: none; }
+  .interlude-inner { padding-bottom: 2rem; }
+  .depth .w-label { font-size: 21px; } .depth .w-sub { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .title-page.has-photo .hero-photo img { animation: none; } }
