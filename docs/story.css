@@ -258,9 +258,4 @@ svg text { font-family: var(--sc-font-text); }
 .qr-code { display: block; width: 100%; height: 100%; }
 .qr-final { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; margin-bottom: clamp(3rem, 7vw, 5rem); }
 .colophon .qr-words h2 { margin: 0 0 var(--sc-4); }
-.qr-opening { display: none; }
-@media (min-width: 1200px) and (min-height: 640px) {
-  .qr-opening { position: absolute; z-index: 2; right: clamp(1.5rem, 3vw, 3.5rem); top: clamp(1.5rem, 4vh, 2.5rem); width: 11rem; display: grid; gap: .5rem;
-    text-align: center; text-decoration: none; font-size: var(--sc-t-xs); font-weight: 600; color: var(--ink-dark); }
-}
 @media (max-width: 760px) { .qr-final { grid-template-columns: minmax(0, 1fr); } .qr-final .qr-plate { max-width: 17rem; width: 100%; } }
